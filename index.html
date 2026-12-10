@@ -202,7 +202,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     government-issued trust anchors and a peer-validated ledger.
   </p>
 </section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#document-status"><bdi class="secno">1. </bdi>Document Status</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">2. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#introduction"><bdi class="secno">3. </bdi>Introduction</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">4. </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#identity-trust-model"><bdi class="secno">4.1 </bdi>Identity Trust Model</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#considerations"><bdi class="secno">4.1.1 </bdi>Considerations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#levels-of-authentication"><bdi class="secno">4.2 </bdi>Levels of Authentication</a></li><li class="tocline"><a class="tocxref" href="#roles"><bdi class="secno">4.3 </bdi>Roles</a></li></ol></li><li class="tocline"><a class="tocxref" href="#did-method"><bdi class="secno">5. </bdi>The <code>did:ssimpl</code> Method</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#did-syntax"><bdi class="secno">5.1 </bdi>DID Syntax</a></li><li class="tocline"><a class="tocxref" href="#did-encoding"><bdi class="secno">5.2 </bdi>Byte Layout</a></li><li class="tocline"><a class="tocxref" href="#did-decoding"><bdi class="secno">5.3 </bdi>Decoding Algorithm</a></li><li class="tocline"><a class="tocxref" href="#did-key-derivation"><bdi class="secno">5.4 </bdi>Key Derivation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#network-addressing"><bdi class="secno">6. </bdi>Network Addressing</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#network-structure"><bdi class="secno">6.1 </bdi>Network Structure</a></li><li class="tocline"><a class="tocxref" href="#dns-addressing"><bdi class="secno">6.2 </bdi>DNS Addressing Scheme</a></li><li class="tocline"><a class="tocxref" href="#network-resolution"><bdi class="secno">6.3 </bdi>Network Resolution from a DID</a></li><li class="tocline"><a class="tocxref" href="#network-segregation"><bdi class="secno">6.4 </bdi>Network Segregation and Ledger Size</a></li><li class="tocline"><a class="tocxref" href="#cross-network"><bdi class="secno">6.5 </bdi>Cross-Network Verification</a></li></ol></li><li class="tocline"><a class="tocxref" href="#wallet-specification"><bdi class="secno">7. </bdi>Wallet Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#wallet-requirements"><bdi class="secno">7.1 </bdi>Wallet Requirements</a></li><li class="tocline"><a class="tocxref" href="#wallet-functionality"><bdi class="secno">7.2 </bdi>Wallet Functionality</a></li><li class="tocline"><a class="tocxref" href="#wallet-security"><bdi class="secno">7.3 </bdi>Wallet Security</a></li><li class="tocline"><a class="tocxref" href="#revocation"><bdi class="secno">7.4 </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#delegated-revocation"><bdi class="secno">7.5 </bdi>Delegated Revocation</a></li><li class="tocline"><a class="tocxref" href="#activation-process-in-case-of-an-e-passport-"><bdi class="secno">7.6 </bdi>Example activation Process</a></li></ol></li><li class="tocline"><a class="tocxref" href="#relay-peer-specification"><bdi class="secno">8. </bdi>Relay Peer Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-responsibilities"><bdi class="secno">8.1 </bdi>Relay Peer Responsibilities</a></li><li class="tocline"><a class="tocxref" href="#relay-peer-bootstrap-and-verification"><bdi class="secno">8.2 </bdi>Relay Peer Bootstrap and Verification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-registration"><bdi class="secno">8.2.1 </bdi>Relay Peer Bootstrapping</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#traversal-algorithm"><bdi class="secno">9. </bdi>Ring Traversal Algorithm</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#for-discovery-finding-any-single-responsive-peer"><bdi class="secno">9.1 </bdi>For discovery (finding any single responsive peer)</a></li><li class="tocline"><a class="tocxref" href="#for-gossip-propagation-pushing-a-ledger-change"><bdi class="secno">9.2 </bdi>For gossip propagation (pushing a ledger change)</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ledger-specification"><bdi class="secno">10. </bdi>Ledger Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#goals"><bdi class="secno">10.1 </bdi>Goals</a></li><li class="tocline"><a class="tocxref" href="#state-and-canonical-construction"><bdi class="secno">10.2 </bdi>State and Canonical Construction</a></li><li class="tocline"><a class="tocxref" href="#merkle-tree"><bdi class="secno">10.3 </bdi>Merkle Tree</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#mt-structure"><bdi class="secno">10.3.1 </bdi>Structure</a></li><li class="tocline"><a class="tocxref" href="#updates"><bdi class="secno">10.3.2 </bdi>Updates</a></li><li class="tocline"><a class="tocxref" href="#merkle-proofs"><bdi class="secno">10.3.3 </bdi>Merkle Proofs</a></li></ol></li><li class="tocline"><a class="tocxref" href="#validation-rules"><bdi class="secno">10.4 </bdi>Validation Rules</a></li><li class="tocline"><a class="tocxref" href="#pruning-and-mutability"><bdi class="secno">10.5 </bdi>Pruning and Mutability</a></li><li class="tocline"><a class="tocxref" href="#reconciliation"><bdi class="secno">10.6 </bdi>Reconciliation</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-error-handling"><bdi class="secno">10.6.1 </bdi>Relay Peer Ledger Divergence</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ledger-reconciliation"><bdi class="secno">10.7 </bdi>Ledger Reconciliation</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#motivation"><bdi class="secno">10.7.1 </bdi>Motivation</a></li><li class="tocline"><a class="tocxref" href="#the-completeness-principle"><bdi class="secno">10.7.2 </bdi>The Completeness Principle</a></li><li class="tocline"><a class="tocxref" href="#reconciliation-procedure"><bdi class="secno">10.7.3 </bdi>Reconciliation Procedure</a></li><li class="tocline"><a class="tocxref" href="#security-properties"><bdi class="secno">10.7.4 </bdi>Security Properties</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#conclusion"><bdi class="secno">11. </bdi>Conclusion</a></li><li class="tocline"><a class="tocxref" href="#canonicalization-rules"><bdi class="secno">12. </bdi>Canonicalization Rules</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-serialization"><bdi class="secno">12.1 </bdi>Object Serialization</a></li><li class="tocline"><a class="tocxref" href="#nested-objects"><bdi class="secno">12.2 </bdi>Nested Objects</a></li><li class="tocline"><a class="tocxref" href="#signature-message"><bdi class="secno">12.3 </bdi>Signature Message</a></li><li class="tocline"><a class="tocxref" href="#deterministic-encoding"><bdi class="secno">12.4 </bdi>Deterministic Encoding</a></li><li class="tocline"><a class="tocxref" href="#verification-procedure"><bdi class="secno">12.5 </bdi>Verification Procedure</a></li><li class="tocline"><a class="tocxref" href="#rationale"><bdi class="secno">12.6 </bdi>Rationale</a></li><li class="tocline"><a class="tocxref" href="#canonical-signature-object-pattern"><bdi class="secno">12.7 </bdi>Canonical Signature Object Pattern</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#structure"><bdi class="secno">12.7.1 </bdi>Structure</a></li></ol></li><li class="tocline"><a class="tocxref" href="#canonical-ta-hash"><bdi class="secno">12.8 </bdi>Canonical creation of the Trust Anchor Hash (ePassport implementation)</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#usage"><bdi class="secno">12.8.1 </bdi>Usage</a></li><li class="tocline"><a class="tocxref" href="#rules-and-notes"><bdi class="secno">12.8.2 </bdi>Rules and Notes</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#ssimpl-api-specification"><bdi class="secno">13. </bdi>SSIMPL API Specification
-  </a><ol class="toc"><li class="tocline"><a class="tocxref" href="#register-did"><bdi class="secno">13.1 </bdi>Revoke a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#revoke-did"><bdi class="secno">13.2 </bdi>Revoke a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#request-delta"><bdi class="secno">13.3 </bdi>Request a Delta</a></li><li class="tocline"><a class="tocxref" href="#shared-object-schemas"><bdi class="secno">13.4 </bdi>Shared Object Schemas</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#signedobject-signed-t"><bdi class="secno">13.4.1 </bdi>SignedObject (Signed&lt;T&gt;)</a></li><li class="tocline"><a class="tocxref" href="#signedobject-registration"><bdi class="secno">13.4.2 </bdi>SignedObject: Registration</a></li><li class="tocline"><a class="tocxref" href="#signedobject-signedobject-revocation"><bdi class="secno">13.4.3 </bdi>SignedObject: SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#signedobject-revocation"><bdi class="secno">13.4.4 </bdi>SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#revocation-payload"><bdi class="secno">13.4.5 </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#ta-proof"><bdi class="secno">13.4.6 </bdi>TrustAnchorProof</a></li><li class="tocline"><a class="tocxref" href="#example-in-case-an-epassport-is-used-as-ta"><bdi class="secno">13.4.7 </bdi>Example (in case an ePassport is used as TA):</a></li><li class="tocline"><a class="tocxref" href="#ssimpl-jwt"><bdi class="secno">13.4.8 </bdi>SSIMPL JWT</a></li><li class="tocline"><a class="tocxref" href="#signatureenvelope"><bdi class="secno">13.4.9 </bdi>SignatureEnvelope</a></li><li class="tocline"><a class="tocxref" href="#signature"><bdi class="secno">13.4.10 </bdi>Signature</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltarequest"><bdi class="secno">13.4.11 </bdi>LedgerDeltaRequest</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltaresponse"><bdi class="secno">13.4.12 </bdi>LedgerDeltaResponse</a></li><li class="tocline"><a class="tocxref" href="#ledger-entry"><bdi class="secno">13.4.13 </bdi>LedgerEntry</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#subscription-based-credential-distribution"><bdi class="secno">A. </bdi>Subscription-Based Credential Distribution</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subscription-model"><bdi class="secno">A.1 </bdi>Subscription Model</a></li><li class="tocline"><a class="tocxref" href="#subscription-properties"><bdi class="secno">A.2 </bdi>Subscription Properties</a></li><li class="tocline"><a class="tocxref" href="#subscription-flow"><bdi class="secno">A.3 </bdi>Subscription Flow</a></li><li class="tocline"><a class="tocxref" href="#verification"><bdi class="secno">A.4 </bdi>Verification</a></li><li class="tocline"><a class="tocxref" href="#revocation-and-expiry"><bdi class="secno">A.5 </bdi>Revocation and Expiry</a></li><li class="tocline"><a class="tocxref" href="#security-considerations"><bdi class="secno">A.6 </bdi>Security Considerations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">B. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">B.1 </bdi>Normative references</a></li></ol></li></ol></nav>
+  </a><ol class="toc"><li class="tocline"><a class="tocxref" href="#register-did"><bdi class="secno">13.1 </bdi>Register a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#revoke-did"><bdi class="secno">13.2 </bdi>Revoke a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#request-delta"><bdi class="secno">13.3 </bdi>Request a Delta</a></li><li class="tocline"><a class="tocxref" href="#shared-object-schemas"><bdi class="secno">13.4 </bdi>Shared Object Schemas</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#signedobject-signed-t"><bdi class="secno">13.4.1 </bdi>SignedObject (Signed&lt;T&gt;)</a></li><li class="tocline"><a class="tocxref" href="#signedobject-registration"><bdi class="secno">13.4.2 </bdi>SignedObject: Registration</a></li><li class="tocline"><a class="tocxref" href="#signedobject-signedobject-revocation"><bdi class="secno">13.4.3 </bdi>SignedObject: SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#signedobject-revocation"><bdi class="secno">13.4.4 </bdi>SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#revocation-payload"><bdi class="secno">13.4.5 </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#ta-proof"><bdi class="secno">13.4.6 </bdi>TrustAnchorProof</a></li><li class="tocline"><a class="tocxref" href="#example-in-case-an-epassport-is-used-as-ta"><bdi class="secno">13.4.7 </bdi>Example (in case an ePassport is used as TA):</a></li><li class="tocline"><a class="tocxref" href="#ssimpl-jwt"><bdi class="secno">13.4.8 </bdi>SSIMPL JWT</a></li><li class="tocline"><a class="tocxref" href="#signatureenvelope"><bdi class="secno">13.4.9 </bdi>SignatureEnvelope</a></li><li class="tocline"><a class="tocxref" href="#signature"><bdi class="secno">13.4.10 </bdi>Signature</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltarequest"><bdi class="secno">13.4.11 </bdi>LedgerDeltaRequest</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltaresponse"><bdi class="secno">13.4.12 </bdi>LedgerDeltaResponse</a></li><li class="tocline"><a class="tocxref" href="#ledger-entry"><bdi class="secno">13.4.13 </bdi>LedgerEntry</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#subscription-based-credential-distribution"><bdi class="secno">A. </bdi>Subscription-Based Credential Distribution</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subscription-model"><bdi class="secno">A.1 </bdi>Subscription Model</a></li><li class="tocline"><a class="tocxref" href="#subscription-properties"><bdi class="secno">A.2 </bdi>Subscription Properties</a></li><li class="tocline"><a class="tocxref" href="#subscription-flow"><bdi class="secno">A.3 </bdi>Subscription Flow</a></li><li class="tocline"><a class="tocxref" href="#verification"><bdi class="secno">A.4 </bdi>Verification</a></li><li class="tocline"><a class="tocxref" href="#revocation-and-expiry"><bdi class="secno">A.5 </bdi>Revocation and Expiry</a></li><li class="tocline"><a class="tocxref" href="#security-considerations"><bdi class="secno">A.6 </bdi>Security Considerations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">B. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">B.1 </bdi>Normative references</a></li></ol></li></ol></nav>
 
 <section id="document-status"><div class="header-wrapper"><h2 id="x1-document-status"><bdi class="secno">1. </bdi>Document Status</h2><a class="self-link" href="#document-status" aria-label="Permalink for Section 1."></a></div>
   
@@ -286,7 +286,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     deterministic proof of (human) identity available at the moment.</p>
   <p>In transactions where a TA is used, there is often a final verification check done by comparing the photo on the
     document with the one providing the document. This verification step is the actual crucial part tying the document
-    to the bearer. It is therefor recommended to implement something similar in a SSIMPL wallet. In case of the ICAO
+    to the bearer. It is therefore recommended to implement something similar in a SSIMPL wallet. In case of the ICAO
     ePassport implementations, one could extract the raw bytes from the DG2 (the photograph on the document) and let the
     user take a picture of themselves. Using image-comparison algorithms/software, it would be possible to add this
     verification.</p>
@@ -333,8 +333,8 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     conforming to the generic DID syntax defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-didcore" title="Decentralized Identifiers (DIDs) v1.0">DIDCORE</a></cite>]:
   </p>
   <pre class="nohighlight">ssimpl-did     = "did:ssimpl:" ; ssimpl-specific-id
-ssimpl-specific-id = Multibase( country-bytes || pk-bytes )
-subnet-bytes  = 1INTEGER       ; integer representing the subnetwork
+ssimpl-specific-id = Multibase( country-bytes || subnet-bytes || pk-bytes )
+subnet-bytes   = 1OCTET        ; unsigned integer (0-255) representing the subnetwork
 country-bytes  = 3ALPHA        ; ICAO 9303 alpha-3 country code
 pk-bytes       = 33OCTET       ; compressed secp256k1 public key</pre>
   <p>
@@ -350,7 +350,7 @@ pk-bytes       = 33OCTET       ; compressed secp256k1 public key</pre>
     <code class="did-example">did:ssimpl:MbmxkMDN2WWhHcFFyS21OeFRmQndMc0FlRGNKcVppVW9NYlhu</code>
     <p>
       The above identifier decodes to: country = <code>NLD</code>, subnetwork = <code>0</code>,
-      public key = <code>3vYh...</code>.
+      public key = <code>03vYh...</code>.
     </p>
   </aside>
 
@@ -402,7 +402,7 @@ pk-bytes       = 33OCTET       ; compressed secp256k1 public key</pre>
     </li>
     <li>
       Multibase-decode the string to obtain a byte array. The result
-      <em class="rfc2119">MUST</em> be exactly 35 bytes. If not, the DID is malformed.
+      <em class="rfc2119">MUST</em> be exactly 37 bytes. If not, the DID is malformed.
     </li>
     <li>
       Extract <code>bytes[0..2]</code> (inclusive) as the country
@@ -410,7 +410,7 @@ pk-bytes       = 33OCTET       ; compressed secp256k1 public key</pre>
       9303 alpha-3 country code.
     </li>
     <li>
-      Extract <code>bytes[3]</code>as the subnetwork
+      Extract <code>bytes[3]</code> as the subnetwork
       code. Interpret as Integer. The result <em class="rfc2119">MUST</em> be an integer between 0-255.
     </li>
     <li>
@@ -596,8 +596,7 @@ DID keypair = BIP32( seed )</pre>
     any authority. It solely relies on cryptographic proof. This cryptographic proof is contained within the so-called
     VCR. The Verifiable Credential Root is a VC, as defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-vc" title="Verifiable Credentials Data Model v2.0">VC</a></cite>], necessary to link the signer of this VC to the
     related public key &amp; DID.</p>
-  <p>
-  </p><p>The VCR can also be used as the root of a chain of VCs. This way it can, either explicitly or implicitly, verify
+  <p>The VCR can also be used as the root of a chain of VCs. This way it can, either explicitly or implicitly, verify
     association
     to other credentials further up in the chain.</p>
   <section id="wallet-requirements-0"><div class="header-wrapper"><h3 id="wallet-requirements"><bdi class="secno">7.1 </bdi>Wallet Requirements</h3><a class="self-link" href="#wallet-requirements" aria-label="Permalink for Section 7.1"></a></div>
@@ -607,15 +606,15 @@ DID keypair = BIP32( seed )</pre>
     <li>Support Active Authentication challenge verification.</li>
     <li>Derive a BIP32 keypair (as defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-bip32" title="BIP32">BIP32</a></cite>]), from the BIP39 mnemonic (as defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-bip39" title="BIP39">BIP39</a></cite>]).</li>
     <li>Present the BIP39 mnemonic to the owner.
-      <note><i>Note: the BIP39 mnemonic should be stored redundantly, preferably
-        offline.</i></note>
+      <span class="note">The BIP39 mnemonic should be stored redundantly, preferably
+        offline.</span>
     </li>
     <li>Generate a fresh BIP32 keypair (as defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-bip32" title="BIP32">BIP32</a></cite>]).</li>
     <li>Store the master BIP32 private key in a secure storage section of their device (e.g. Apple Keychain, Android
       Keystore).
     </li>
     <li>Sign and manage the TA data.</li>
-    <li>Generate (BIP32 child) DIDs compliant with <code>did:key</code> for interoperability.</li>
+    <li>Generate (BIP32 child) DIDs compliant with <code>did:ssimpl</code> for interoperability.</li>
     <li>Support JWT issuance and asymmetric key exchange.</li>
   </ul>
   <p>Wallets <strong><em class="rfc2119">SHOULD</em></strong>:</p>
@@ -627,24 +626,24 @@ DID keypair = BIP32( seed )</pre>
   </ul>
   </section><section id="wallet-functionality-0"><div class="header-wrapper"><h3 id="wallet-functionality"><bdi class="secno">7.2 </bdi>Wallet Functionality</h3><a class="self-link" href="#wallet-functionality" aria-label="Permalink for Section 7.2"></a></div>
   <ul>
-    <li>Before any transaction, the Wallet <em class="rfc2119">MUST</em> call either the Well-known Relay Peer, or one of it's known Relay Peers
+    <li>Before any transaction, the Wallet <em class="rfc2119">MUST</em> call either the Well-known Relay Peer, or one of its known Relay Peers
       for the
       latest delta.
     </li>
     <li>If the Wallet is new, it must first be bootstrapped. Which means acquiring the full current Ledger. This is done
       by
-      requesting delta's in chunks between epochs, starting with 0 (Unix Time). Until the Ledger is fully in place,
+      requesting deltas in chunks between epochs, starting with 0 (Unix Time). Until the Ledger is fully in place,
       the
       Wallet <em class="rfc2119">MUST NOT</em> allow any transactions.
     </li>
-    <li>Before any transaction, the Wallet <em class="rfc2119">MUST</em> call either the Well-known Relay Peer, or one of it's known Relay Peers
+    <li>Before any transaction, the Wallet <em class="rfc2119">MUST</em> call either the Well-known Relay Peer, or one of its known Relay Peers
       for the
       latest list of known Relay Peers.
     </li>
   </ul>
 
   </section><section id="wallet-security-0"><div class="header-wrapper"><h3 id="wallet-security"><bdi class="secno">7.3 </bdi>Wallet Security</h3><a class="self-link" href="#wallet-security" aria-label="Permalink for Section 7.3"></a></div>
-  <p>A SSIMPL Wallet has certain security scenario's that need to be addressed</p>
+  <p>A SSIMPL Wallet has certain security scenarios that need to be addressed:</p>
   <ul>
     <li><strong>The owners TA is lost/stolen</strong>: The owner <em class="rfc2119">MUST</em> revoke their current TA - No transactions can
       take place until a new TA has been used to bootstrap.
@@ -727,7 +726,7 @@ DID keypair = BIP32( seed )</pre>
     <li><strong>Receive, validate and store</strong> new Registrations/Revocations.</li>
     <li><strong>Propagate ledger changes</strong> to a minimum quorum of <strong>N = 3*</strong> other Relay Peers upon
       receiving
-      a new valid ledger entry or revocation, using the <a href="traversal-algorithm">traversal algorithm</a>.
+      a new valid ledger entry or revocation, using the <a href="#traversal-algorithm">traversal algorithm</a>.
     </li>
     <li><strong>Provide metadata</strong> about the ledger.
     </li>
@@ -747,7 +746,7 @@ DID keypair = BIP32( seed )</pre>
       index can be
       used to allow for multiple networks to co-exist.
     </li>
-    <li>Requests delta's from one (or more) of the Relay Peers in the network in chunks based on the time between
+    <li>Requests deltas from one (or more) of the Relay Peers in the network in chunks based on the time between
       two epochs.
       Starting with 0 (Unix Time) if it has never been online and otherwise starting with the epoch it was last online.
     </li>
@@ -789,7 +788,7 @@ DID keypair = BIP32( seed )</pre>
     </li>
   </ol>
   <p>A peer that receives a pushed change via gossip <em class="rfc2119">MUST</em> validate the entry before storing it, and
-    *<em class="rfc2119">MUST NOT</em>* re-propagate it (the originating peer is responsible for reaching quorum).</p>
+    <strong><em class="rfc2119">MUST NOT</em></strong> re-propagate it (the originating peer is responsible for reaching quorum).</p>
 
   <hr>
 </section></section>
@@ -804,7 +803,10 @@ DID keypair = BIP32( seed )</pre>
     <li>Support bounded state and deterministic pruning.</li>
     <li>Enable single-peer verification.</li>
     <li>Eventual consistency via optional gossip or client/server reconciliation.</li>
-    <li>Mobile-friendly operation for large ledgers (5–30 GB).</li>
+    <li>Mobile-friendly operation: total ledger storage per device of roughly 5–30 GB, consisting of the device's own
+      subnetwork ledger (≤ ~4 GB) plus any cached foreign subnetwork ledgers. See
+      <a href="#network-segregation">Network Segregation and Ledger Size</a>.
+    </li>
   </ul>
   </section><section id="state-and-canonical-construction-0"><div class="header-wrapper"><h3 id="state-and-canonical-construction"><bdi class="secno">10.2 </bdi>State and Canonical Construction</h3><a class="self-link" href="#state-and-canonical-construction" aria-label="Permalink for Section 10.2"></a></div>
   <ol>
@@ -892,7 +894,7 @@ DID keypair = BIP32( seed )</pre>
     </li>
     <li><strong>Matching hash:</strong> No action required.</li>
     <li><strong>Hash mismatch:</strong> Merge attached Entries.</li>
-    <li><strong>Hash mismatch:</strong> (Relay)Peer sends <a href="#ledgerdeltarequest">LedgerDeltaRequests</a> to
+    <li><strong>Still mismatched:</strong> (Relay)Peer sends <a href="#ledgerdeltarequest">LedgerDeltaRequests</a> to
       <strong>2-N</strong>
       other (Relay)Peers. Etc.
     </li>
@@ -901,7 +903,7 @@ DID keypair = BIP32( seed )</pre>
   <p>If a Relay Peer encounters any kind of unrecoverable exception resulting in one or more missed entries, the
     ledgers' state will diverge from that of the network. This scenario should, eventually, be automatically repaired by
     other Peers requesting
-    Delta's from the faulty Relay Peer. To spot divergence, the requested Relay Peer can see that
+    deltas from the faulty Relay Peer. To spot divergence, the requested Relay Peer can see that
     the received 'currentEpoch' is larger than its own. A requested Relay Peer <em class="rfc2119">MUST</em> in that scenario respond with
     <strong>503 Service Unavailable</strong> and trigger a reconciliation process.</p>
   
@@ -987,7 +989,7 @@ DID keypair = BIP32( seed )</pre>
   <p>The authoritative ledger state is defined as the <strong>union of all cryptographically valid entries
     across 2-N peers</strong>. This follows directly from two properties of the ledger:</p>
   <ul>
-    <li>Entries can only be *added*, never fabricated — every valid entry carries a signature that can
+    <li>Entries can only be <em>added</em>, never fabricated — every valid entry carries a signature that can
       be independently verified.
     </li>
     <li>A peer with fewer valid entries than another is, by definition, holding an incomplete view.
@@ -996,7 +998,7 @@ DID keypair = BIP32( seed )</pre>
   </ul>
 
   <p>Therefore: <strong>a larger valid ledger always supersedes a smaller one</strong>. Majority voting over
-    <code>rootHash</code> values is explicitly *not* the reconciliation mechanism — a single honest peer holding
+    <code>rootHash</code> values is explicitly <em>not</em> the reconciliation mechanism — a single honest peer holding
     one valid entry not present on any other peer is sufficient to make that entry canonical.</p>
 
   </section><section id="reconciliation-procedure"><div class="header-wrapper"><h4 id="x10-7-3-reconciliation-procedure"><bdi class="secno">10.7.3 </bdi>Reconciliation Procedure</h4><a class="self-link" href="#reconciliation-procedure" aria-label="Permalink for Section 10.7.3"></a></div>
@@ -1087,12 +1089,13 @@ DID keypair = BIP32( seed )</pre>
       <ul>
         <li>Numbers <em class="rfc2119">MUST</em> be represented without leading zeros (except zero itself) and without exponential notation.
         </li>
-        <li>Example: 1.0 → 1.0; 01 → invalid.</li>
+        <li>Example: 1.0 → 1; 01 → invalid.</li>
       </ul>
     </li>
-    <li><p>Boolean and Null</p>
-    </li>
-    <li><p>true, false, and null <em class="rfc2119">MUST</em> use JSON literals exactly as shown (case-sensitive).</p>
+    <li>Boolean and Null
+      <ul>
+        <li>true, false, and null <em class="rfc2119">MUST</em> use JSON literals exactly as shown (case-sensitive).</li>
+      </ul>
     </li>
   </ol>
   </section><section id="nested-objects-0"><div class="header-wrapper"><h3 id="nested-objects"><bdi class="secno">12.2 </bdi>Nested Objects</h3><a class="self-link" href="#nested-objects" aria-label="Permalink for Section 12.2"></a></div>
@@ -1210,13 +1213,13 @@ DID keypair = BIP32( seed )</pre>
     DID in the canonical
     SignatureEnvelope format, Multibase-encoded</strong>.</p>
   <p>You can also check the open-api spec <a href="https://raw.githubusercontent.com/compilit/ssimpl/refs/heads/main/ssimpl-spec.json">here</a>.</p>
-  <section id="revoke-a-did-ta"><div class="header-wrapper"><h3 id="register-did"><bdi class="secno">13.1 </bdi>Revoke a DID/TA</h3><a class="self-link" href="#register-did" aria-label="Permalink for Section 13.1"></a></div>
+  <section id="register-a-did-ta"><div class="header-wrapper"><h3 id="register-did"><bdi class="secno">13.1 </bdi>Register a DID/TA</h3><a class="self-link" href="#register-did" aria-label="Permalink for Section 13.1"></a></div>
   <p><strong>POST</strong> <code>/ledger</code></p>
   <p>Purpose: Register a DID/TA by submitting a registration payload.</p>
   <p><strong>Request payload: <a href="#signedobject-registration">Registration</a></strong></p>
   <p><strong>Response: 201 ACCEPTED</strong></p>
   <hr>
-  </section><section id="revoke-a-did-ta-0"><div class="header-wrapper"><h3 id="revoke-did"><bdi class="secno">13.2 </bdi>Revoke a DID/TA</h3><a class="self-link" href="#revoke-did" aria-label="Permalink for Section 13.2"></a></div>
+  </section><section id="revoke-a-did-ta"><div class="header-wrapper"><h3 id="revoke-did"><bdi class="secno">13.2 </bdi>Revoke a DID/TA</h3><a class="self-link" href="#revoke-did" aria-label="Permalink for Section 13.2"></a></div>
   <p><strong>PUT</strong> <code>/ledger</code></p>
   <p>Purpose: Revoke a DID/TA by submitting a revocation payload.</p>
   <p><strong>Request payload: <a href="#signedobject-signedobject-revocation">Revocation</a></strong></p>
@@ -1224,8 +1227,7 @@ DID keypair = BIP32( seed )</pre>
   <hr>
   </section><section id="request-a-delta"><div class="header-wrapper"><h3 id="request-delta"><bdi class="secno">13.3 </bdi>Request a Delta</h3><a class="self-link" href="#request-delta" aria-label="Permalink for Section 13.3"></a></div>
   <p><strong>PUT</strong> <code>/ledger</code></p>
-  <p>Purpose: Revoke a TA by submitting a revocation payload. Providing the taHash means that the related TA can NEVER
-    be used again to initialize a Wallet. The taHash is mandatory for Delegated Revocation.</p>
+  <p>Purpose: Request the ledger entries added since a given epoch, in order to synchronize the local ledger.</p>
   <p><strong>Request payload: <a href="#ledgerdeltarequest">LedgerDeltaRequest</a></strong></p>
   <p><strong>Response: 200 OK</strong></p>
   <p><strong>Response payload: <a href="#ledgerdeltaresponse">LedgerDeltaResponse</a></strong></p>
@@ -1268,7 +1270,7 @@ DID keypair = BIP32( seed )</pre>
     <tr>
       <td>data</td>
       <td>object</td>
-      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked along with the AA public
+      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being registered along with the AA public
         key.
       </td>
     </tr>
@@ -1340,12 +1342,12 @@ DID keypair = BIP32( seed )</pre>
     </thead>
     <tbody>
     <tr>
-      <td>ta-proof</td>
+      <td>taProof</td>
       <td>object</td>
       <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked</td>
     </tr>
     <tr>
-      <td>aa-public-key</td>
+      <td>aaPublicKey</td>
       <td>string</td>
       <td>Contains the AA public key of the revoked identity.</td>
     </tr>
@@ -1369,7 +1371,7 @@ DID keypair = BIP32( seed )</pre>
     </thead>
     <tbody>
     <tr>
-      <td>Type</td>
+      <td>type</td>
       <td>string</td>
       <td>Identifies the TA implementation.</td>
     </tr>
@@ -1388,13 +1390,18 @@ DID keypair = BIP32( seed )</pre>
       <td>object</td>
       <td>TA-specific cryptographic proof material.</td>
     </tr>
+    <tr>
+      <td>claims</td>
+      <td>object</td>
+      <td>Optional claims extracted from the TA, provable with the proof material.</td>
+    </tr>
     </tbody>
   </table>
   <pre><code aria-busy="false" class="hljs json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"type"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"ICAO_EPASSPORT"</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"taHash"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;canonical-hash-of-the-ta&gt;"</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"taExpirationDate"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-string">"claims"</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"claims"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-comment">//optional claims</span>
   <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"proof"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -1423,10 +1430,10 @@ DID keypair = BIP32( seed )</pre>
     <span class="hljs-attr">"dsc"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;dsCertificatePEM&gt;"</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">"dataGroupHashes"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;DG-id, DG-hash dictionary&gt;"</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">"signature"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-      <span class="hljs-attr">"publicKey"</span><span class="hljs-punctuation">:</span>  <span class="hljs-string">"&lt;Multibase-encoded public key bytes&gt;"</span><span class="hljs-punctuation">,</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">"algorithm"</span><span class="hljs-punctuation">:</span>  <span class="hljs-string">"&lt;algorithm id&gt;"</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">"value"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded signature bytes&gt;"</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"publicKey"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded public key bytes&gt;"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"algorithm"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;algorithm id&gt;"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"value"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded signature bytes&gt;"</span>
+    <span class="hljs-punctuation">}</span>
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span></code></pre>
 
@@ -1447,7 +1454,7 @@ DID keypair = BIP32( seed )</pre>
       <code>proof.signature</code>
       against it using the public key in <code>proof.dsc</code> (DSC).
     </li>
-    <li>Verify <code>proof.dcs</code> (DSC) was signed by
+    <li>Verify <code>proof.dsc</code> (DSC) was signed by
       <code>the CSCA</code>.
     </li>
     <li>Verify <code>CSCA</code> is present on the ICAO master list.</li>
@@ -1461,36 +1468,40 @@ DID keypair = BIP32( seed )</pre>
   </section><section id="ssimpl-jwt-0"><div class="header-wrapper"><h4 id="ssimpl-jwt"><bdi class="secno">13.4.8 </bdi>SSIMPL JWT</h4><a class="self-link" href="#ssimpl-jwt" aria-label="Permalink for Section 13.4.8"></a></div>
   <p>By combining the DID and the owners TrustAnchorProof, one could create a JWT that would allow the bearer to
     authenticate themselves.</p>
-  <p>The 'claims' array can be filled with the required scope depending on how pseudonymous you wish to make the JWT.
-    One could even omit the claims, and only provide the hash list. This proved that the bearer owns a Trust Anchor
+  <p>The 'claims' object can be filled with the required scope depending on how pseudonymous you wish to make the JWT.
+    One could even omit the claims, and only provide the hash list. This proves that the bearer owns a Trust Anchor
     which was signed by a trusted authority.</p>
-  <pre>    <code aria-busy="false" class="hljs yaml">{
-  <span class="hljs-attr">"sub":</span> <span class="hljs-string">"&lt;did:key...&gt;"</span>,             <span class="hljs-string">//</span> <span class="hljs-string">The</span> <span class="hljs-string">DID</span> <span class="hljs-string">being</span> <span class="hljs-string">asserted</span>
-  <span class="hljs-attr">"iat":</span> <span class="hljs-string">"&lt;ISO8601 timestamp&gt;"</span>,      <span class="hljs-string">//</span> <span class="hljs-string">Issued</span> <span class="hljs-string">at</span>
-  <span class="hljs-attr">"exp":</span> <span class="hljs-string">"&lt;ISO8601 timestamp&gt;"</span>,      <span class="hljs-string">//</span> <span class="hljs-string">Optional</span> <span class="hljs-string">expiry</span>
-  <span class="hljs-attr">"jti":</span> <span class="hljs-string">"&lt;unique-token-id&gt;"</span>,        <span class="hljs-string">//</span> <span class="hljs-string">Prevent</span> <span class="hljs-string">replay</span> <span class="hljs-string">attacks</span>
-  <span class="hljs-attr">"trustAnchor":</span> {
-    <span class="hljs-attr">"type":</span> <span class="hljs-string">"ICAO_EPASSPORT"</span>,
-    <span class="hljs-attr">"claims":</span> {
-      <span class="hljs-string">"firstNames: "</span><span class="hljs-string">John</span> <span class="hljs-string">William"</span>,
-      <span class="hljs-string">"lastName: "</span><span class="hljs-string">Doe"</span>,
-      <span class="hljs-string">"birthDate: "</span><span class="hljs-number">05</span><span class="hljs-number">-30</span><span class="hljs-number">-1988</span><span class="hljs-string">"
-    },
-    "</span><span class="hljs-string">proof":</span> {
-      <span class="hljs-attr">"dsc":</span> <span class="hljs-string">"&lt;Multibase-encoded-DS-certficate&gt;"</span>,
-      <span class="hljs-attr">"dataGroupHashes":</span> {
-        <span class="hljs-attr">"DG1":</span>  <span class="hljs-string">"&lt;sha-256-hash-of-dg1&gt;"</span>,
-        <span class="hljs-attr">"DG2":</span>  <span class="hljs-string">"&lt;sha-256-hash-of-dg2&gt;"</span>,
-        <span class="hljs-attr">"DG11":</span> <span class="hljs-string">"&lt;sha-256-hash-of-dg11&gt;"</span>,
-        <span class="hljs-attr">"DG14":</span> <span class="hljs-string">"&lt;sha-256-hash-of-dg14&gt;"</span>,
-        <span class="hljs-attr">"DG15":</span> <span class="hljs-string">"&lt;sha-256-hash-of-dg15&gt;"</span>
-      },
-      <span class="hljs-attr">"signature":</span> <span class="hljs-string">"&lt;Multibase-encoded-SOD-signature&gt;"</span>
-      <span class="hljs-string">//optional</span>, <span class="hljs-string">necessary</span> <span class="hljs-string">for</span> <span class="hljs-string">proving</span> <span class="hljs-string">the</span> <span class="hljs-string">claims</span>, <span class="hljs-string">but</span> <span class="hljs-string">contains</span> <span class="hljs-string">more</span> <span class="hljs-string">data</span> <span class="hljs-string">than</span> <span class="hljs-string">the</span> <span class="hljs-string">actual</span> <span class="hljs-string">claims</span>, <span class="hljs-string">like</span> <span class="hljs-string">the</span> <span class="hljs-string">SSN</span>
-      <span class="hljs-attr">"DG1":</span> <span class="hljs-string">"P&lt;NLDDOE&lt;&lt;JOHN&lt;WILLIAM&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;ABC1X10A99NLD8805304M2911135215802147&lt;&lt;&lt;&lt;&lt;72"</span>
-    }
-  }
-}</code></pre>
+  <pre>    <code aria-busy="false" class="hljs json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"sub"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;did:ssimpl...&gt;"</span><span class="hljs-punctuation">,</span>             <span class="hljs-comment">// The DID being asserted</span>
+  <span class="hljs-attr">"iat"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1765396800</span><span class="hljs-punctuation">,</span>                     <span class="hljs-comment">// Issued at (NumericDate)</span>
+  <span class="hljs-attr">"exp"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1765400400</span><span class="hljs-punctuation">,</span>                     <span class="hljs-comment">// Optional expiry (NumericDate)</span>
+  <span class="hljs-attr">"jti"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;unique-token-id&gt;"</span><span class="hljs-punctuation">,</span>        <span class="hljs-comment">// Prevent replay attacks</span>
+  <span class="hljs-attr">"trustAnchor"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"type"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"ICAO_EPASSPORT"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"claims"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"firstNames"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"John William"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"lastName"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"Doe"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"birthDate"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"1988-05-30"</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"proof"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"dsc"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded-DS-certificate&gt;"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"dataGroupHashes"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">"DG1"</span><span class="hljs-punctuation">:</span>  <span class="hljs-string">"&lt;sha-256-hash-of-dg1&gt;"</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">"DG2"</span><span class="hljs-punctuation">:</span>  <span class="hljs-string">"&lt;sha-256-hash-of-dg2&gt;"</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">"DG11"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;sha-256-hash-of-dg11&gt;"</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">"DG14"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;sha-256-hash-of-dg14&gt;"</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">"DG15"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;sha-256-hash-of-dg15&gt;"</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"signature"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">"publicKey"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded public key bytes&gt;"</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">"algorithm"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;algorithm id&gt;"</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">"value"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded-SOD-signature&gt;"</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-comment">//optional, necessary for proving the claims, but contains more data than the actual claims, like the SSN</span>
+      <span class="hljs-attr">"DG1"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"P&lt;NLDDOE&lt;&lt;JOHN&lt;WILLIAM&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;ABC1X10A99NLD8805304M2911135215802147&lt;&lt;&lt;&lt;&lt;72"</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
 
   </section><section id="signatureenvelope-0"><div class="header-wrapper"><h4 id="signatureenvelope"><bdi class="secno">13.4.9 </bdi>SignatureEnvelope</h4><a class="self-link" href="#signatureenvelope" aria-label="Permalink for Section 13.4.9"></a></div>
   <table>
@@ -1505,7 +1516,7 @@ DID keypair = BIP32( seed )</pre>
     <tr>
       <td>message</td>
       <td>string</td>
-      <td>Canonical serialized representation of the signed data</td>
+      <td>Hash of the canonical serialization of the signed data</td>
     </tr>
     <tr>
       <td>signature</td>
@@ -1586,14 +1597,13 @@ DID keypair = BIP32( seed )</pre>
     <tr>
       <td>rootHash</td>
       <td>string</td>
-      <td>Merkle root hash after applying returned entries array Ordered ledger entries newer
-        than lastEpoch
+      <td>Merkle root hash of the ledger after applying the returned entries
       </td>
     </tr>
     <tr>
       <td>entries</td>
       <td>array</td>
-      <td>The entries missing from your ledger based on the provided epoch</td>
+      <td>Ordered ledger entries newer than the provided <code>since</code> epoch</td>
     </tr>
     </tbody>
   </table>
@@ -1601,6 +1611,11 @@ DID keypair = BIP32( seed )</pre>
   <p>To preserve ledger space, the entry has to be made as small as possible. This is a suggested canonicalization of
     the Ledger Entry. After verifying the proofs, this entry is derived, hashed and stored in the Merkle Tree.</p>
   <pre><code aria-busy="false" class="hljs">{expirationEpoch}|{commit}|{DID}</code></pre>
+  <p>This compact form is only used as the Merkle leaf. Peers <em class="rfc2119">MUST</em> additionally store the full signed
+    <a href="#signedobject-registration">Registration</a> (including its <a href="#ta-proof">TrustAnchorProof</a>)
+    for every entry, so that entries can be independently re-validated when they are served to other peers during
+    delta synchronization and <a href="#reconciliation">reconciliation</a>. The full signed Registration accounts for the
+    approximately 4 kilobytes per entry assumed in the ledger size estimates.</p>
 </section></section></section>
 <section class="appendix informative" id="subscription-based-credential-distribution"><div class="header-wrapper"><h2 id="a-subscription-based-credential-distribution"><bdi class="secno">A. </bdi>Subscription-Based Credential Distribution</h2><a class="self-link" href="#subscription-based-credential-distribution" aria-label="Permalink for Appendix A."></a></div><p><em>This section is non-normative.</em></p>
   

@@ -192,7 +192,7 @@
     deterministic proof of (human) identity available at the moment.</p>
   <p>In transactions where a TA is used, there is often a final verification check done by comparing the photo on the
     document with the one providing the document. This verification step is the actual crucial part tying the document
-    to the bearer. It is therefor recommended to implement something similar in a SSIMPL wallet. In case of the ICAO
+    to the bearer. It is therefore recommended to implement something similar in a SSIMPL wallet. In case of the ICAO
     ePassport implementations, one could extract the raw bytes from the DG2 (the photograph on the document) and let the
     user take a picture of themselves. Using image-comparison algorithms/software, it would be possible to add this
     verification.</p>
@@ -240,8 +240,8 @@
   </p>
   <pre class="nohighlight">
 ssimpl-did     = "did:ssimpl:" ; ssimpl-specific-id
-ssimpl-specific-id = Multibase( country-bytes || pk-bytes )
-subnet-bytes  = 1INTEGER       ; integer representing the subnetwork
+ssimpl-specific-id = Multibase( country-bytes || subnet-bytes || pk-bytes )
+subnet-bytes   = 1OCTET        ; unsigned integer (0-255) representing the subnetwork
 country-bytes  = 3ALPHA        ; ICAO 9303 alpha-3 country code
 pk-bytes       = 33OCTET       ; compressed secp256k1 public key
         </pre>
@@ -256,7 +256,7 @@ pk-bytes       = 33OCTET       ; compressed secp256k1 public key
     <code class="did-example">did:ssimpl:MbmxkMDN2WWhHcFFyS21OeFRmQndMc0FlRGNKcVppVW9NYlhu</code>
     <p>
       The above identifier decodes to: country = <code>NLD</code>, subnetwork = <code>0</code>,
-      public key = <code>3vYh...</code>.
+      public key = <code>03vYh...</code>.
     </p>
   </aside>
 
@@ -308,7 +308,7 @@ pk-bytes       = 33OCTET       ; compressed secp256k1 public key
     </li>
     <li>
       Multibase-decode the string to obtain a byte array. The result
-      MUST be exactly 35 bytes. If not, the DID is malformed.
+      MUST be exactly 37 bytes. If not, the DID is malformed.
     </li>
     <li>
       Extract <code>bytes[0..2]</code> (inclusive) as the country
@@ -316,7 +316,7 @@ pk-bytes       = 33OCTET       ; compressed secp256k1 public key
       9303 alpha-3 country code.
     </li>
     <li>
-      Extract <code>bytes[3]</code>as the subnetwork
+      Extract <code>bytes[3]</code> as the subnetwork
       code. Interpret as Integer. The result MUST be an integer between 0-255.
     </li>
     <li>
@@ -505,8 +505,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     of
     any authority. It solely relies on cryptographic proof. This cryptographic proof is contained within the so-called
     VCR. The Verifiable Credential Root is a VC, as defined in [[VC]], necessary to link the signer of this VC to the
-    related public key & DID.</p>
-  <p>
+    related public key &amp; DID.</p>
   <p>The VCR can also be used as the root of a chain of VCs. This way it can, either explicitly or implicitly, verify
     association
     to other credentials further up in the chain.</p>
@@ -517,15 +516,15 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <li>Support Active Authentication challenge verification.</li>
     <li>Derive a BIP32 keypair (as defined in [[BIP32]]), from the BIP39 mnemonic (as defined in [[BIP39]]).</li>
     <li>Present the BIP39 mnemonic to the owner.
-      <note><i>Note: the BIP39 mnemonic should be stored redundantly, preferably
-        offline.</i></note>
+      <span class="note">The BIP39 mnemonic should be stored redundantly, preferably
+        offline.</span>
     </li>
     <li>Generate a fresh BIP32 keypair (as defined in [[BIP32]]).</li>
     <li>Store the master BIP32 private key in a secure storage section of their device (e.g. Apple Keychain, Android
       Keystore).
     </li>
     <li>Sign and manage the TA data.</li>
-    <li>Generate (BIP32 child) DIDs compliant with <code>did:key</code> for interoperability.</li>
+    <li>Generate (BIP32 child) DIDs compliant with <code>did:ssimpl</code> for interoperability.</li>
     <li>Support JWT issuance and asymmetric key exchange.</li>
   </ul>
   <p>Wallets <strong>SHOULD</strong>:</p>
@@ -537,24 +536,24 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   </ul>
   <h2 id="wallet-functionality">Wallet Functionality</h2>
   <ul>
-    <li>Before any transaction, the Wallet MUST call either the Well-known Relay Peer, or one of it's known Relay Peers
+    <li>Before any transaction, the Wallet MUST call either the Well-known Relay Peer, or one of its known Relay Peers
       for the
       latest delta.
     </li>
     <li>If the Wallet is new, it must first be bootstrapped. Which means acquiring the full current Ledger. This is done
       by
-      requesting delta's in chunks between epochs, starting with 0 (Unix Time). Until the Ledger is fully in place,
+      requesting deltas in chunks between epochs, starting with 0 (Unix Time). Until the Ledger is fully in place,
       the
       Wallet MUST NOT allow any transactions.
     </li>
-    <li>Before any transaction, the Wallet MUST call either the Well-known Relay Peer, or one of it's known Relay Peers
+    <li>Before any transaction, the Wallet MUST call either the Well-known Relay Peer, or one of its known Relay Peers
       for the
       latest list of known Relay Peers.
     </li>
   </ul>
 
   <h2 id="wallet-security">Wallet Security</h2>
-  <p>A SSIMPL Wallet has certain security scenario's that need to be addressed</p>
+  <p>A SSIMPL Wallet has certain security scenarios that need to be addressed:</p>
   <ul>
     <li><strong>The owners TA is lost/stolen</strong>: The owner MUST revoke their current TA - No transactions can
       take place until a new TA has been used to bootstrap.
@@ -637,7 +636,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <li><strong>Receive, validate and store</strong> new Registrations/Revocations.</li>
     <li><strong>Propagate ledger changes</strong> to a minimum quorum of <strong>N = 3*</strong> other Relay Peers upon
       receiving
-      a new valid ledger entry or revocation, using the <a href="traversal-algorithm">traversal algorithm</a>.
+      a new valid ledger entry or revocation, using the <a href="#traversal-algorithm">traversal algorithm</a>.
     </li>
     <li><strong>Provide metadata</strong> about the ledger.
     </li>
@@ -653,11 +652,11 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <p>Upon first contact with the network:</p>
   <ol>
     <li>The DNS controller assigns the next available index and creates the corresponding DNS record
-      `{country}.{subnetworkIndex}.{nodeIndex}.ssimpl.org` pointing to the new Relay Peer's hostname. Where the network
+      <code>{country}.{subnetworkIndex}.{nodeIndex}.ssimpl.org</code> pointing to the new Relay Peer's hostname. Where the network
       index can be
       used to allow for multiple networks to co-exist.
     </li>
-    <li>Requests delta's from one (or more) of the Relay Peers in the network in chunks based on the time between
+    <li>Requests deltas from one (or more) of the Relay Peers in the network in chunks based on the time between
       two epochs.
       Starting with 0 (Unix Time) if it has never been online and otherwise starting with the epoch it was last online.
     </li>
@@ -674,32 +673,32 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <h1 id="traversal-algorithm">Ring Traversal Algorithm</h1>
 
   <p>The ring traversal algorithm is used for both peer discovery and gossip propagation. Given a
-    node's own networkIndex `n` & nodeIndex `i` and the traversal purpose (discovery or propagation), a client or peer
+    node's own networkIndex <code>n</code> & nodeIndex <code>i</code> and the traversal purpose (discovery or propagation), a client or peer
     MUST traverse as follows:</p>
 
   <h3>For discovery (finding any single responsive peer)</h3>
 
   <ol>
-    <li>Attempt contact with `n.{i+1}.ssimpl.org`.</li>
-    <li>If unresponsive, assume end of ring and wrap to `0.ssimpl.org`.</li>
-    <li>Continue incrementally (`1`, `2`, ...) until a responsive peer is found or all indices up to
-      `i` have been exhausted.
+    <li>Attempt contact with <code>n.{i+1}.ssimpl.org</code>.</li>
+    <li>If unresponsive, assume end of ring and wrap to <code>0.ssimpl.org</code>.</li>
+    <li>Continue incrementally (<code>1</code>, <code>2</code>, ...) until a responsive peer is found or all indices up to
+      <code>i</code> have been exhausted.
     </li>
     <li>An unresponsive node MUST be skipped; it is not an error condition.</li>
   </ol>
   <h3>For gossip propagation (pushing a ledger change)</h3>
   <ol>
-    <li>Beginning at `{country}.n.{i+1}.ssimpl.org`, push the change to each responsive peer in sequence.</li>
+    <li>Beginning at <code>{country}.n.{i+1}.ssimpl.org</code>, push the change to each responsive peer in sequence.</li>
     <li>Count each successful push. If the minimum quorum of <strong>N = 3</strong> successful pushes is reached,
       propagation is complete.
     </li>
-    <li>If the end of the ring is reached before quorum is met, wrap to `n.0.ssimpl.org` and continue.</li>
+    <li>If the end of the ring is reached before quorum is met, wrap to <code>n.0.ssimpl.org</code> and continue.</li>
     <li>If the full ring is exhausted without reaching quorum, propagation MUST still be considered
       complete — quorum is a best-effort guarantee.
     </li>
   </ol>
   <p>A peer that receives a pushed change via gossip MUST validate the entry before storing it, and
-    *MUST NOT* re-propagate it (the originating peer is responsible for reaching quorum).</p>
+    <strong>MUST NOT</strong> re-propagate it (the originating peer is responsible for reaching quorum).</p>
 
   <hr/>
 </section>
@@ -714,7 +713,10 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <li>Support bounded state and deterministic pruning.</li>
     <li>Enable single-peer verification.</li>
     <li>Eventual consistency via optional gossip or client/server reconciliation.</li>
-    <li>Mobile-friendly operation for large ledgers (5–30 GB).</li>
+    <li>Mobile-friendly operation: total ledger storage per device of roughly 5–30 GB, consisting of the device's own
+      subnetwork ledger (&le; ~4 GB) plus any cached foreign subnetwork ledgers. See
+      <a href="#network-segregation">Network Segregation and Ledger Size</a>.
+    </li>
   </ul>
   <h2 id="state-and-canonical-construction">State and Canonical Construction</h2>
   <ol>
@@ -802,7 +804,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     </li>
     <li><strong>Matching hash:</strong> No action required.</li>
     <li><strong>Hash mismatch:</strong> Merge attached Entries.</li>
-    <li><strong>Hash mismatch:</strong> (Relay)Peer sends <a href="#ledgerdeltarequest">LedgerDeltaRequests</a> to
+    <li><strong>Still mismatched:</strong> (Relay)Peer sends <a href="#ledgerdeltarequest">LedgerDeltaRequests</a> to
       <strong>2-N</strong>
       other (Relay)Peers. Etc.
     </li>
@@ -811,7 +813,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <p>If a Relay Peer encounters any kind of unrecoverable exception resulting in one or more missed entries, the
     ledgers' state will diverge from that of the network. This scenario should, eventually, be automatically repaired by
     other Peers requesting
-    Delta's from the faulty Relay Peer. To spot divergence, the requested Relay Peer can see that
+    deltas from the faulty Relay Peer. To spot divergence, the requested Relay Peer can see that
     the received 'currentEpoch' is larger than its own. A requested Relay Peer MUST in that scenario respond with
     <strong>503 Service Unavailable</strong> and trigger a reconciliation process.</p>
   <!--  <h2 id="merkle-checkpoints">Merkle Checkpoints</h2>-->
@@ -886,7 +888,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
 
   <p>Because any Relay Peer may selectively withhold valid ledger entries — whether due to malice,
     misconfiguration, or partial failure — no single peer's ledger can be considered authoritative
-    in isolation. The Merkle `rootHash` comparison allows a client to detect
+    in isolation. The Merkle <code>rootHash</code> comparison allows a client to detect
     divergence, but does not resolve it.</p>
 
   <p>This section defines a <strong>reconciliation protocol</strong> that allows any peer or wallet to reconstruct
@@ -897,7 +899,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <p>The authoritative ledger state is defined as the <strong>union of all cryptographically valid entries
     across 2-N peers</strong>. This follows directly from two properties of the ledger:</p>
   <ul>
-    <li>Entries can only be *added*, never fabricated — every valid entry carries a signature that can
+    <li>Entries can only be <em>added</em>, never fabricated — every valid entry carries a signature that can
       be independently verified.
     </li>
     <li>A peer with fewer valid entries than another is, by definition, holding an incomplete view.
@@ -906,7 +908,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   </ul>
 
   <p>Therefore: <strong>a larger valid ledger always supersedes a smaller one</strong>. Majority voting over
-    `rootHash` values is explicitly *not* the reconciliation mechanism — a single honest peer holding
+    <code>rootHash</code> values is explicitly <em>not</em> the reconciliation mechanism — a single honest peer holding
     one valid entry not present on any other peer is sufficient to make that entry canonical.</p>
 
   <h3>Reconciliation Procedure</h3>
@@ -929,7 +931,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <li><strong>Recompute the canonical ledger</strong> from the union by applying the pruning and sorting rules
       defined in <a href="#state-and-canonical-construction">State and Canonical Construction</a>.
     </li>
-    <li><strong>Recompute the `rootHash`</strong> over the canonical ledger. This is the post-reconciliation
+    <li><strong>Recompute the <code>rootHash</code></strong> over the canonical ledger. This is the post-reconciliation
       authoritative state.
     </li>
   </ol>
@@ -997,12 +999,13 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       <ul>
         <li>Numbers MUST be represented without leading zeros (except zero itself) and without exponential notation.
         </li>
-        <li>Example: 1.0 → 1.0; 01 → invalid.</li>
+        <li>Example: 1.0 → 1; 01 → invalid.</li>
       </ul>
     </li>
-    <li><p>Boolean and Null</p>
-    </li>
-    <li><p>true, false, and null MUST use JSON literals exactly as shown (case-sensitive).</p>
+    <li>Boolean and Null
+      <ul>
+        <li>true, false, and null MUST use JSON literals exactly as shown (case-sensitive).</li>
+      </ul>
     </li>
   </ol>
   <h2 id="nested-objects">Nested Objects</h2>
@@ -1121,7 +1124,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     SignatureEnvelope format, Multibase-encoded</strong>.</p>
   <p>You can also check the open-api spec <a
       href="https://raw.githubusercontent.com/compilit/ssimpl/refs/heads/main/ssimpl-spec.json">here</a>.</p>
-  <h3 id="register-did">Revoke a DID/TA</h3>
+  <h3 id="register-did">Register a DID/TA</h3>
   <p><strong>POST</strong> <code>/ledger</code></p>
   <p>Purpose: Register a DID/TA by submitting a registration payload.</p>
   <p><strong>Request payload: <a href="#signedobject-registration">Registration</a></strong></p>
@@ -1135,8 +1138,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <hr/>
   <h3 id="request-delta">Request a Delta</h3>
   <p><strong>PUT</strong> <code>/ledger</code></p>
-  <p>Purpose: Revoke a TA by submitting a revocation payload. Providing the taHash means that the related TA can NEVER
-    be used again to initialize a Wallet. The taHash is mandatory for Delegated Revocation.</p>
+  <p>Purpose: Request the ledger entries added since a given epoch, in order to synchronize the local ledger.</p>
   <p><strong>Request payload: <a href="#ledgerdeltarequest">LedgerDeltaRequest</a></strong></p>
   <p><strong>Response: 200 OK</strong></p>
   <p><strong>Response payload: <a href="#ledgerdeltaresponse">LedgerDeltaResponse</a></strong></p>
@@ -1179,7 +1181,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <tr>
       <td>data</td>
       <td>object</td>
-      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked along with the AA public
+      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being registered along with the AA public
         key.
       </td>
     </tr>
@@ -1251,12 +1253,12 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     </thead>
     <tbody>
     <tr>
-      <td>ta-proof</td>
+      <td>taProof</td>
       <td>object</td>
       <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked</td>
     </tr>
     <tr>
-      <td>aa-public-key</td>
+      <td>aaPublicKey</td>
       <td>string</td>
       <td>Contains the AA public key of the revoked identity.</td>
     </tr>
@@ -1280,7 +1282,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     </thead>
     <tbody>
     <tr>
-      <td>Type</td>
+      <td>type</td>
       <td>string</td>
       <td>Identifies the TA implementation.</td>
     </tr>
@@ -1299,13 +1301,18 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       <td>object</td>
       <td>TA-specific cryptographic proof material.</td>
     </tr>
+    <tr>
+      <td>claims</td>
+      <td>object</td>
+      <td>Optional claims extracted from the TA, provable with the proof material.</td>
+    </tr>
     </tbody>
   </table>
   <pre><code>{
   "type": "ICAO_EPASSPORT",
   "taHash": "&lt;canonical-hash-of-the-ta&gt;",
   "taExpirationDate": 42,
-  "claims" {
+  "claims": {
     //optional claims
   },
   "proof": {
@@ -1334,10 +1341,10 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     "dsc": "&lt;dsCertificatePEM&gt;",
     "dataGroupHashes": "&lt;DG-id, DG-hash dictionary&gt;",
     "signature": {
-      "publicKey":  "&lt;Multibase-encoded public key bytes>",,
-      "algorithm":  "&lt;algorithm id>",
-      "value": "&lt;Multibase-encoded signature bytes&gt;",
-    },
+      "publicKey": "&lt;Multibase-encoded public key bytes&gt;",
+      "algorithm": "&lt;algorithm id&gt;",
+      "value": "&lt;Multibase-encoded signature bytes&gt;"
+    }
   }
 }</code></pre>
 
@@ -1358,7 +1365,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       <code>proof.signature</code>
       against it using the public key in <code>proof.dsc</code> (DSC).
     </li>
-    <li>Verify <code>proof.dcs</code> (DSC) was signed by
+    <li>Verify <code>proof.dsc</code> (DSC) was signed by
       <code>the CSCA</code>.
     </li>
     <li>Verify <code>CSCA</code> is present on the ICAO master list.</li>
@@ -1372,24 +1379,24 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <h3 id="ssimpl-jwt">SSIMPL JWT</h3>
   <p>By combining the DID and the owners TrustAnchorProof, one could create a JWT that would allow the bearer to
     authenticate themselves.</p>
-  <p>The 'claims' array can be filled with the required scope depending on how pseudonymous you wish to make the JWT.
-    One could even omit the claims, and only provide the hash list. This proved that the bearer owns a Trust Anchor
+  <p>The 'claims' object can be filled with the required scope depending on how pseudonymous you wish to make the JWT.
+    One could even omit the claims, and only provide the hash list. This proves that the bearer owns a Trust Anchor
     which was signed by a trusted authority.</p>
   <pre>
     <code>{
-  "sub": "&lt;did:key...&gt;",             // The DID being asserted
-  "iat": "&lt;ISO8601 timestamp&gt;",      // Issued at
-  "exp": "&lt;ISO8601 timestamp&gt;",      // Optional expiry
+  "sub": "&lt;did:ssimpl...&gt;",             // The DID being asserted
+  "iat": 1765396800,                     // Issued at (NumericDate)
+  "exp": 1765400400,                     // Optional expiry (NumericDate)
   "jti": "&lt;unique-token-id&gt;",        // Prevent replay attacks
   "trustAnchor": {
     "type": "ICAO_EPASSPORT",
     "claims": {
-      "firstNames: "John William",
-      "lastName: "Doe",
-      "birthDate: "05-30-1988"
+      "firstNames": "John William",
+      "lastName": "Doe",
+      "birthDate": "1988-05-30"
     },
     "proof": {
-      "dsc": "&lt;Multibase-encoded-DS-certficate&gt;",
+      "dsc": "&lt;Multibase-encoded-DS-certificate&gt;",
       "dataGroupHashes": {
         "DG1":  "&lt;sha-256-hash-of-dg1&gt;",
         "DG2":  "&lt;sha-256-hash-of-dg2&gt;",
@@ -1397,7 +1404,11 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
         "DG14": "&lt;sha-256-hash-of-dg14&gt;",
         "DG15": "&lt;sha-256-hash-of-dg15&gt;"
       },
-      "signature": "&lt;Multibase-encoded-SOD-signature&gt;"
+      "signature": {
+        "publicKey": "&lt;Multibase-encoded public key bytes&gt;",
+        "algorithm": "&lt;algorithm id&gt;",
+        "value": "&lt;Multibase-encoded-SOD-signature&gt;"
+      },
       //optional, necessary for proving the claims, but contains more data than the actual claims, like the SSN
       "DG1": "P&lt;NLDDOE&lt;&lt;JOHN&lt;WILLIAM&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;ABC1X10A99NLD8805304M2911135215802147&lt;&lt;&lt;&lt;&lt;72"
     }
@@ -1417,7 +1428,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <tr>
       <td>message</td>
       <td>string</td>
-      <td>Canonical serialized representation of the signed data</td>
+      <td>Hash of the canonical serialization of the signed data</td>
     </tr>
     <tr>
       <td>signature</td>
@@ -1498,14 +1509,13 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <tr>
       <td>rootHash</td>
       <td>string</td>
-      <td>Merkle root hash after applying returned entries array Ordered ledger entries newer
-        than lastEpoch
+      <td>Merkle root hash of the ledger after applying the returned entries
       </td>
     </tr>
     <tr>
       <td>entries</td>
       <td>array</td>
-      <td>The entries missing from your ledger based on the provided epoch</td>
+      <td>Ordered ledger entries newer than the provided <code>since</code> epoch</td>
     </tr>
     </tbody>
   </table>
@@ -1513,6 +1523,11 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <p>To preserve ledger space, the entry has to be made as small as possible. This is a suggested canonicalization of
     the Ledger Entry. After verifying the proofs, this entry is derived, hashed and stored in the Merkle Tree.</p>
   <pre><code>{expirationEpoch}|{commit}|{DID}</code></pre>
+  <p>This compact form is only used as the Merkle leaf. Peers MUST additionally store the full signed
+    <a href="#signedobject-registration">Registration</a> (including its <a href="#ta-proof">TrustAnchorProof</a>)
+    for every entry, so that entries can be independently re-validated when they are served to other peers during
+    delta synchronization and <a href="#reconciliation">reconciliation</a>. The full signed Registration accounts for the
+    approximately 4 kilobytes per entry assumed in the ledger size estimates.</p>
 </section>
 <section class="appendix informative">
   <h2>Subscription-Based Credential Distribution</h2>
