@@ -15,6 +15,7 @@
         }
       ],
       github: "https://github.com/compilit/ssimpl",
+      edDraftURI: "https://github.com/compilit/ssimpl/",
       additionalCopyrightHolders: "Bastiën G.A. Bonsel",  // Optional: claim your own copyright
       latestVersion: null,
       localBiblio: {
@@ -515,8 +516,10 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <li>Extract cryptographic material from a Trust Anchor (TA).</li>
     <li>Support Active Authentication challenge verification.</li>
     <li>Derive a BIP32 keypair (as defined in [[BIP32]]), from the BIP39 mnemonic (as defined in [[BIP39]]).</li>
-    <li>Present the BIP39 mnemonic to the owner. <i>Note: the BIP39 mnemonic should be stored redundantly, preferably
-      offline.</i></note></li>
+    <li>Present the BIP39 mnemonic to the owner.
+      <note><i>Note: the BIP39 mnemonic should be stored redundantly, preferably
+        offline.</i></note>
+    </li>
     <li>Generate a fresh BIP32 keypair (as defined in [[BIP32]]).</li>
     <li>Store the master BIP32 private key in a secure storage section of their device (e.g. Apple Keychain, Android
       Keystore).
@@ -577,12 +580,22 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       a mandatory Delegated Revocation exchange flow.
     </li>
   </ul>
+  <h2 id="revocation">Revocation</h2>
+  <p>Revocation can be done by pushing a <a href="#signedobject-signedobject-revocation">Revocation</a> to the ledger.
+    Every wallet
+    gets a locally stored revocation object which can also be shared for <a href="#delegated-revocation">Delegated
+      Revocation</a></p>
+  <p>A Revocation object does not expire, the only requirement that has to be fulfilled is that the signer field (DID)
+    matches the signature. So if a revocation object falls into wrong hands, they cannot use it without the related
+    private key.</p>
   <h2 id="delegated-revocation">Delegated Revocation</h2>
   <p>In order to mitigate the scenario where the user has no access to their wallet anymore, SSIMPL
     offers a relatively straight-forward solution: two Peers (you and someone you trust, like a close relative) exchange
-    a complete <a href="#signedobject-revocation">Revocation</a>. In case of emergency, either Peer can
-    always revoke the other Peers DID.</p>
-
+    a complete <a href="#signedobject-signedobject-revocation">Revocation</a>. In case of emergency, either Peer can
+    always revoke the other Peers DID. This system also introduces semi-forced mutual trust.</p>
+  <p>Important to note is that revocations are snapshots created at some point in time. But they have to be re-signed by
+    the owner of the 'signer' DID at the moment of revocation. This makes the complete payload a nested signed
+    object.</p>
   <h2 id="activation-process-in-case-of-an-e-passport-">Example activation Process</h2>
   <ol>
     <li>User installs wallet.</li>
@@ -940,7 +953,6 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     </li>
   </ul>
 </section>
-
 <hr/>
 
 <section>
@@ -1118,7 +1130,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <h3 id="revoke-did">Revoke a DID/TA</h3>
   <p><strong>PUT</strong> <code>/ledger</code></p>
   <p>Purpose: Revoke a DID/TA by submitting a revocation payload.</p>
-  <p><strong>Request payload: <a href="#signedobject-revocation">Revocation</a></strong></p>
+  <p><strong>Request payload: <a href="#signedobject-signedobject-revocation">Revocation</a></strong></p>
   <p><strong>Response: 201 ACCEPTED</strong></p>
   <hr/>
   <h3 id="request-delta">Request a Delta</h3>
@@ -1178,6 +1190,31 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     </tr>
     </tbody>
   </table>
+  <h3 id="signedobject-signedobject-revocation">SignedObject: SignedObject: Revocation</h3>
+  <table>
+    <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>data</td>
+      <td>object</td>
+      <td>Contains the signed Revocation. See <a href="#signedobject-revocation">Signed Revocation</a>
+      </td>
+    </tr>
+    <tr>
+      <td>signatureEnvelope</td>
+      <td>object</td>
+      <td>Signature verifying the revocation. The used private key has to be related to the 'signer' field inside the
+        payload. See <a href="#signatureenvelope">SignatureEnvelope</a>.
+      </td>
+    </tr>
+    </tbody>
+  </table>
   <h3 id="signedobject-revocation">SignedObject: Revocation</h3>
   <table>
     <thead>
@@ -1192,13 +1229,41 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       <td>data</td>
       <td>object</td>
       <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked along with the AA public
-        key.
+        key and the DID of the revoking identity. See <a href="#revocation-payload">Revocation Payload</a>
       </td>
     </tr>
     <tr>
       <td>signatureEnvelope</td>
       <td>object</td>
       <td>Signature verifying the revocation. See <a href="#signatureenvelope">SignatureEnvelope</a>.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3 id="revocation-payload">Revocation</h3>
+  <table>
+    <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>ta-proof</td>
+      <td>object</td>
+      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked</td>
+    </tr>
+    <tr>
+      <td>aa-public-key</td>
+      <td>string</td>
+      <td>Contains the AA public key of the revoked identity.</td>
+    </tr>
+    <tr>
+      <td>signer</td>
+      <td>string</td>
+      <td>Contains the DID of the identity that is allowed to re-sign this revocation.</td>
     </tr>
     </tbody>
   </table>
