@@ -42,6 +42,19 @@ npm run build
 This runs `respec --src src/index.html --out index.html`. A successful build prints nothing. Warnings (for example broken links or unused definitions) are printed
 as `[WARNING]` and should be fixed in `src/index.html`.
 
+## Deployment
+
+The site is deployed as a static site on DigitalOcean App Platform. Because the built `index.html` is committed,
+the platform does not run ReSpec; it only copies the committed files into `public/`:
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build:site` |
+| Output directory | `public` |
+| Environment variable | `PUPPETEER_SKIP_DOWNLOAD=true` (skips the headless Chrome download during `npm install`) |
+
+Always run `npm run build` locally and commit the updated `index.html` before deploying.
+
 ## Previewing while editing
 
 Open `src/index.html` directly in a browser. ReSpec renders it on the fly, so a page refresh shows your
