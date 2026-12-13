@@ -39,6 +39,10 @@
           "title": "ICAO9303",
           "href": "https://www.icao.int/publications/doc-series/doc-9303",
         },
+        "RFC2782": {
+          "title": "A DNS RR for specifying the location of services (DNS SRV)",
+          "href": "https://www.rfc-editor.org/rfc/rfc2782",
+        },
         "Multibase": {
           "title": "The Multibase Data Format",
           "href": "https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html",
@@ -347,9 +351,11 @@ DID keypair = BIP32( seed )
 seed = HASH( mnemonic || HASH( aa_public_key ) )
   </pre>
   <p>
-    This binding ensures that possession of the DID keypair implicitly
-    attests possession of the corresponding passport material, without
-    exposing the AA public key or mnemonic to any external party.
+    This ties the DID keypair to one specific passport: a new passport yields a new DID, even with the same
+    mnemonic. It does <em>not</em> prove possession of the passport, because the AA public key is stored in
+    DG15 and is therefore not secret. Possession of the passport chip is proven by the Active Authentication
+    signature in the <a href="#ta-proof">TrustAnchorProof</a>; see <a href="#aa-binding">Active Authentication
+    Binding</a>.
   </p>
   <p class="note">
     The salt MUST be changed between identity rotation events to
@@ -383,43 +389,96 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
 
   <h2 id="dns-addressing">DNS Addressing Scheme</h2>
   <p>
-    Individual nodes are addressed using DNS subdomain names under the networks domain
-    <code>e.g. ssimpl.org</code>. The addressing scheme is:
+    Individual nodes are addressed using DNS subdomain names under the network's domain
+    (e.g. <code>ssimpl.org</code>). Following DNS conventions, the most specific label comes first.
+    The addressing scheme is:
   </p>
   <pre class="nohighlight">
-&lt;country&gt;.&lt;subnetwork&gt;.&lt;node&gt;.&lt;domain&gt;
+&lt;node&gt;.&lt;subnetwork&gt;.&lt;country&gt;.&lt;domain&gt;
   </pre>
   <p>
-    Where <code>&lt;country&gt;</code> is the lowercase ICAO 9303
-    alpha-3 country code, <code>&lt;subnetwork&gt;</code> is the
-    decimal subnetwork number, and <code>&lt;node&gt;</code> is the
-    decimal node number.
+    Where <code>&lt;node&gt;</code> is the decimal node number, <code>&lt;subnetwork&gt;</code> is the
+    decimal subnetwork number, and <code>&lt;country&gt;</code> is the lowercase ICAO 9303
+    alpha-3 country code.
+  </p>
+  <p>
+    Because each label is a child of the one to its right, <code>&lt;country&gt;.&lt;domain&gt;</code> and
+    <code>&lt;subnetwork&gt;.&lt;country&gt;.&lt;domain&gt;</code> are real parent zones. Each country zone MAY
+    therefore be delegated to the party that operates the Relay Peers of that country.
   </p>
 
   <aside class="example" title="DNS address examples">
     <dl>
-      <dt><code>nld.0.3.ssimpl.org</code></dt>
+      <dt><code>3.0.nld.ssimpl.org</code></dt>
       <dd>Netherlands, subnetwork 0, node 3.</dd>
-      <dt><code>usa.4.12.ssimpl.org</code></dt>
+      <dt><code>12.4.usa.ssimpl.org</code></dt>
       <dd>United States, subnetwork 4, node 12.</dd>
-      <dt><code>deu.0.0.ssimpl.org</code></dt>
+      <dt><code>0.0.deu.ssimpl.org</code></dt>
       <dd>Germany, subnetwork 0, node 0.</dd>
     </dl>
   </aside>
 
   <p>
-    A client wishing to reach any node within a given subnetwork MAY
-    omit the node segment and resolve at the subnetwork level:
-  </p>
-  <pre class="nohighlight">
-&lt;country&gt;.&lt;subnetwork&gt;.ssimpl.org   ; any node in subnetwork
-&lt;country&gt;.ssimpl.org                 ; any node in country
-        </pre>
-  <p>
-    DNS wildcard records SHOULD be configured to support these
-    resolution patterns. The DNS infrastructure does not carry
+    Each node name MUST resolve (directly, or through a <code>CNAME</code> record) to the Relay Peer's
+    address. Wildcard records MUST NOT be configured beneath a subnetwork name
+    (e.g. <code>*.0.nld.ssimpl.org</code>): every node index would then resolve, and the
+    <a href="#traversal-algorithm">ring traversal algorithm</a> could not detect the end of the
+    relay ring. The DNS infrastructure does not carry
     authoritative identity data; it serves only as a bootstrap
     mechanism for peer discovery.
+  </p>
+
+  <h3 id="srv-discovery">Relay Discovery via SRV Records</h3>
+  <p>
+    A client wishing to reach any Relay Peer within a given subnetwork or country, without knowing a node index,
+    uses DNS <code>SRV</code> records as defined in [[RFC2782]]:
+  </p>
+  <pre class="nohighlight">
+_ssimpl._tcp.&lt;subnetwork&gt;.&lt;country&gt;.ssimpl.org   ; all live Relay Peers in the subnetwork
+_ssimpl._tcp.&lt;country&gt;.ssimpl.org                 ; all live Relay Peers in the country
+  </pre>
+  <p>
+    Each <code>SRV</code> record lists one Relay Peer: its target is the Relay Peer's node name and its port is the
+    port on which the Relay Peer serves the <a href="#ssimpl-api-specification">SSIMPL API</a>.
+  </p>
+
+  <aside class="example" title="SRV records for subnetwork 0 of the Netherlands">
+    <pre class="nohighlight">
+_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 0.0.nld.ssimpl.org.
+_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 1.0.nld.ssimpl.org.
+_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 3.0.nld.ssimpl.org.
+    </pre>
+    <p>Node 2 is offline and has been removed from the record set; its node name and index remain assigned.</p>
+  </aside>
+
+  <p>The operator of the zone (see <a href="#relay-peer-registration">Relay Peer Bootstrapping</a>):</p>
+  <ul>
+    <li>MUST add an <code>SRV</code> record for every Relay Peer when its node index is assigned, both at the
+      subnetwork name and at the country name.
+    </li>
+    <li>SHOULD health-check the listed Relay Peers and remove the records of unresponsive Relay Peers, and restore
+      them when they respond again.
+    </li>
+    <li>SHOULD use a short TTL (e.g. 300 seconds), so that removals propagate quickly.</li>
+    <li>SHOULD serve the zone from at least two authoritative name servers on independent networks.</li>
+  </ul>
+
+  <p>A client resolving a subnetwork or country:</p>
+  <ol>
+    <li>MUST query the <code>SRV</code> record set and order the Relay Peers by priority and weight as defined in
+      [[RFC2782]].
+    </li>
+    <li>MUST try the Relay Peers in that order until one responds. A listed Relay Peer that does not respond is
+      skipped; it is not an error condition.
+    </li>
+    <li>If no listed Relay Peer responds, or the <code>SRV</code> query fails, SHOULD fall back to its cached list of
+      known Relay Peers (see <a href="#wallet-functionality">Wallet Functionality</a>), and then to the
+      <a href="#traversal-algorithm">ring traversal algorithm</a>.
+    </li>
+  </ol>
+  <p class="note">
+    The <code>SRV</code> record set is a discovery aid, not an authority. Stale or missing records only affect how
+    quickly a client finds a responsive Relay Peer; they never affect the validity of ledger data.
   </p>
   <p class="note">
     Country codes in DNS addresses are lowercase for compatibility
@@ -436,19 +495,23 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <li>
       Decode the DID per the algorithm in
       <a href="#did-decoding"></a> to obtain
-      <code>country</code>
+      <code>country</code> and <code>subnetwork</code>.
     </li>
     <li>
-      Construct the DNS address: (start with 0 for subnetwork/node)
-      <code>lower(country).&lt;subnetwork&gt;.&lt;node&gt;.ssimpl.org</code>.
+      To query any peer in the DID's subnetwork (e.g. for ledger
+      synchronization), resolve the <code>SRV</code> record set at
+      <code>_ssimpl._tcp.&lt;subnetwork&gt;.lower(country).ssimpl.org</code>, as described in
+      <a href="#srv-discovery">Relay Discovery via SRV Records</a>.
     </li>
     <li>
-      Resolve via DNS to obtain the peer's IP address and port.
+      To address a specific node whose index is known, construct
+      <code>&lt;node&gt;.&lt;subnetwork&gt;.lower(country).ssimpl.org</code>. If no Relay Peer can be found
+      through the <code>SRV</code> record set, fall back to the
+      <a href="#traversal-algorithm">ring traversal algorithm</a>, starting at node 0.
     </li>
     <li>
-      To query any peer in the same subnetwork (e.g. for ledger
-      synchronization), resolve
-      <code>lower(country).ssimpl.org</code>.
+      Resolve via DNS to obtain the peer's IP address. The port is taken from the Relay Peer's <code>SRV</code>
+      record; if it is not known, the default HTTPS port (443) is used.
     </li>
   </ol>
 
@@ -465,7 +528,39 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     exceed the recommended per-subnetwork ceiling, additional
     subnetworks MUST be provisioned. Subnetwork assignment for new
     registrations SHOULD be load-balanced across available subnetworks
-    within the country.
+    within the country, as described in <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
+  </p>
+
+  <h3 id="subnetwork-assignment">Subnetwork Assignment</h3>
+  <p>
+    The subnetwork is part of the DID's byte layout, so it MUST be chosen before the DID is created, and it
+    cannot change afterwards. No party assigns it: a new Wallet chooses its own subnetwork as follows.
+  </p>
+  <ol>
+    <li>Determine the country from the Trust Anchor (e.g. the issuing state of the ePassport).</li>
+    <li>Query the country-level <code>SRV</code> record set,
+      <code>_ssimpl._tcp.lower(country).ssimpl.org</code>, as described in
+      <a href="#srv-discovery">Relay Discovery via SRV Records</a>. Every target in that set is a node name of the
+      form <code>&lt;node&gt;.&lt;subnetwork&gt;.&lt;country&gt;.ssimpl.org</code>, so the set of distinct
+      <code>&lt;subnetwork&gt;</code> labels is the set of available subnetworks.
+    </li>
+    <li>For each available subnetwork, request the ledger metadata from one responsive Relay Peer of that
+      subnetwork, and read its entry count (see <a href="#relay-peer-responsibilities">Relay Peer
+      Responsibilities</a>).
+    </li>
+    <li>Choose the subnetwork with the lowest entry count. Subnetworks whose entry count has reached the
+      per-subnetwork ceiling SHOULD NOT be chosen unless no other subnetwork is available. Ties are broken by
+      choosing the lowest subnetwork index.
+    </li>
+    <li>Bootstrap the Wallet with the ledger of the chosen subnetwork, and use that subnetwork in the DID.</li>
+  </ol>
+  <p>
+    If the country-level <code>SRV</code> record set lists no Relay Peers, the Wallet MUST use subnetwork
+    <code>0</code>.
+  </p>
+  <p class="note">
+    Entry counts are reported by Relay Peers and are not cryptographically verified at this point. A Relay Peer that
+    misreports its count can only skew the load balancing; it cannot affect the validity of any DID or ledger entry.
   </p>
 
   <aside class="example" title="Ledger size estimates">
@@ -538,7 +633,10 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <ul>
     <li>Before any transaction, the Wallet MUST call either the Well-known Relay Peer, or one of its known Relay Peers
       for the
-      latest delta.
+      latest delta. The <dfn>Well-known Relay Peer</dfn> is the first responsive Relay Peer found through the
+      <code>SRV</code> record set of the Wallet's own subnetwork, as described in
+      <a href="#srv-discovery">Relay Discovery via SRV Records</a>. A new Wallet first chooses its subnetwork as
+      described in <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
     </li>
     <li>If the Wallet is new, it must first be bootstrapped. Which means acquiring the full current Ledger. This is done
       by
@@ -546,8 +644,8 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       the
       Wallet MUST NOT allow any transactions.
     </li>
-    <li>Before any transaction, the Wallet MUST call either the Well-known Relay Peer, or one of its known Relay Peers
-      for the
+    <li>Before any transaction, the Wallet MUST call either the [=Well-known Relay Peer=], or one of its known Relay
+      Peers for the
       latest list of known Relay Peers.
     </li>
   </ul>
@@ -600,6 +698,9 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <li>User installs wallet.</li>
     <li>Wallet prompts for MRZ line.</li>
     <li>NFC scan and extraction of passport data.</li>
+    <li>Choice of a subnetwork (see <a href="#subnetwork-assignment">Subnetwork Assignment</a>) and bootstrapping
+      of that subnetwork's ledger.
+    </li>
     <li>Creation of Verifiable Credential Root (VCR).</li>
     <li>BIP39 mnemonic generation (and presentation to the user).</li>
     <li>BIP32 keypair derivation and storage.</li>
@@ -614,22 +715,26 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <h1 id="relay-peer-specification">Relay Peer Specification</h1>
   <p>The Relay Peer is a special kind of Peer in the sense that it is static and reachable over the internet on a fixed
     hostname. It acts like any other Peer, but it also adds a storage layer for the Ledger and serves as distribution
-    point for the Ledger. All Relay Peers together form a subnetwork on which all other (mobile) Peers 'ride'.
+    point for the Ledger. All Relay Peers of a subnetwork together form a <dfn>relay ring</dfn> on which all other (mobile) Peers of
+    that subnetwork 'ride'. Each subnetwork has its own relay ring.
     This is purely infrastructural to help communication between Peers. It doesn't give any special privileges or
     authorities to any of the Relay Peers and does therefore still fulfill all requirements to be called
     decentralized.</p>
   <p class="note">Any network can use their own domain</p>
-  <p>The ring serves two distinct purposes:</p>
+  <p>The relay ring serves two distinct purposes:</p>
   <ol>
     <li><strong>Bootstrap and discovery</strong>— any client or new Relay Peer can locate an active peer without
-      prior knowledge, by traversing the ring until a responsive node is found.
+      prior knowledge. Discovery normally uses the <a href="#srv-discovery">SRV record set</a>; traversing the relay
+      ring until a responsive node is found is the fallback.
     </li>
     <li><strong>Exhaustive reconciliation</strong>— a client that detects ledger inconsistency can traverse the
-      entire ring to collect and reconcile all known valid entries.
+      entire relay ring to collect and reconcile all known valid entries.
     </li>
   </ol>
-  <p>Index gaps MAY occur when a Relay Peer goes permanently offline. Gaps are acceptable and do not
-    affect ring traversal. Re-indexing is outside the scope of this specification.</p>
+  <p>Index gaps MAY occur when a Relay Peer goes permanently offline. Gaps of fewer than
+    <code>MAX_MISSES</code> consecutive nodes do not affect ring traversal; see
+    <a href="#traversal-algorithm">Ring Traversal Algorithm</a>. Re-indexing is outside the scope of this
+    specification.</p>
 
   <h3 id="relay-peer-responsibilities">Relay Peer Responsibilities</h3>
   <ul>
@@ -638,7 +743,9 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       receiving
       a new valid ledger entry or revocation, using the <a href="#traversal-algorithm">traversal algorithm</a>.
     </li>
-    <li><strong>Provide metadata</strong> about the ledger.
+    <li><strong>Provide metadata</strong> about the ledger. The ledger metadata MUST include the Relay Peer's
+      subnetwork index and the number of valid entries in its ledger (the entry count), which new Wallets use for
+      <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
     </li>
   </ul>
   <p class="note">
@@ -652,18 +759,19 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   <p>Upon first contact with the network:</p>
   <ol>
     <li>The DNS controller assigns the next available index and creates the corresponding DNS record
-      <code>{country}.{subnetworkIndex}.{nodeIndex}.ssimpl.org</code> pointing to the new Relay Peer's hostname. Where the network
-      index can be
-      used to allow for multiple networks to co-exist.
+      <code>{nodeIndex}.{subnetworkIndex}.{country}.ssimpl.org</code> pointing to the new Relay Peer's hostname. The
+      subnetwork index allows a country to be split into multiple subnetworks, each with its own relay ring.
+      The DNS controller also adds the new Relay Peer to the <code>SRV</code> record sets of its subnetwork and
+      country, as described in <a href="#srv-discovery">Relay Discovery via SRV Records</a>.
     </li>
-    <li>Requests deltas from one (or more) of the Relay Peers in the network in chunks based on the time between
+    <li>Requests deltas from one (or more) of the Relay Peers in its relay ring in chunks based on the time between
       two epochs.
       Starting with 0 (Unix Time) if it has never been online and otherwise starting with the epoch it was last online.
     </li>
   </ol>
 
-  <p>Index assignment is strictly sequential: the assigned index MUST equal the highest currently
-    assigned index plus one. The DNS controller is the sole arbiter of index assignment.</p>
+  <p>Index assignment is strictly sequential per subnetwork: the assigned index MUST equal the highest currently
+    assigned index in that subnetwork plus one. The DNS controller is the sole arbiter of index assignment.</p>
 
   <p>A newly registered Relay Peer MAY take several minutes to become discoverable via DNS, due to
     TTL propagation. This is acceptable behavior.</p>
@@ -672,31 +780,52 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
 <section>
   <h1 id="traversal-algorithm">Ring Traversal Algorithm</h1>
 
-  <p>The ring traversal algorithm is used for both peer discovery and gossip propagation. Given a
-    node's own networkIndex <code>n</code> & nodeIndex <code>i</code> and the traversal purpose (discovery or propagation), a client or peer
-    MUST traverse as follows:</p>
+  <p>The ring traversal algorithm is used for both peer discovery and gossip propagation within a single [=relay ring=].
+    It uses the following inputs:</p>
+  <ul>
+    <li><code>c</code>: the lowercase country code and <code>s</code>: the subnetwork index of the relay ring.</li>
+    <li><code>i</code>: the traversing node's own node index. A client without a node index uses <code>i = -1</code>.
+    </li>
+    <li><code>MAX_MISSES</code>: the number of consecutive misses after which the end of the ring is assumed. The
+      default is <strong>3</strong>.
+    </li>
+  </ul>
+  <p>A <dfn>miss</dfn> is any attempt where the name <code>{j}.{s}.{c}.ssimpl.org</code> does not resolve, or
+    resolves but the node does not respond. A miss is not an error condition; the node is skipped.</p>
+
+  <h3>Walking the ring</h3>
+  <ol>
+    <li>Set <code>j = i + 1</code> and <code>misses = 0</code>.</li>
+    <li>Attempt contact with <code>{j}.{s}.{c}.ssimpl.org</code>.</li>
+    <li>On a response, visit the node (see below) and reset <code>misses</code> to 0. On a [=miss=], increment
+      <code>misses</code>.
+    </li>
+    <li>If <code>misses</code> is less than <code>MAX_MISSES</code>, increment <code>j</code> and go to step 2.</li>
+    <li>Otherwise, assume the end of the ring has been reached. Set <code>j = 0</code> and contact every node
+      from <code>0</code> up to and including <code>i</code> (the starting point), visiting each responsive node.
+      <code>MAX_MISSES</code> does not apply during this second pass.
+    </li>
+    <li>When <code>i</code> has been reached again, the whole ring has been traversed.</li>
+  </ol>
 
   <h3>For discovery (finding any single responsive peer)</h3>
+  <p>Ring traversal is the fallback for discovery; clients SHOULD first use the
+    <a href="#srv-discovery">SRV record set</a>. Visiting a node means stopping the traversal: the first responsive
+    node is the discovered peer. If the whole ring has been traversed without a response, discovery fails.</p>
 
-  <ol>
-    <li>Attempt contact with <code>n.{i+1}.ssimpl.org</code>.</li>
-    <li>If unresponsive, assume end of ring and wrap to <code>0.ssimpl.org</code>.</li>
-    <li>Continue incrementally (<code>1</code>, <code>2</code>, ...) until a responsive peer is found or all indices up to
-      <code>i</code> have been exhausted.
-    </li>
-    <li>An unresponsive node MUST be skipped; it is not an error condition.</li>
-  </ol>
   <h3>For gossip propagation (pushing a ledger change)</h3>
   <ol>
-    <li>Beginning at <code>{country}.n.{i+1}.ssimpl.org</code>, push the change to each responsive peer in sequence.</li>
-    <li>Count each successful push. If the minimum quorum of <strong>N = 3</strong> successful pushes is reached,
-      propagation is complete.
+    <li>Visiting a node means pushing the change to it. Count each successful push.</li>
+    <li>If the minimum quorum of <strong>N = 3</strong> successful pushes is reached, propagation is complete and the
+      traversal stops.
     </li>
-    <li>If the end of the ring is reached before quorum is met, wrap to <code>n.0.ssimpl.org</code> and continue.</li>
-    <li>If the full ring is exhausted without reaching quorum, propagation MUST still be considered
+    <li>If the whole ring has been traversed without reaching quorum, propagation MUST still be considered
       complete — quorum is a best-effort guarantee.
     </li>
   </ol>
+  <p class="note">A run of <code>MAX_MISSES</code> or more consecutive dead nodes is indistinguishable from the end of
+    the ring, so nodes beyond such a run are not reached by traversal. Implementations MAY use a larger
+    <code>MAX_MISSES</code> in rings that are known to contain large gaps.</p>
   <p>A peer that receives a pushed change via gossip MUST validate the entry before storing it, and
     <strong>MUST NOT</strong> re-propagate it (the originating peer is responsible for reaching quorum).</p>
 
@@ -892,7 +1021,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     divergence, but does not resolve it.</p>
 
   <p>This section defines a <strong>reconciliation protocol</strong> that allows any peer or wallet to reconstruct
-    the authoritative ledger state by exhaustively querying the ring.</p>
+    the authoritative ledger state of a subnetwork by exhaustively querying that subnetwork's [=relay ring=].</p>
 
   <h3>The Completeness Principle</h3>
 
@@ -955,6 +1084,231 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     </li>
   </ul>
 </section>
+<hr/>
+
+<section id="threat-model">
+  <h1>Threat Model</h1>
+  <p>This section describes the adversaries SSIMPL is designed to withstand, the mitigations the protocol provides,
+    and the risks that remain. It is informative, except where it uses conformance keywords.</p>
+
+  <h2 id="tm-assets">Assets</h2>
+  <ul>
+    <li><strong>Identity control:</strong> the DID private keys and the BIP39 mnemonic from which they are derived.</li>
+    <li><strong>Trust Anchor:</strong> the physical passport and its chip, in particular the Active Authentication
+      private key that cannot be read from the chip.
+    </li>
+    <li><strong>Ledger integrity:</strong> the guarantee that every ledger entry is valid and that no valid entry is
+      suppressed.
+    </li>
+    <li><strong>Availability:</strong> the ability of Wallets to obtain a current ledger, in particular current
+      revocations.
+    </li>
+    <li><strong>Privacy:</strong> see <a href="#privacy-considerations">Privacy Considerations</a>.</li>
+  </ul>
+
+  <h2 id="tm-trust-assumptions">Trust Assumptions</h2>
+  <ul>
+    <li>Issuing states sign only genuine passports, and the ICAO master list contains only genuine CSCA certificates.
+      A state that issues fraudulent passports can create any number of valid SSIMPL identities. This is outside
+      the scope of this specification.
+    </li>
+    <li>The cryptographic primitives used (SHA-256, secp256k1, and the signature schemes of [[ICAO9303]]) are
+      secure.
+    </li>
+    <li>At least one honest, reachable Relay Peer exists in each relay ring (see
+      <a href="#reconciliation">Reconciliation</a>).
+    </li>
+    <li>The user's device keeps the master BIP32 private key in secure storage, as required in
+      <a href="#wallet-requirements">Wallet Requirements</a>.
+    </li>
+  </ul>
+
+  <h2 id="tm-threats">Threats and Mitigations</h2>
+
+  <h3 id="tm-copied-data">Copied passport data</h3>
+  <p><strong>Threat:</strong> a party that has read the chip once, such as a hotel, an airline, a terminal or malware,
+    holds all data needed for passive authentication and attempts to register a DID with it.</p>
+  <p><strong>Mitigation:</strong> the <a href="#aa-binding">Active Authentication binding</a> requires a signature by
+    the chip over a challenge derived from the DID being registered. Copied data cannot produce it.</p>
+
+  <h3 id="tm-physical-access">Temporary physical access to the passport</h3>
+  <p><strong>Threat:</strong> an adversary with temporary access to the passport, for example a thief, a person
+    holding it in custody, or a malicious reader with the chip in range, obtains a valid Active Authentication
+    signature for a DID of its own choosing and registers it.</p>
+  <p><strong>Mitigation:</strong> the owner can revoke the Trust Anchor, after which neither party can use it (see
+    <a href="#wallet-security">Wallet Security</a>).</p>
+  <p><strong>Residual risk:</strong> passive and active authentication only prove access to the chip at one moment.
+    Because a newer registration for the same Trust Anchor supersedes an older one, an adversary with temporary
+    access can take over the identity of an owner who has already registered, and the owner can take it back by
+    registering again. Only revoking the Trust Anchor ends this.</p>
+
+  <h3 id="tm-key-compromise">Theft of the mnemonic or the device</h3>
+  <p><strong>Threat:</strong> an adversary obtains the BIP39 mnemonic or an unlocked device and signs as the owner.</p>
+  <p><strong>Mitigation:</strong> the scenarios in <a href="#wallet-security">Wallet Security</a>, including
+    <a href="#delegated-revocation">Delegated Revocation</a> when the owner has lost access to their Wallet.</p>
+  <p><strong>Residual risk:</strong> until a revocation has propagated, signatures made with the stolen keys are
+    valid. A revocation object does not expire, so the trusted Peer holding a Delegated Revocation can revoke the
+    owner's DID at any time, also without the owner's consent.</p>
+
+  <h3 id="tm-malicious-relay">Malicious Relay Peers</h3>
+  <table>
+    <thead>
+    <tr>
+      <th>Behaviour</th>
+      <th>Effect and mitigation</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>Fabricating entries</td>
+      <td>Prevented. Every entry carries the full signed Registration, which every Peer validates independently.</td>
+    </tr>
+    <tr>
+      <td>Withholding entries or revocations</td>
+      <td>Detectable, and repaired by <a href="#reconciliation">reconciliation</a>, which merges the valid entries
+        of multiple Relay Peers. A single honest Relay Peer is sufficient, provided the client reaches it.
+      </td>
+    </tr>
+    <tr>
+      <td>Assigning misleading epochs to entries</td>
+      <td>Entries may be missed by delta synchronization based on <code>since</code>. Full reconciliation still
+        recovers them.
+      </td>
+    </tr>
+    <tr>
+      <td>Misreporting the entry count</td>
+      <td>Skews <a href="#subnetwork-assignment">Subnetwork Assignment</a>; does not affect the validity of any
+        entry.
+      </td>
+    </tr>
+    <tr>
+      <td>Refusing service</td>
+      <td>Clients skip unresponsive Relay Peers (see <a href="#srv-discovery">Relay Discovery via SRV Records</a> and
+        the <a href="#traversal-algorithm">Ring Traversal Algorithm</a>).
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h3 id="tm-eclipse">Eclipse attacks and stale ledgers</h3>
+  <p><strong>Threat:</strong> an adversary controls every Relay Peer a Wallet reaches, for example by
+    compromising DNS, the <code>SRV</code> records, or the network path of the Wallet. It then withholds a
+    revocation, so that the Wallet accepts a revoked DID.</p>
+  <p><strong>Mitigation:</strong> because all ledger data is self-verifying, such an adversary cannot forge entries;
+    it can only withhold them. When at least two Relay Peers are reachable, Wallets MUST obtain deltas from at least two
+    distinct Relay Peers, including Relay Peers from their cached list of known Relay Peers, and MUST compare the
+    resulting root hashes; on a mismatch, the Wallet MUST perform <a href="#reconciliation">reconciliation</a>.
+    Zones MUST be signed with DNSSEC, and Relay Peers MUST serve the
+    <a href="#ssimpl-api-specification">SSIMPL API</a> over TLS.</p>
+  <p><strong>Residual risk:</strong> a Wallet that cannot reach any honest Relay Peer cannot learn about new
+    revocations. Verifiers handling high-value transactions SHOULD treat a ledger that has not been synchronized
+    recently as insufficient.</p>
+
+  <h3 id="tm-dns">Compromise of the DNS controller</h3>
+  <p><strong>Threat:</strong> the party that assigns node indices and maintains the zone is compromised or acts
+    maliciously.</p>
+  <p><strong>Effect:</strong> it can refuse to admit new Relay Peers, remove Relay Peers from DNS, or point names at
+    Relay Peers of its own. This affects availability and enables the eclipse attack described above. It cannot
+    forge or alter ledger entries. Delegating each country zone to a different operator limits the impact to
+    that country.</p>
+
+  <h3 id="tm-sybil">Multiple identities per person</h3>
+  <p><strong>Threat:</strong> one person controls several valid identities.</p>
+  <p><strong>Mitigation:</strong> one active DID per Trust Anchor, enforced through <code>taHash</code>.</p>
+  <p><strong>Residual risk:</strong> people who hold several valid passports, such as citizens of multiple
+    countries or holders of a second passport issued by the same state, can register one identity per
+    passport.</p>
+
+  <h3 id="tm-replay">Replay of presentations</h3>
+  <p><strong>Threat:</strong> a verifier, or anyone who intercepts a presentation, reuses it elsewhere.</p>
+  <p><strong>Mitigation:</strong> a presentation such as the <a href="#ssimpl-jwt">SSIMPL JWT</a> carries a unique
+    identifier (<code>jti</code>) and an expiry. Verifiers MUST additionally require the presentation to be bound
+    to a challenge they have chosen themselves, carried in the <code>nonce</code> claim.</p>
+</section>
+
+<hr/>
+
+<section id="privacy-considerations">
+  <h1>Privacy Considerations</h1>
+
+  <h2 id="privacy-design-choice">Design Choice: Verifiability over Unlinkability</h2>
+  <p>SSIMPL stores the full signed Registration of every identity, including its
+    <a href="#ta-proof">TrustAnchorProof</a>, on a ledger that every Peer holds. This makes every entry independently
+    verifiable by anyone, at any time, without trusting the Relay Peers or any other party. It also means that the
+    passport-derived values in every entry are public. This trade-off is deliberate: SSIMPL favours independent
+    verifiability over unlinkability. A SSIMPL DID is therefore <em>pseudonymous towards parties that do not know
+    the owner's passport</em>, and not anonymous.</p>
+
+  <h2 id="privacy-public-data">Data on the Ledger</h2>
+  <table>
+    <thead>
+    <tr>
+      <th>Value</th>
+      <th>Who can link it to a person</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>Country (and subnetwork) in the DID</td>
+      <td>Everyone. Every DID discloses the issuing state of its Trust Anchor.</td>
+    </tr>
+    <tr>
+      <td><code>taHash</code> and the DG1 hash</td>
+      <td>Anyone who knows the data printed in the machine-readable zone (MRZ) of the passport, such as a party
+        that has seen the passport or holds a copy of it. These hashes are computed from low-entropy data and can
+        also be confirmed by guessing.
+      </td>
+    </tr>
+    <tr>
+      <td>SOD signature, DG15 (AA public key), DG2 hash, other DG hashes</td>
+      <td>Anyone who has read the chip. These values are unique to one passport.</td>
+    </tr>
+    <tr>
+      <td><code>taExpirationDate</code>, DS certificate</td>
+      <td>Not unique on their own, but they narrow down the issue date and issuing batch.</td>
+    </tr>
+    <tr>
+      <td><code>claims</code></td>
+      <td>Everyone, if claims are included. Wallets MUST NOT include claims in a Registration.</td>
+    </tr>
+    </tbody>
+  </table>
+  <p>The AA public key also appears in revocations. Ledger entries remain until they expire.</p>
+  <p class="note">The values above may qualify as personal data under data-protection law, such as the GDPR, also
+    in hashed form. Operators of Relay Peers SHOULD assess their obligations accordingly.</p>
+
+  <h2 id="privacy-presentations">Presentations</h2>
+  <ul>
+    <li>A presentation that includes a <a href="#ta-proof">TrustAnchorProof</a>, as in Level 0 and the
+      <a href="#ssimpl-jwt">SSIMPL JWT</a>, carries the same unique values in every presentation. Verifiers that
+      compare presentations can link them, and can link them to the registered DID on the ledger.
+    </li>
+    <li>Claims can only be proven per data group. Proving a name from DG1 reveals the complete MRZ, including the
+      date of birth and document number. Wallets MUST inform users which data a requested scope reveals before
+      the user approves it.
+    </li>
+    <li>Verifiers SHOULD request the lowest <a href="#levels-of-authentication">level of authentication</a>
+      sufficient for their purpose, and SHOULD NOT store Trust Anchor material longer than necessary.
+    </li>
+  </ul>
+
+  <h2 id="privacy-child-keys">Child Keys</h2>
+  <p>Child keys used for ephemeral DIDs MUST be derived with hardened BIP32 derivation [[BIP32]]. With non-hardened
+    derivation, anyone who learns the parent's extended public key can derive all child public keys, and a leaked
+    child private key together with that key reveals the parent private key.</p>
+  <p>Child DIDs are unlinkable to each other and to the registered DID only if their presentations carry no Trust
+    Anchor material and no signature by the parent key.</p>
+
+  <h2 id="privacy-network">Network Metadata</h2>
+  <ul>
+    <li>Relay Peers see the IP addresses of the Wallets that contact them, and the timing of their requests.</li>
+    <li>Downloading the ledger of a foreign subnetwork reveals to the serving Relay Peer that the Wallet interacts
+      with an identity from that subnetwork.
+    </li>
+    <li>The holder of a Delegated Revocation learns the owner's DID and AA public key.</li>
+  </ul>
+</section>
+
 <hr/>
 
 <section>
@@ -1181,8 +1535,8 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
     <tr>
       <td>data</td>
       <td>object</td>
-      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being registered along with the AA public
-        key.
+      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being registered, including the
+        AA public key (<code>proof.dg15</code>) and the <a href="#aa-binding">Active Authentication binding</a>.
       </td>
     </tr>
     <tr>
@@ -1344,7 +1698,10 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       "publicKey": "&lt;Multibase-encoded public key bytes&gt;",
       "algorithm": "&lt;algorithm id&gt;",
       "value": "&lt;Multibase-encoded signature bytes&gt;"
-    }
+    },
+    "dg15": "&lt;Multibase-encoded DG15 (AA public key)&gt;",
+    "aaChallenge": "&lt;Multibase-encoded 8-byte challenge&gt;",
+    "aaSignature": "&lt;Multibase-encoded AA signature&gt;"
   }
 }</code></pre>
 
@@ -1369,7 +1726,53 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
       <code>the CSCA</code>.
     </li>
     <li>Verify <code>CSCA</code> is present on the ICAO master list.</li>
+    <li>Verify the Active Authentication binding as described in <a href="#aa-binding">Active Authentication
+      Binding</a>.
+    </li>
   </ol>
+  <p>A <code>TrustAnchorProof</code> of type <code>ICAO_EPASSPORT</code> is valid only if all of the above steps
+    succeed. Peers MUST reject a Registration whose <code>TrustAnchorProof</code> fails any step, including one
+    that lacks <code>proof.dg15</code>, <code>proof.aaChallenge</code> or <code>proof.aaSignature</code>.</p>
+
+  <h4 id="aa-binding">Active Authentication Binding</h4>
+  <p>
+    Passive authentication (steps 2 to 4) proves that the passport data is genuine, but not that the registrant
+    holds the physical chip: anyone who has ever read the chip can copy that data. Active Authentication (AA), as
+    defined in [[ICAO9303]] Part 11, closes this gap. The chip signs a challenge with a private key that cannot
+    be read from the chip. By deriving that challenge from the DID, the signature proves that the chip itself
+    signed <em>this</em> DID.
+  </p>
+  <p>The Wallet MUST compute the challenge as:</p>
+  <pre class="nohighlight">
+aaChallenge = first 8 bytes of SHA-256( did-bytes )
+  </pre>
+  <p>
+    Where <code>did-bytes</code> is the 37-byte payload of the DID being registered (see
+    <a href="#did-encoding">Byte Layout</a>). The Wallet sends this challenge to the chip during Active
+    Authentication and stores the chip's response as <code>proof.aaSignature</code>.
+  </p>
+  <p>To verify the binding, a Peer MUST:</p>
+  <ol>
+    <li>Verify that the hash of <code>proof.dg15</code> equals the DG15 entry in
+      <code>proof.dataGroupHashes</code>. This proves that the AA public key belongs to this passport.
+    </li>
+    <li>Decode the DID of the Registration to its 37-byte payload, recompute the challenge as above, and verify
+      that it equals <code>proof.aaChallenge</code>.
+    </li>
+    <li>Verify <code>proof.aaSignature</code> over <code>proof.aaChallenge</code> with the public key in
+      <code>proof.dg15</code>, using the signature scheme defined for Active Authentication in [[ICAO9303]] Part 11.
+    </li>
+  </ol>
+  <p class="note">
+    Passports that do not support Active Authentication (no DG15) cannot produce this binding, and therefore
+    cannot be used as a Trust Anchor.
+  </p>
+  <p class="warning">
+    The chip signs any challenge it is given. A malicious reader that has the chip in range, for example a
+    compromised terminal at a hotel or border crossing, can request a signature over a challenge derived from a
+    DID of its own choosing. The binding protects against copied passport data, not against a malicious reader
+    with access to the chip. See <a href="#tm-physical-access">Temporary physical access to the passport</a>.
+  </p>
 
   <p class="note">The full <code>proof.dataGroupHashes</code> must be provided in its entirety. The SOD signature
     is computed over the complete encoded hash list, not over individual entries. Omitting any
@@ -1388,6 +1791,7 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
   "iat": 1765396800,                     // Issued at (NumericDate)
   "exp": 1765400400,                     // Optional expiry (NumericDate)
   "jti": "&lt;unique-token-id&gt;",        // Prevent replay attacks
+  "nonce": "&lt;verifier-challenge&gt;",     // Challenge chosen by the verifier
   "trustAnchor": {
     "type": "ICAO_EPASSPORT",
     "claims": {
@@ -1409,6 +1813,9 @@ seed = HASH( mnemonic || HASH( aa_public_key ) )
         "algorithm": "&lt;algorithm id&gt;",
         "value": "&lt;Multibase-encoded-SOD-signature&gt;"
       },
+      "dg15": "&lt;Multibase-encoded DG15 (AA public key)&gt;",
+      "aaChallenge": "&lt;Multibase-encoded 8-byte challenge&gt;",
+      "aaSignature": "&lt;Multibase-encoded AA signature&gt;",
       //optional, necessary for proving the claims, but contains more data than the actual claims, like the SSN
       "DG1": "P&lt;NLDDOE&lt;&lt;JOHN&lt;WILLIAM&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;ABC1X10A99NLD8805304M2911135215802147&lt;&lt;&lt;&lt;&lt;72"
     }

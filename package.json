@@ -1,0 +1,11 @@
+{
+  "name": "ssimpl-spec",
+  "private": true,
+  "description": "SSIMPL specification, built with ReSpec",
+  "scripts": {
+    "build": "respec --src src/index.html --out index.html"
+  },
+  "devDependencies": {
+    "respec": "^37.8.1"
+  }
+}

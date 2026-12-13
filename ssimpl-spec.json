@@ -278,7 +278,8 @@
             "type": "string"
           },
           "AAChallenge": {
-            "type": "string"
+            "type": "string",
+            "description": "The 8-byte Active Authentication challenge. MUST equal the first 8 bytes of SHA-256 over the 37-byte payload of the DID being registered; see Active Authentication Binding in the specification."
           },
           "SOD": {
             "type": "string"
@@ -331,6 +332,17 @@
               },
               "relay_did": {
                 "type": "string"
+              },
+              "subnetwork": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255,
+                "description": "Index of the subnetwork whose ledger this Relay Peer holds."
+              },
+              "entry_count": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of valid entries in this Relay Peer's ledger. Used by new Wallets for subnetwork assignment."
               }
             }
           },

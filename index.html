@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" dir="ltr"><head>
 <meta charset="utf-8">
-<meta name="generator" content="ReSpec 37.8.1">
+<meta name="generator" content="ReSpec 37.8.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <style>
 span.example-title{text-transform:none}:is(aside,div).example,div.illegal-example{clear:both;margin:1em 0;padding:.5em;position:relative}div.illegal-example{color:red}div.illegal-example p{color:#000}aside.example div.example{background:#fff;border-color:#999;border-left-width:.1em}
@@ -136,14 +136,19 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
       "href": "https://www.icao.int/publications/doc-series/doc-9303",
       "id": "icao9303"
     },
+    "RFC2782": {
+      "title": "A DNS RR for specifying the location of services (DNS SRV)",
+      "href": "https://www.rfc-editor.org/rfc/rfc2782",
+      "id": "rfc2782"
+    },
     "Multibase": {
       "title": "The Multibase Data Format",
       "href": "https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html",
       "id": "multibase"
     }
   },
-  "publishISODate": "2026-12-10T00:00:00.000Z",
-  "generatedSubtitle": "Unofficial Draft 10 December 2026"
+  "publishISODate": "2026-12-13T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 13 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -151,7 +156,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 <body class="h-entry"><div class="head">
     
     <h1 id="title" class="title">SSIMPL Specification</h1> 
-    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-10">10 December 2026</time></p>
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-13">13 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -201,8 +206,8 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     SSIMPL defines a self-sovereign identity framework backed by
     government-issued trust anchors and a peer-validated ledger.
   </p>
-</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#document-status"><bdi class="secno">1. </bdi>Document Status</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">2. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#introduction"><bdi class="secno">3. </bdi>Introduction</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">4. </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#identity-trust-model"><bdi class="secno">4.1 </bdi>Identity Trust Model</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#considerations"><bdi class="secno">4.1.1 </bdi>Considerations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#levels-of-authentication"><bdi class="secno">4.2 </bdi>Levels of Authentication</a></li><li class="tocline"><a class="tocxref" href="#roles"><bdi class="secno">4.3 </bdi>Roles</a></li></ol></li><li class="tocline"><a class="tocxref" href="#did-method"><bdi class="secno">5. </bdi>The <code>did:ssimpl</code> Method</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#did-syntax"><bdi class="secno">5.1 </bdi>DID Syntax</a></li><li class="tocline"><a class="tocxref" href="#did-encoding"><bdi class="secno">5.2 </bdi>Byte Layout</a></li><li class="tocline"><a class="tocxref" href="#did-decoding"><bdi class="secno">5.3 </bdi>Decoding Algorithm</a></li><li class="tocline"><a class="tocxref" href="#did-key-derivation"><bdi class="secno">5.4 </bdi>Key Derivation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#network-addressing"><bdi class="secno">6. </bdi>Network Addressing</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#network-structure"><bdi class="secno">6.1 </bdi>Network Structure</a></li><li class="tocline"><a class="tocxref" href="#dns-addressing"><bdi class="secno">6.2 </bdi>DNS Addressing Scheme</a></li><li class="tocline"><a class="tocxref" href="#network-resolution"><bdi class="secno">6.3 </bdi>Network Resolution from a DID</a></li><li class="tocline"><a class="tocxref" href="#network-segregation"><bdi class="secno">6.4 </bdi>Network Segregation and Ledger Size</a></li><li class="tocline"><a class="tocxref" href="#cross-network"><bdi class="secno">6.5 </bdi>Cross-Network Verification</a></li></ol></li><li class="tocline"><a class="tocxref" href="#wallet-specification"><bdi class="secno">7. </bdi>Wallet Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#wallet-requirements"><bdi class="secno">7.1 </bdi>Wallet Requirements</a></li><li class="tocline"><a class="tocxref" href="#wallet-functionality"><bdi class="secno">7.2 </bdi>Wallet Functionality</a></li><li class="tocline"><a class="tocxref" href="#wallet-security"><bdi class="secno">7.3 </bdi>Wallet Security</a></li><li class="tocline"><a class="tocxref" href="#revocation"><bdi class="secno">7.4 </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#delegated-revocation"><bdi class="secno">7.5 </bdi>Delegated Revocation</a></li><li class="tocline"><a class="tocxref" href="#activation-process-in-case-of-an-e-passport-"><bdi class="secno">7.6 </bdi>Example activation Process</a></li></ol></li><li class="tocline"><a class="tocxref" href="#relay-peer-specification"><bdi class="secno">8. </bdi>Relay Peer Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-responsibilities"><bdi class="secno">8.1 </bdi>Relay Peer Responsibilities</a></li><li class="tocline"><a class="tocxref" href="#relay-peer-bootstrap-and-verification"><bdi class="secno">8.2 </bdi>Relay Peer Bootstrap and Verification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-registration"><bdi class="secno">8.2.1 </bdi>Relay Peer Bootstrapping</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#traversal-algorithm"><bdi class="secno">9. </bdi>Ring Traversal Algorithm</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#for-discovery-finding-any-single-responsive-peer"><bdi class="secno">9.1 </bdi>For discovery (finding any single responsive peer)</a></li><li class="tocline"><a class="tocxref" href="#for-gossip-propagation-pushing-a-ledger-change"><bdi class="secno">9.2 </bdi>For gossip propagation (pushing a ledger change)</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ledger-specification"><bdi class="secno">10. </bdi>Ledger Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#goals"><bdi class="secno">10.1 </bdi>Goals</a></li><li class="tocline"><a class="tocxref" href="#state-and-canonical-construction"><bdi class="secno">10.2 </bdi>State and Canonical Construction</a></li><li class="tocline"><a class="tocxref" href="#merkle-tree"><bdi class="secno">10.3 </bdi>Merkle Tree</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#mt-structure"><bdi class="secno">10.3.1 </bdi>Structure</a></li><li class="tocline"><a class="tocxref" href="#updates"><bdi class="secno">10.3.2 </bdi>Updates</a></li><li class="tocline"><a class="tocxref" href="#merkle-proofs"><bdi class="secno">10.3.3 </bdi>Merkle Proofs</a></li></ol></li><li class="tocline"><a class="tocxref" href="#validation-rules"><bdi class="secno">10.4 </bdi>Validation Rules</a></li><li class="tocline"><a class="tocxref" href="#pruning-and-mutability"><bdi class="secno">10.5 </bdi>Pruning and Mutability</a></li><li class="tocline"><a class="tocxref" href="#reconciliation"><bdi class="secno">10.6 </bdi>Reconciliation</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-error-handling"><bdi class="secno">10.6.1 </bdi>Relay Peer Ledger Divergence</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ledger-reconciliation"><bdi class="secno">10.7 </bdi>Ledger Reconciliation</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#motivation"><bdi class="secno">10.7.1 </bdi>Motivation</a></li><li class="tocline"><a class="tocxref" href="#the-completeness-principle"><bdi class="secno">10.7.2 </bdi>The Completeness Principle</a></li><li class="tocline"><a class="tocxref" href="#reconciliation-procedure"><bdi class="secno">10.7.3 </bdi>Reconciliation Procedure</a></li><li class="tocline"><a class="tocxref" href="#security-properties"><bdi class="secno">10.7.4 </bdi>Security Properties</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#conclusion"><bdi class="secno">11. </bdi>Conclusion</a></li><li class="tocline"><a class="tocxref" href="#canonicalization-rules"><bdi class="secno">12. </bdi>Canonicalization Rules</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-serialization"><bdi class="secno">12.1 </bdi>Object Serialization</a></li><li class="tocline"><a class="tocxref" href="#nested-objects"><bdi class="secno">12.2 </bdi>Nested Objects</a></li><li class="tocline"><a class="tocxref" href="#signature-message"><bdi class="secno">12.3 </bdi>Signature Message</a></li><li class="tocline"><a class="tocxref" href="#deterministic-encoding"><bdi class="secno">12.4 </bdi>Deterministic Encoding</a></li><li class="tocline"><a class="tocxref" href="#verification-procedure"><bdi class="secno">12.5 </bdi>Verification Procedure</a></li><li class="tocline"><a class="tocxref" href="#rationale"><bdi class="secno">12.6 </bdi>Rationale</a></li><li class="tocline"><a class="tocxref" href="#canonical-signature-object-pattern"><bdi class="secno">12.7 </bdi>Canonical Signature Object Pattern</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#structure"><bdi class="secno">12.7.1 </bdi>Structure</a></li></ol></li><li class="tocline"><a class="tocxref" href="#canonical-ta-hash"><bdi class="secno">12.8 </bdi>Canonical creation of the Trust Anchor Hash (ePassport implementation)</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#usage"><bdi class="secno">12.8.1 </bdi>Usage</a></li><li class="tocline"><a class="tocxref" href="#rules-and-notes"><bdi class="secno">12.8.2 </bdi>Rules and Notes</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#ssimpl-api-specification"><bdi class="secno">13. </bdi>SSIMPL API Specification
-  </a><ol class="toc"><li class="tocline"><a class="tocxref" href="#register-did"><bdi class="secno">13.1 </bdi>Register a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#revoke-did"><bdi class="secno">13.2 </bdi>Revoke a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#request-delta"><bdi class="secno">13.3 </bdi>Request a Delta</a></li><li class="tocline"><a class="tocxref" href="#shared-object-schemas"><bdi class="secno">13.4 </bdi>Shared Object Schemas</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#signedobject-signed-t"><bdi class="secno">13.4.1 </bdi>SignedObject (Signed&lt;T&gt;)</a></li><li class="tocline"><a class="tocxref" href="#signedobject-registration"><bdi class="secno">13.4.2 </bdi>SignedObject: Registration</a></li><li class="tocline"><a class="tocxref" href="#signedobject-signedobject-revocation"><bdi class="secno">13.4.3 </bdi>SignedObject: SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#signedobject-revocation"><bdi class="secno">13.4.4 </bdi>SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#revocation-payload"><bdi class="secno">13.4.5 </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#ta-proof"><bdi class="secno">13.4.6 </bdi>TrustAnchorProof</a></li><li class="tocline"><a class="tocxref" href="#example-in-case-an-epassport-is-used-as-ta"><bdi class="secno">13.4.7 </bdi>Example (in case an ePassport is used as TA):</a></li><li class="tocline"><a class="tocxref" href="#ssimpl-jwt"><bdi class="secno">13.4.8 </bdi>SSIMPL JWT</a></li><li class="tocline"><a class="tocxref" href="#signatureenvelope"><bdi class="secno">13.4.9 </bdi>SignatureEnvelope</a></li><li class="tocline"><a class="tocxref" href="#signature"><bdi class="secno">13.4.10 </bdi>Signature</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltarequest"><bdi class="secno">13.4.11 </bdi>LedgerDeltaRequest</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltaresponse"><bdi class="secno">13.4.12 </bdi>LedgerDeltaResponse</a></li><li class="tocline"><a class="tocxref" href="#ledger-entry"><bdi class="secno">13.4.13 </bdi>LedgerEntry</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#subscription-based-credential-distribution"><bdi class="secno">A. </bdi>Subscription-Based Credential Distribution</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subscription-model"><bdi class="secno">A.1 </bdi>Subscription Model</a></li><li class="tocline"><a class="tocxref" href="#subscription-properties"><bdi class="secno">A.2 </bdi>Subscription Properties</a></li><li class="tocline"><a class="tocxref" href="#subscription-flow"><bdi class="secno">A.3 </bdi>Subscription Flow</a></li><li class="tocline"><a class="tocxref" href="#verification"><bdi class="secno">A.4 </bdi>Verification</a></li><li class="tocline"><a class="tocxref" href="#revocation-and-expiry"><bdi class="secno">A.5 </bdi>Revocation and Expiry</a></li><li class="tocline"><a class="tocxref" href="#security-considerations"><bdi class="secno">A.6 </bdi>Security Considerations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">B. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">B.1 </bdi>Normative references</a></li></ol></li></ol></nav>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#document-status"><bdi class="secno">1. </bdi>Document Status</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">2. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#introduction"><bdi class="secno">3. </bdi>Introduction</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">4. </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#identity-trust-model"><bdi class="secno">4.1 </bdi>Identity Trust Model</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#considerations"><bdi class="secno">4.1.1 </bdi>Considerations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#levels-of-authentication"><bdi class="secno">4.2 </bdi>Levels of Authentication</a></li><li class="tocline"><a class="tocxref" href="#roles"><bdi class="secno">4.3 </bdi>Roles</a></li></ol></li><li class="tocline"><a class="tocxref" href="#did-method"><bdi class="secno">5. </bdi>The <code>did:ssimpl</code> Method</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#did-syntax"><bdi class="secno">5.1 </bdi>DID Syntax</a></li><li class="tocline"><a class="tocxref" href="#did-encoding"><bdi class="secno">5.2 </bdi>Byte Layout</a></li><li class="tocline"><a class="tocxref" href="#did-decoding"><bdi class="secno">5.3 </bdi>Decoding Algorithm</a></li><li class="tocline"><a class="tocxref" href="#did-key-derivation"><bdi class="secno">5.4 </bdi>Key Derivation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#network-addressing"><bdi class="secno">6. </bdi>Network Addressing</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#network-structure"><bdi class="secno">6.1 </bdi>Network Structure</a></li><li class="tocline"><a class="tocxref" href="#dns-addressing"><bdi class="secno">6.2 </bdi>DNS Addressing Scheme</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#srv-discovery"><bdi class="secno">6.2.1 </bdi>Relay Discovery via SRV Records</a></li></ol></li><li class="tocline"><a class="tocxref" href="#network-resolution"><bdi class="secno">6.3 </bdi>Network Resolution from a DID</a></li><li class="tocline"><a class="tocxref" href="#network-segregation"><bdi class="secno">6.4 </bdi>Network Segregation and Ledger Size</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subnetwork-assignment"><bdi class="secno">6.4.1 </bdi>Subnetwork Assignment</a></li></ol></li><li class="tocline"><a class="tocxref" href="#cross-network"><bdi class="secno">6.5 </bdi>Cross-Network Verification</a></li></ol></li><li class="tocline"><a class="tocxref" href="#wallet-specification"><bdi class="secno">7. </bdi>Wallet Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#wallet-requirements"><bdi class="secno">7.1 </bdi>Wallet Requirements</a></li><li class="tocline"><a class="tocxref" href="#wallet-functionality"><bdi class="secno">7.2 </bdi>Wallet Functionality</a></li><li class="tocline"><a class="tocxref" href="#wallet-security"><bdi class="secno">7.3 </bdi>Wallet Security</a></li><li class="tocline"><a class="tocxref" href="#revocation"><bdi class="secno">7.4 </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#delegated-revocation"><bdi class="secno">7.5 </bdi>Delegated Revocation</a></li><li class="tocline"><a class="tocxref" href="#activation-process-in-case-of-an-e-passport-"><bdi class="secno">7.6 </bdi>Example activation Process</a></li></ol></li><li class="tocline"><a class="tocxref" href="#relay-peer-specification"><bdi class="secno">8. </bdi>Relay Peer Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-responsibilities"><bdi class="secno">8.1 </bdi>Relay Peer Responsibilities</a></li><li class="tocline"><a class="tocxref" href="#relay-peer-bootstrap-and-verification"><bdi class="secno">8.2 </bdi>Relay Peer Bootstrap and Verification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-registration"><bdi class="secno">8.2.1 </bdi>Relay Peer Bootstrapping</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#traversal-algorithm"><bdi class="secno">9. </bdi>Ring Traversal Algorithm</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#walking-the-ring"><bdi class="secno">9.1 </bdi>Walking the ring</a></li><li class="tocline"><a class="tocxref" href="#for-discovery-finding-any-single-responsive-peer"><bdi class="secno">9.2 </bdi>For discovery (finding any single responsive peer)</a></li><li class="tocline"><a class="tocxref" href="#for-gossip-propagation-pushing-a-ledger-change"><bdi class="secno">9.3 </bdi>For gossip propagation (pushing a ledger change)</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ledger-specification"><bdi class="secno">10. </bdi>Ledger Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#goals"><bdi class="secno">10.1 </bdi>Goals</a></li><li class="tocline"><a class="tocxref" href="#state-and-canonical-construction"><bdi class="secno">10.2 </bdi>State and Canonical Construction</a></li><li class="tocline"><a class="tocxref" href="#merkle-tree"><bdi class="secno">10.3 </bdi>Merkle Tree</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#mt-structure"><bdi class="secno">10.3.1 </bdi>Structure</a></li><li class="tocline"><a class="tocxref" href="#updates"><bdi class="secno">10.3.2 </bdi>Updates</a></li><li class="tocline"><a class="tocxref" href="#merkle-proofs"><bdi class="secno">10.3.3 </bdi>Merkle Proofs</a></li></ol></li><li class="tocline"><a class="tocxref" href="#validation-rules"><bdi class="secno">10.4 </bdi>Validation Rules</a></li><li class="tocline"><a class="tocxref" href="#pruning-and-mutability"><bdi class="secno">10.5 </bdi>Pruning and Mutability</a></li><li class="tocline"><a class="tocxref" href="#reconciliation"><bdi class="secno">10.6 </bdi>Reconciliation</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#relay-peer-error-handling"><bdi class="secno">10.6.1 </bdi>Relay Peer Ledger Divergence</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ledger-reconciliation"><bdi class="secno">10.7 </bdi>Ledger Reconciliation</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#motivation"><bdi class="secno">10.7.1 </bdi>Motivation</a></li><li class="tocline"><a class="tocxref" href="#the-completeness-principle"><bdi class="secno">10.7.2 </bdi>The Completeness Principle</a></li><li class="tocline"><a class="tocxref" href="#reconciliation-procedure"><bdi class="secno">10.7.3 </bdi>Reconciliation Procedure</a></li><li class="tocline"><a class="tocxref" href="#security-properties"><bdi class="secno">10.7.4 </bdi>Security Properties</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#threat-model"><bdi class="secno">11. </bdi>Threat Model</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#tm-assets"><bdi class="secno">11.1 </bdi>Assets</a></li><li class="tocline"><a class="tocxref" href="#tm-trust-assumptions"><bdi class="secno">11.2 </bdi>Trust Assumptions</a></li><li class="tocline"><a class="tocxref" href="#tm-threats"><bdi class="secno">11.3 </bdi>Threats and Mitigations</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#tm-copied-data"><bdi class="secno">11.3.1 </bdi>Copied passport data</a></li><li class="tocline"><a class="tocxref" href="#tm-physical-access"><bdi class="secno">11.3.2 </bdi>Temporary physical access to the passport</a></li><li class="tocline"><a class="tocxref" href="#tm-key-compromise"><bdi class="secno">11.3.3 </bdi>Theft of the mnemonic or the device</a></li><li class="tocline"><a class="tocxref" href="#tm-malicious-relay"><bdi class="secno">11.3.4 </bdi>Malicious Relay Peers</a></li><li class="tocline"><a class="tocxref" href="#tm-eclipse"><bdi class="secno">11.3.5 </bdi>Eclipse attacks and stale ledgers</a></li><li class="tocline"><a class="tocxref" href="#tm-dns"><bdi class="secno">11.3.6 </bdi>Compromise of the DNS controller</a></li><li class="tocline"><a class="tocxref" href="#tm-sybil"><bdi class="secno">11.3.7 </bdi>Multiple identities per person</a></li><li class="tocline"><a class="tocxref" href="#tm-replay"><bdi class="secno">11.3.8 </bdi>Replay of presentations</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#privacy-considerations"><bdi class="secno">12. </bdi>Privacy Considerations</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#privacy-design-choice"><bdi class="secno">12.1 </bdi>Design Choice: Verifiability over Unlinkability</a></li><li class="tocline"><a class="tocxref" href="#privacy-public-data"><bdi class="secno">12.2 </bdi>Data on the Ledger</a></li><li class="tocline"><a class="tocxref" href="#privacy-presentations"><bdi class="secno">12.3 </bdi>Presentations</a></li><li class="tocline"><a class="tocxref" href="#privacy-child-keys"><bdi class="secno">12.4 </bdi>Child Keys</a></li><li class="tocline"><a class="tocxref" href="#privacy-network"><bdi class="secno">12.5 </bdi>Network Metadata</a></li></ol></li><li class="tocline"><a class="tocxref" href="#conclusion"><bdi class="secno">13. </bdi>Conclusion</a></li><li class="tocline"><a class="tocxref" href="#canonicalization-rules"><bdi class="secno">14. </bdi>Canonicalization Rules</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-serialization"><bdi class="secno">14.1 </bdi>Object Serialization</a></li><li class="tocline"><a class="tocxref" href="#nested-objects"><bdi class="secno">14.2 </bdi>Nested Objects</a></li><li class="tocline"><a class="tocxref" href="#signature-message"><bdi class="secno">14.3 </bdi>Signature Message</a></li><li class="tocline"><a class="tocxref" href="#deterministic-encoding"><bdi class="secno">14.4 </bdi>Deterministic Encoding</a></li><li class="tocline"><a class="tocxref" href="#verification-procedure"><bdi class="secno">14.5 </bdi>Verification Procedure</a></li><li class="tocline"><a class="tocxref" href="#rationale"><bdi class="secno">14.6 </bdi>Rationale</a></li><li class="tocline"><a class="tocxref" href="#canonical-signature-object-pattern"><bdi class="secno">14.7 </bdi>Canonical Signature Object Pattern</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#structure"><bdi class="secno">14.7.1 </bdi>Structure</a></li></ol></li><li class="tocline"><a class="tocxref" href="#canonical-ta-hash"><bdi class="secno">14.8 </bdi>Canonical creation of the Trust Anchor Hash (ePassport implementation)</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#usage"><bdi class="secno">14.8.1 </bdi>Usage</a></li><li class="tocline"><a class="tocxref" href="#rules-and-notes"><bdi class="secno">14.8.2 </bdi>Rules and Notes</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#ssimpl-api-specification"><bdi class="secno">15. </bdi>SSIMPL API Specification
+  </a><ol class="toc"><li class="tocline"><a class="tocxref" href="#register-did"><bdi class="secno">15.1 </bdi>Register a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#revoke-did"><bdi class="secno">15.2 </bdi>Revoke a DID/TA</a></li><li class="tocline"><a class="tocxref" href="#request-delta"><bdi class="secno">15.3 </bdi>Request a Delta</a></li><li class="tocline"><a class="tocxref" href="#shared-object-schemas"><bdi class="secno">15.4 </bdi>Shared Object Schemas</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#signedobject-signed-t"><bdi class="secno">15.4.1 </bdi>SignedObject (Signed&lt;T&gt;)</a></li><li class="tocline"><a class="tocxref" href="#signedobject-registration"><bdi class="secno">15.4.2 </bdi>SignedObject: Registration</a></li><li class="tocline"><a class="tocxref" href="#signedobject-signedobject-revocation"><bdi class="secno">15.4.3 </bdi>SignedObject: SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#signedobject-revocation"><bdi class="secno">15.4.4 </bdi>SignedObject: Revocation</a></li><li class="tocline"><a class="tocxref" href="#revocation-payload"><bdi class="secno">15.4.5 </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#ta-proof"><bdi class="secno">15.4.6 </bdi>TrustAnchorProof</a></li><li class="tocline"><a class="tocxref" href="#example-in-case-an-epassport-is-used-as-ta"><bdi class="secno">15.4.7 </bdi>Example (in case an ePassport is used as TA):</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#aa-binding"><bdi class="secno">15.4.7.1 </bdi>Active Authentication Binding</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ssimpl-jwt"><bdi class="secno">15.4.8 </bdi>SSIMPL JWT</a></li><li class="tocline"><a class="tocxref" href="#signatureenvelope"><bdi class="secno">15.4.9 </bdi>SignatureEnvelope</a></li><li class="tocline"><a class="tocxref" href="#signature"><bdi class="secno">15.4.10 </bdi>Signature</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltarequest"><bdi class="secno">15.4.11 </bdi>LedgerDeltaRequest</a></li><li class="tocline"><a class="tocxref" href="#ledgerdeltaresponse"><bdi class="secno">15.4.12 </bdi>LedgerDeltaResponse</a></li><li class="tocline"><a class="tocxref" href="#ledger-entry"><bdi class="secno">15.4.13 </bdi>LedgerEntry</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#subscription-based-credential-distribution"><bdi class="secno">A. </bdi>Subscription-Based Credential Distribution</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subscription-model"><bdi class="secno">A.1 </bdi>Subscription Model</a></li><li class="tocline"><a class="tocxref" href="#subscription-properties"><bdi class="secno">A.2 </bdi>Subscription Properties</a></li><li class="tocline"><a class="tocxref" href="#subscription-flow"><bdi class="secno">A.3 </bdi>Subscription Flow</a></li><li class="tocline"><a class="tocxref" href="#verification"><bdi class="secno">A.4 </bdi>Verification</a></li><li class="tocline"><a class="tocxref" href="#revocation-and-expiry"><bdi class="secno">A.5 </bdi>Revocation and Expiry</a></li><li class="tocline"><a class="tocxref" href="#security-considerations"><bdi class="secno">A.6 </bdi>Security Considerations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">B. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">B.1 </bdi>Normative references</a></li></ol></li></ol></nav>
 
 <section id="document-status"><div class="header-wrapper"><h2 id="x1-document-status"><bdi class="secno">1. </bdi>Document Status</h2><a class="self-link" href="#document-status" aria-label="Permalink for Section 1."></a></div>
   
@@ -217,7 +222,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 </section>
 
 <section id="conformance"><div class="header-wrapper"><h2 id="x2-conformance"><bdi class="secno">2. </bdi>Conformance</h2><a class="self-link" href="#conformance" aria-label="Permalink for Section 2."></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
-        The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, <em class="rfc2119">MUST NOT</em>, and <em class="rfc2119">SHOULD</em> in this document
+        The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, <em class="rfc2119">MUST NOT</em>, <em class="rfc2119">SHOULD</em>, and <em class="rfc2119">SHOULD NOT</em> in this document
         are to be interpreted as described in
         <a href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>
         [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">RFC8174</a></cite>]
@@ -437,9 +442,11 @@ DID keypair = BIP32( seed )</pre>
   </p>
   <pre class="nohighlight">seed = HASH( mnemonic || HASH( aa_public_key ) )</pre>
   <p>
-    This binding ensures that possession of the DID keypair implicitly
-    attests possession of the corresponding passport material, without
-    exposing the AA public key or mnemonic to any external party.
+    This ties the DID keypair to one specific passport: a new passport yields a new DID, even with the same
+    mnemonic. It does <em>not</em> prove possession of the passport, because the AA public key is stored in
+    DG15 and is therefore not secret. Possession of the passport chip is proven by the Active Authentication
+    signature in the <a href="#ta-proof">TrustAnchorProof</a>; see <a href="#aa-binding">Active Authentication
+    Binding</a>.
   </p>
   <div class="note" role="note" id="issue-container-generatedID"><div class="note-title marker" id="h-note"><span>Note</span></div><p class="">
     The salt <em class="rfc2119">MUST</em> be changed between identity rotation events to
@@ -473,49 +480,102 @@ DID keypair = BIP32( seed )</pre>
 
   </section><section id="dns-addressing-scheme"><div class="header-wrapper"><h3 id="dns-addressing"><bdi class="secno">6.2 </bdi>DNS Addressing Scheme</h3><a class="self-link" href="#dns-addressing" aria-label="Permalink for Section 6.2"></a></div>
   <p>
-    Individual nodes are addressed using DNS subdomain names under the networks domain
-    <code>e.g. ssimpl.org</code>. The addressing scheme is:
+    Individual nodes are addressed using DNS subdomain names under the network's domain
+    (e.g. <code>ssimpl.org</code>). Following DNS conventions, the most specific label comes first.
+    The addressing scheme is:
   </p>
-  <pre class="nohighlight">&lt;country&gt;.&lt;subnetwork&gt;.&lt;node&gt;.&lt;domain&gt;</pre>
+  <pre class="nohighlight">&lt;node&gt;.&lt;subnetwork&gt;.&lt;country&gt;.&lt;domain&gt;</pre>
   <p>
-    Where <code>&lt;country&gt;</code> is the lowercase ICAO 9303
-    alpha-3 country code, <code>&lt;subnetwork&gt;</code> is the
-    decimal subnetwork number, and <code>&lt;node&gt;</code> is the
-    decimal node number.
+    Where <code>&lt;node&gt;</code> is the decimal node number, <code>&lt;subnetwork&gt;</code> is the
+    decimal subnetwork number, and <code>&lt;country&gt;</code> is the lowercase ICAO 9303
+    alpha-3 country code.
+  </p>
+  <p>
+    Because each label is a child of the one to its right, <code>&lt;country&gt;.&lt;domain&gt;</code> and
+    <code>&lt;subnetwork&gt;.&lt;country&gt;.&lt;domain&gt;</code> are real parent zones. Each country zone <em class="rfc2119">MAY</em>
+    therefore be delegated to the party that operates the Relay Peers of that country.
   </p>
 
   <aside class="example" id="example-dns-address-examples"><div class="marker">
     <a class="self-link" href="#example-dns-address-examples">Example<bdi> 2</bdi></a><span class="example-title">: DNS address examples</span>
   </div>
     <dl>
-      <dt><code>nld.0.3.ssimpl.org</code></dt>
+      <dt><code>3.0.nld.ssimpl.org</code></dt>
       <dd>Netherlands, subnetwork 0, node 3.</dd>
-      <dt><code>usa.4.12.ssimpl.org</code></dt>
+      <dt><code>12.4.usa.ssimpl.org</code></dt>
       <dd>United States, subnetwork 4, node 12.</dd>
-      <dt><code>deu.0.0.ssimpl.org</code></dt>
+      <dt><code>0.0.deu.ssimpl.org</code></dt>
       <dd>Germany, subnetwork 0, node 0.</dd>
     </dl>
   </aside>
 
   <p>
-    A client wishing to reach any node within a given subnetwork <em class="rfc2119">MAY</em>
-    omit the node segment and resolve at the subnetwork level:
-  </p>
-  <pre class="nohighlight">&lt;country&gt;.&lt;subnetwork&gt;.ssimpl.org   ; any node in subnetwork
-&lt;country&gt;.ssimpl.org                 ; any node in country</pre>
-  <p>
-    DNS wildcard records <em class="rfc2119">SHOULD</em> be configured to support these
-    resolution patterns. The DNS infrastructure does not carry
+    Each node name <em class="rfc2119">MUST</em> resolve (directly, or through a <code>CNAME</code> record) to the Relay Peer's
+    address. Wildcard records <em class="rfc2119">MUST NOT</em> be configured beneath a subnetwork name
+    (e.g. <code>*.0.nld.ssimpl.org</code>): every node index would then resolve, and the
+    <a href="#traversal-algorithm">ring traversal algorithm</a> could not detect the end of the
+    relay ring. The DNS infrastructure does not carry
     authoritative identity data; it serves only as a bootstrap
     mechanism for peer discovery.
   </p>
+
+  <section id="relay-discovery-via-srv-records"><div class="header-wrapper"><h4 id="srv-discovery"><bdi class="secno">6.2.1 </bdi>Relay Discovery via SRV Records</h4><a class="self-link" href="#srv-discovery" aria-label="Permalink for Section 6.2.1"></a></div>
+  <p>
+    A client wishing to reach any Relay Peer within a given subnetwork or country, without knowing a node index,
+    uses DNS <code>SRV</code> records as defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2782" title="A DNS RR for specifying the location of services (DNS SRV)">RFC2782</a></cite>]:
+  </p>
+  <pre class="nohighlight">_ssimpl._tcp.&lt;subnetwork&gt;.&lt;country&gt;.ssimpl.org   ; all live Relay Peers in the subnetwork
+_ssimpl._tcp.&lt;country&gt;.ssimpl.org                 ; all live Relay Peers in the country</pre>
+  <p>
+    Each <code>SRV</code> record lists one Relay Peer: its target is the Relay Peer's node name and its port is the
+    port on which the Relay Peer serves the <a href="#ssimpl-api-specification">SSIMPL API</a>.
+  </p>
+
+  <aside class="example" id="example-srv-records-for-subnetwork-0-of-the-netherlands"><div class="marker">
+    <a class="self-link" href="#example-srv-records-for-subnetwork-0-of-the-netherlands">Example<bdi> 3</bdi></a><span class="example-title">: SRV records for subnetwork 0 of the Netherlands</span>
+  </div>
+    <pre class="nohighlight">_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 0.0.nld.ssimpl.org.
+_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 1.0.nld.ssimpl.org.
+_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 3.0.nld.ssimpl.org.</pre>
+    <p>Node 2 is offline and has been removed from the record set; its node name and index remain assigned.</p>
+  </aside>
+
+  <p>The operator of the zone (see <a href="#relay-peer-registration">Relay Peer Bootstrapping</a>):</p>
+  <ul>
+    <li><em class="rfc2119">MUST</em> add an <code>SRV</code> record for every Relay Peer when its node index is assigned, both at the
+      subnetwork name and at the country name.
+    </li>
+    <li><em class="rfc2119">SHOULD</em> health-check the listed Relay Peers and remove the records of unresponsive Relay Peers, and restore
+      them when they respond again.
+    </li>
+    <li><em class="rfc2119">SHOULD</em> use a short TTL (e.g. 300 seconds), so that removals propagate quickly.</li>
+    <li><em class="rfc2119">SHOULD</em> serve the zone from at least two authoritative name servers on independent networks.</li>
+  </ul>
+
+  <p>A client resolving a subnetwork or country:</p>
+  <ol>
+    <li><em class="rfc2119">MUST</em> query the <code>SRV</code> record set and order the Relay Peers by priority and weight as defined in
+      [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2782" title="A DNS RR for specifying the location of services (DNS SRV)">RFC2782</a></cite>].
+    </li>
+    <li><em class="rfc2119">MUST</em> try the Relay Peers in that order until one responds. A listed Relay Peer that does not respond is
+      skipped; it is not an error condition.
+    </li>
+    <li>If no listed Relay Peer responds, or the <code>SRV</code> query fails, <em class="rfc2119">SHOULD</em> fall back to its cached list of
+      known Relay Peers (see <a href="#wallet-functionality">Wallet Functionality</a>), and then to the
+      <a href="#traversal-algorithm">ring traversal algorithm</a>.
+    </li>
+  </ol>
   <div class="note" role="note" id="issue-container-generatedID-0"><div class="note-title marker" id="h-note-0"><span>Note</span></div><p class="">
+    The <code>SRV</code> record set is a discovery aid, not an authority. Stale or missing records only affect how
+    quickly a client finds a responsive Relay Peer; they never affect the validity of ledger data.
+  </p></div>
+  <div class="note" role="note" id="issue-container-generatedID-1"><div class="note-title marker" id="h-note-1"><span>Note</span></div><p class="">
     Country codes in DNS addresses are lowercase for compatibility
     with DNS conventions, while country codes within DID byte payloads
     are uppercase ASCII per ICAO 9303.
   </p></div>
 
-  </section><section id="network-resolution-from-a-did"><div class="header-wrapper"><h3 id="network-resolution"><bdi class="secno">6.3 </bdi>Network Resolution from a DID</h3><a class="self-link" href="#network-resolution" aria-label="Permalink for Section 6.3"></a></div>
+  </section></section><section id="network-resolution-from-a-did"><div class="header-wrapper"><h3 id="network-resolution"><bdi class="secno">6.3 </bdi>Network Resolution from a DID</h3><a class="self-link" href="#network-resolution" aria-label="Permalink for Section 6.3"></a></div>
   <p>
     Given a <code>did:ssimpl</code> identifier, the corresponding
     network and node are resolved as follows:
@@ -524,19 +584,23 @@ DID keypair = BIP32( seed )</pre>
     <li>
       Decode the DID per the algorithm in
       <a href="#did-decoding" class="sec-ref"><bdi class="secno">5.3 </bdi>Decoding Algorithm</a> to obtain
-      <code>country</code>
+      <code>country</code> and <code>subnetwork</code>.
     </li>
     <li>
-      Construct the DNS address: (start with 0 for subnetwork/node)
-      <code>lower(country).&lt;subnetwork&gt;.&lt;node&gt;.ssimpl.org</code>.
+      To query any peer in the DID's subnetwork (e.g. for ledger
+      synchronization), resolve the <code>SRV</code> record set at
+      <code>_ssimpl._tcp.&lt;subnetwork&gt;.lower(country).ssimpl.org</code>, as described in
+      <a href="#srv-discovery">Relay Discovery via SRV Records</a>.
     </li>
     <li>
-      Resolve via DNS to obtain the peer's IP address and port.
+      To address a specific node whose index is known, construct
+      <code>&lt;node&gt;.&lt;subnetwork&gt;.lower(country).ssimpl.org</code>. If no Relay Peer can be found
+      through the <code>SRV</code> record set, fall back to the
+      <a href="#traversal-algorithm">ring traversal algorithm</a>, starting at node 0.
     </li>
     <li>
-      To query any peer in the same subnetwork (e.g. for ledger
-      synchronization), resolve
-      <code>lower(country).ssimpl.org</code>.
+      Resolve via DNS to obtain the peer's IP address. The port is taken from the Relay Peer's <code>SRV</code>
+      record; if it is not known, the default HTTPS port (443) is used.
     </li>
   </ol>
 
@@ -553,11 +617,43 @@ DID keypair = BIP32( seed )</pre>
     exceed the recommended per-subnetwork ceiling, additional
     subnetworks <em class="rfc2119">MUST</em> be provisioned. Subnetwork assignment for new
     registrations <em class="rfc2119">SHOULD</em> be load-balanced across available subnetworks
-    within the country.
+    within the country, as described in <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
   </p>
 
+  <section id="subnetwork-assignment-0"><div class="header-wrapper"><h4 id="subnetwork-assignment"><bdi class="secno">6.4.1 </bdi>Subnetwork Assignment</h4><a class="self-link" href="#subnetwork-assignment" aria-label="Permalink for Section 6.4.1"></a></div>
+  <p>
+    The subnetwork is part of the DID's byte layout, so it <em class="rfc2119">MUST</em> be chosen before the DID is created, and it
+    cannot change afterwards. No party assigns it: a new Wallet chooses its own subnetwork as follows.
+  </p>
+  <ol>
+    <li>Determine the country from the Trust Anchor (e.g. the issuing state of the ePassport).</li>
+    <li>Query the country-level <code>SRV</code> record set,
+      <code>_ssimpl._tcp.lower(country).ssimpl.org</code>, as described in
+      <a href="#srv-discovery">Relay Discovery via SRV Records</a>. Every target in that set is a node name of the
+      form <code>&lt;node&gt;.&lt;subnetwork&gt;.&lt;country&gt;.ssimpl.org</code>, so the set of distinct
+      <code>&lt;subnetwork&gt;</code> labels is the set of available subnetworks.
+    </li>
+    <li>For each available subnetwork, request the ledger metadata from one responsive Relay Peer of that
+      subnetwork, and read its entry count (see <a href="#relay-peer-responsibilities">Relay Peer
+      Responsibilities</a>).
+    </li>
+    <li>Choose the subnetwork with the lowest entry count. Subnetworks whose entry count has reached the
+      per-subnetwork ceiling <em class="rfc2119">SHOULD NOT</em> be chosen unless no other subnetwork is available. Ties are broken by
+      choosing the lowest subnetwork index.
+    </li>
+    <li>Bootstrap the Wallet with the ledger of the chosen subnetwork, and use that subnetwork in the DID.</li>
+  </ol>
+  <p>
+    If the country-level <code>SRV</code> record set lists no Relay Peers, the Wallet <em class="rfc2119">MUST</em> use subnetwork
+    <code>0</code>.
+  </p>
+  <div class="note" role="note" id="issue-container-generatedID-2"><div class="note-title marker" id="h-note-2"><span>Note</span></div><p class="">
+    Entry counts are reported by Relay Peers and are not cryptographically verified at this point. A Relay Peer that
+    misreports its count can only skew the load balancing; it cannot affect the validity of any DID or ledger entry.
+  </p></div>
+
   <aside class="example" id="example-ledger-size-estimates"><div class="marker">
-    <a class="self-link" href="#example-ledger-size-estimates">Example<bdi> 3</bdi></a><span class="example-title">: Ledger size estimates</span>
+    <a class="self-link" href="#example-ledger-size-estimates">Example<bdi> 4</bdi></a><span class="example-title">: Ledger size estimates</span>
   </div>
     <p>
       At 4 kilobytes per entry and a ceiling of one million identities:
@@ -568,7 +664,7 @@ DID keypair = BIP32( seed )</pre>
     </ul>
   </aside>
 
-  </section><section id="cross-network-verification"><div class="header-wrapper"><h3 id="cross-network"><bdi class="secno">6.5 </bdi>Cross-Network Verification</h3><a class="self-link" href="#cross-network" aria-label="Permalink for Section 6.5"></a></div>
+  </section></section><section id="cross-network-verification"><div class="header-wrapper"><h3 id="cross-network"><bdi class="secno">6.5 </bdi>Cross-Network Verification</h3><a class="self-link" href="#cross-network" aria-label="Permalink for Section 6.5"></a></div>
   <p>
     When a peer encounters a DID from a foreign network, they
     <em class="rfc2119">MUST</em> download the relevant subnetwork ledger before verifying
@@ -628,7 +724,10 @@ DID keypair = BIP32( seed )</pre>
   <ul>
     <li>Before any transaction, the Wallet <em class="rfc2119">MUST</em> call either the Well-known Relay Peer, or one of its known Relay Peers
       for the
-      latest delta.
+      latest delta. The <dfn id="dfn-well-known-relay-peer" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Well-known Relay Peer</dfn> is the first responsive Relay Peer found through the
+      <code>SRV</code> record set of the Wallet's own subnetwork, as described in
+      <a href="#srv-discovery">Relay Discovery via SRV Records</a>. A new Wallet first chooses its subnetwork as
+      described in <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
     </li>
     <li>If the Wallet is new, it must first be bootstrapped. Which means acquiring the full current Ledger. This is done
       by
@@ -636,8 +735,8 @@ DID keypair = BIP32( seed )</pre>
       the
       Wallet <em class="rfc2119">MUST NOT</em> allow any transactions.
     </li>
-    <li>Before any transaction, the Wallet <em class="rfc2119">MUST</em> call either the Well-known Relay Peer, or one of its known Relay Peers
-      for the
+    <li>Before any transaction, the Wallet <em class="rfc2119">MUST</em> call either the <a data-link-type="dfn|abstract-op" href="#dfn-well-known-relay-peer" class="internalDFN" id="ref-for-dfn-well-known-relay-peer-1">Well-known Relay Peer</a>, or one of its known Relay
+      Peers for the
       latest list of known Relay Peers.
     </li>
   </ul>
@@ -690,6 +789,9 @@ DID keypair = BIP32( seed )</pre>
     <li>User installs wallet.</li>
     <li>Wallet prompts for MRZ line.</li>
     <li>NFC scan and extraction of passport data.</li>
+    <li>Choice of a subnetwork (see <a href="#subnetwork-assignment">Subnetwork Assignment</a>) and bootstrapping
+      of that subnetwork's ledger.
+    </li>
     <li>Creation of Verifiable Credential Root (VCR).</li>
     <li>BIP39 mnemonic generation (and presentation to the user).</li>
     <li>BIP32 keypair derivation and storage.</li>
@@ -704,22 +806,26 @@ DID keypair = BIP32( seed )</pre>
   
   <p>The Relay Peer is a special kind of Peer in the sense that it is static and reachable over the internet on a fixed
     hostname. It acts like any other Peer, but it also adds a storage layer for the Ledger and serves as distribution
-    point for the Ledger. All Relay Peers together form a subnetwork on which all other (mobile) Peers 'ride'.
+    point for the Ledger. All Relay Peers of a subnetwork together form a <dfn id="dfn-relay-ring" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">relay ring</dfn> on which all other (mobile) Peers of
+    that subnetwork 'ride'. Each subnetwork has its own relay ring.
     This is purely infrastructural to help communication between Peers. It doesn't give any special privileges or
     authorities to any of the Relay Peers and does therefore still fulfill all requirements to be called
     decentralized.</p>
-  <div class="note" role="note" id="issue-container-generatedID-1"><div class="note-title marker" id="h-note-1"><span>Note</span></div><p class="">Any network can use their own domain</p></div>
-  <p>The ring serves two distinct purposes:</p>
+  <div class="note" role="note" id="issue-container-generatedID-3"><div class="note-title marker" id="h-note-3"><span>Note</span></div><p class="">Any network can use their own domain</p></div>
+  <p>The relay ring serves two distinct purposes:</p>
   <ol>
     <li><strong>Bootstrap and discovery</strong>— any client or new Relay Peer can locate an active peer without
-      prior knowledge, by traversing the ring until a responsive node is found.
+      prior knowledge. Discovery normally uses the <a href="#srv-discovery">SRV record set</a>; traversing the relay
+      ring until a responsive node is found is the fallback.
     </li>
     <li><strong>Exhaustive reconciliation</strong>— a client that detects ledger inconsistency can traverse the
-      entire ring to collect and reconcile all known valid entries.
+      entire relay ring to collect and reconcile all known valid entries.
     </li>
   </ol>
-  <p>Index gaps <em class="rfc2119">MAY</em> occur when a Relay Peer goes permanently offline. Gaps are acceptable and do not
-    affect ring traversal. Re-indexing is outside the scope of this specification.</p>
+  <p>Index gaps <em class="rfc2119">MAY</em> occur when a Relay Peer goes permanently offline. Gaps of fewer than
+    <code>MAX_MISSES</code> consecutive nodes do not affect ring traversal; see
+    <a href="#traversal-algorithm">Ring Traversal Algorithm</a>. Re-indexing is outside the scope of this
+    specification.</p>
 
   <section id="relay-peer-responsibilities-0"><div class="header-wrapper"><h3 id="relay-peer-responsibilities"><bdi class="secno">8.1 </bdi>Relay Peer Responsibilities</h3><a class="self-link" href="#relay-peer-responsibilities" aria-label="Permalink for Section 8.1"></a></div>
   <ul>
@@ -728,10 +834,12 @@ DID keypair = BIP32( seed )</pre>
       receiving
       a new valid ledger entry or revocation, using the <a href="#traversal-algorithm">traversal algorithm</a>.
     </li>
-    <li><strong>Provide metadata</strong> about the ledger.
+    <li><strong>Provide metadata</strong> about the ledger. The ledger metadata <em class="rfc2119">MUST</em> include the Relay Peer's
+      subnetwork index and the number of valid entries in its ledger (the entry count), which new Wallets use for
+      <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
     </li>
   </ul>
-  <div class="note" role="note" id="issue-container-generatedID-2"><div class="note-title marker" id="h-note-2"><span>Note</span></div><p class="">
+  <div class="note" role="note" id="issue-container-generatedID-4"><div class="note-title marker" id="h-note-4"><span>Note</span></div><p class="">
     *if N &gt;= 3, otherwise the minimum quorum should just be <strong>N</strong>
   </p></div>
   </section><section id="relay-peer-bootstrap-and-verification-0"><div class="header-wrapper"><h3 id="relay-peer-bootstrap-and-verification"><bdi class="secno">8.2 </bdi>Relay Peer Bootstrap and Verification</h3><a class="self-link" href="#relay-peer-bootstrap-and-verification" aria-label="Permalink for Section 8.2"></a></div>
@@ -742,18 +850,19 @@ DID keypair = BIP32( seed )</pre>
   <p>Upon first contact with the network:</p>
   <ol>
     <li>The DNS controller assigns the next available index and creates the corresponding DNS record
-      <code>{country}.{subnetworkIndex}.{nodeIndex}.ssimpl.org</code> pointing to the new Relay Peer's hostname. Where the network
-      index can be
-      used to allow for multiple networks to co-exist.
+      <code>{nodeIndex}.{subnetworkIndex}.{country}.ssimpl.org</code> pointing to the new Relay Peer's hostname. The
+      subnetwork index allows a country to be split into multiple subnetworks, each with its own relay ring.
+      The DNS controller also adds the new Relay Peer to the <code>SRV</code> record sets of its subnetwork and
+      country, as described in <a href="#srv-discovery">Relay Discovery via SRV Records</a>.
     </li>
-    <li>Requests deltas from one (or more) of the Relay Peers in the network in chunks based on the time between
+    <li>Requests deltas from one (or more) of the Relay Peers in its relay ring in chunks based on the time between
       two epochs.
       Starting with 0 (Unix Time) if it has never been online and otherwise starting with the epoch it was last online.
     </li>
   </ol>
 
-  <p>Index assignment is strictly sequential: the assigned index <em class="rfc2119">MUST</em> equal the highest currently
-    assigned index plus one. The DNS controller is the sole arbiter of index assignment.</p>
+  <p>Index assignment is strictly sequential per subnetwork: the assigned index <em class="rfc2119">MUST</em> equal the highest currently
+    assigned index in that subnetwork plus one. The DNS controller is the sole arbiter of index assignment.</p>
 
   <p>A newly registered Relay Peer <em class="rfc2119">MAY</em> take several minutes to become discoverable via DNS, due to
     TTL propagation. This is acceptable behavior.</p>
@@ -762,31 +871,52 @@ DID keypair = BIP32( seed )</pre>
 <section id="ring-traversal-algorithm"><div class="header-wrapper"><h2 id="traversal-algorithm"><bdi class="secno">9. </bdi>Ring Traversal Algorithm</h2><a class="self-link" href="#traversal-algorithm" aria-label="Permalink for Section 9."></a></div>
   
 
-  <p>The ring traversal algorithm is used for both peer discovery and gossip propagation. Given a
-    node's own networkIndex <code>n</code> &amp; nodeIndex <code>i</code> and the traversal purpose (discovery or propagation), a client or peer
-    <em class="rfc2119">MUST</em> traverse as follows:</p>
-
-  <section id="for-discovery-finding-any-single-responsive-peer"><div class="header-wrapper"><h3 id="x9-1-for-discovery-finding-any-single-responsive-peer"><bdi class="secno">9.1 </bdi>For discovery (finding any single responsive peer)</h3><a class="self-link" href="#for-discovery-finding-any-single-responsive-peer" aria-label="Permalink for Section 9.1"></a></div>
-
-  <ol>
-    <li>Attempt contact with <code>n.{i+1}.ssimpl.org</code>.</li>
-    <li>If unresponsive, assume end of ring and wrap to <code>0.ssimpl.org</code>.</li>
-    <li>Continue incrementally (<code>1</code>, <code>2</code>, ...) until a responsive peer is found or all indices up to
-      <code>i</code> have been exhausted.
+  <p>The ring traversal algorithm is used for both peer discovery and gossip propagation within a single <a data-link-type="dfn|abstract-op" href="#dfn-relay-ring" class="internalDFN" id="ref-for-dfn-relay-ring-1">relay ring</a>.
+    It uses the following inputs:</p>
+  <ul>
+    <li><code>c</code>: the lowercase country code and <code>s</code>: the subnetwork index of the relay ring.</li>
+    <li><code>i</code>: the traversing node's own node index. A client without a node index uses <code>i = -1</code>.
     </li>
-    <li>An unresponsive node <em class="rfc2119">MUST</em> be skipped; it is not an error condition.</li>
+    <li><code>MAX_MISSES</code>: the number of consecutive misses after which the end of the ring is assumed. The
+      default is <strong>3</strong>.
+    </li>
+  </ul>
+  <p>A <dfn id="dfn-miss" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">miss</dfn> is any attempt where the name <code>{j}.{s}.{c}.ssimpl.org</code> does not resolve, or
+    resolves but the node does not respond. A miss is not an error condition; the node is skipped.</p>
+
+  <section id="walking-the-ring"><div class="header-wrapper"><h3 id="x9-1-walking-the-ring"><bdi class="secno">9.1 </bdi>Walking the ring</h3><a class="self-link" href="#walking-the-ring" aria-label="Permalink for Section 9.1"></a></div>
+  <ol>
+    <li>Set <code>j = i + 1</code> and <code>misses = 0</code>.</li>
+    <li>Attempt contact with <code>{j}.{s}.{c}.ssimpl.org</code>.</li>
+    <li>On a response, visit the node (see below) and reset <code>misses</code> to 0. On a <a data-link-type="dfn|abstract-op" href="#dfn-miss" class="internalDFN" id="ref-for-dfn-miss-1">miss</a>, increment
+      <code>misses</code>.
+    </li>
+    <li>If <code>misses</code> is less than <code>MAX_MISSES</code>, increment <code>j</code> and go to step 2.</li>
+    <li>Otherwise, assume the end of the ring has been reached. Set <code>j = 0</code> and contact every node
+      from <code>0</code> up to and including <code>i</code> (the starting point), visiting each responsive node.
+      <code>MAX_MISSES</code> does not apply during this second pass.
+    </li>
+    <li>When <code>i</code> has been reached again, the whole ring has been traversed.</li>
   </ol>
-  </section><section id="for-gossip-propagation-pushing-a-ledger-change"><div class="header-wrapper"><h3 id="x9-2-for-gossip-propagation-pushing-a-ledger-change"><bdi class="secno">9.2 </bdi>For gossip propagation (pushing a ledger change)</h3><a class="self-link" href="#for-gossip-propagation-pushing-a-ledger-change" aria-label="Permalink for Section 9.2"></a></div>
+
+  </section><section id="for-discovery-finding-any-single-responsive-peer"><div class="header-wrapper"><h3 id="x9-2-for-discovery-finding-any-single-responsive-peer"><bdi class="secno">9.2 </bdi>For discovery (finding any single responsive peer)</h3><a class="self-link" href="#for-discovery-finding-any-single-responsive-peer" aria-label="Permalink for Section 9.2"></a></div>
+  <p>Ring traversal is the fallback for discovery; clients <em class="rfc2119">SHOULD</em> first use the
+    <a href="#srv-discovery">SRV record set</a>. Visiting a node means stopping the traversal: the first responsive
+    node is the discovered peer. If the whole ring has been traversed without a response, discovery fails.</p>
+
+  </section><section id="for-gossip-propagation-pushing-a-ledger-change"><div class="header-wrapper"><h3 id="x9-3-for-gossip-propagation-pushing-a-ledger-change"><bdi class="secno">9.3 </bdi>For gossip propagation (pushing a ledger change)</h3><a class="self-link" href="#for-gossip-propagation-pushing-a-ledger-change" aria-label="Permalink for Section 9.3"></a></div>
   <ol>
-    <li>Beginning at <code>{country}.n.{i+1}.ssimpl.org</code>, push the change to each responsive peer in sequence.</li>
-    <li>Count each successful push. If the minimum quorum of <strong>N = 3</strong> successful pushes is reached,
-      propagation is complete.
+    <li>Visiting a node means pushing the change to it. Count each successful push.</li>
+    <li>If the minimum quorum of <strong>N = 3</strong> successful pushes is reached, propagation is complete and the
+      traversal stops.
     </li>
-    <li>If the end of the ring is reached before quorum is met, wrap to <code>n.0.ssimpl.org</code> and continue.</li>
-    <li>If the full ring is exhausted without reaching quorum, propagation <em class="rfc2119">MUST</em> still be considered
+    <li>If the whole ring has been traversed without reaching quorum, propagation <em class="rfc2119">MUST</em> still be considered
       complete — quorum is a best-effort guarantee.
     </li>
   </ol>
+  <div class="note" role="note" id="issue-container-generatedID-5"><div class="note-title marker" id="h-note-5"><span>Note</span></div><p class="">A run of <code>MAX_MISSES</code> or more consecutive dead nodes is indistinguishable from the end of
+    the ring, so nodes beyond such a run are not reached by traversal. Implementations <em class="rfc2119">MAY</em> use a larger
+    <code>MAX_MISSES</code> in rings that are known to contain large gaps.</p></div>
   <p>A peer that receives a pushed change via gossip <em class="rfc2119">MUST</em> validate the entry before storing it, and
     <strong><em class="rfc2119">MUST NOT</em></strong> re-propagate it (the originating peer is responsible for reaching quorum).</p>
 
@@ -883,7 +1013,7 @@ DID keypair = BIP32( seed )</pre>
       A regular Peer doesn't have an index, so this requirement can be ignored in that case.
     </li>
   </ul>
-  <div class="note" role="note" id="issue-container-generatedID-3"><div class="note-title marker" id="h-note-3"><span>Note</span></div><p class="">
+  <div class="note" role="note" id="issue-container-generatedID-6"><div class="note-title marker" id="h-note-6"><span>Note</span></div><p class="">
     *the way this index is shared is beyond the scope of this document. However, it is recommended to use a custom
     header like 'x-ssimpl-index'.
   </p></div>
@@ -982,7 +1112,7 @@ DID keypair = BIP32( seed )</pre>
     divergence, but does not resolve it.</p>
 
   <p>This section defines a <strong>reconciliation protocol</strong> that allows any peer or wallet to reconstruct
-    the authoritative ledger state by exhaustively querying the ring.</p>
+    the authoritative ledger state of a subnetwork by exhaustively querying that subnetwork's <a data-link-type="dfn|abstract-op" href="#dfn-relay-ring" class="internalDFN" id="ref-for-dfn-relay-ring-2">relay ring</a>.</p>
 
   </section><section id="the-completeness-principle"><div class="header-wrapper"><h4 id="x10-7-2-the-completeness-principle"><bdi class="secno">10.7.2 </bdi>The Completeness Principle</h4><a class="self-link" href="#the-completeness-principle" aria-label="Permalink for Section 10.7.2"></a></div>
 
@@ -1047,7 +1177,232 @@ DID keypair = BIP32( seed )</pre>
 </section></section></section>
 <hr>
 
-<section id="conclusion-0"><div class="header-wrapper"><h2 id="conclusion"><bdi class="secno">11. </bdi>Conclusion</h2><a class="self-link" href="#conclusion" aria-label="Permalink for Section 11."></a></div>
+<section id="threat-model"><div class="header-wrapper"><h2 id="x11-threat-model"><bdi class="secno">11. </bdi>Threat Model</h2><a class="self-link" href="#threat-model" aria-label="Permalink for Section 11."></a></div>
+  
+  <p>This section describes the adversaries SSIMPL is designed to withstand, the mitigations the protocol provides,
+    and the risks that remain. It is informative, except where it uses conformance keywords.</p>
+
+  <section id="assets"><div class="header-wrapper"><h3 id="tm-assets"><bdi class="secno">11.1 </bdi>Assets</h3><a class="self-link" href="#tm-assets" aria-label="Permalink for Section 11.1"></a></div>
+  <ul>
+    <li><strong>Identity control:</strong> the DID private keys and the BIP39 mnemonic from which they are derived.</li>
+    <li><strong>Trust Anchor:</strong> the physical passport and its chip, in particular the Active Authentication
+      private key that cannot be read from the chip.
+    </li>
+    <li><strong>Ledger integrity:</strong> the guarantee that every ledger entry is valid and that no valid entry is
+      suppressed.
+    </li>
+    <li><strong>Availability:</strong> the ability of Wallets to obtain a current ledger, in particular current
+      revocations.
+    </li>
+    <li><strong>Privacy:</strong> see <a href="#privacy-considerations">Privacy Considerations</a>.</li>
+  </ul>
+
+  </section><section id="trust-assumptions"><div class="header-wrapper"><h3 id="tm-trust-assumptions"><bdi class="secno">11.2 </bdi>Trust Assumptions</h3><a class="self-link" href="#tm-trust-assumptions" aria-label="Permalink for Section 11.2"></a></div>
+  <ul>
+    <li>Issuing states sign only genuine passports, and the ICAO master list contains only genuine CSCA certificates.
+      A state that issues fraudulent passports can create any number of valid SSIMPL identities. This is outside
+      the scope of this specification.
+    </li>
+    <li>The cryptographic primitives used (SHA-256, secp256k1, and the signature schemes of [<cite><a class="bibref" data-link-type="biblio" href="#bib-icao9303" title="ICAO9303">ICAO9303</a></cite>]) are
+      secure.
+    </li>
+    <li>At least one honest, reachable Relay Peer exists in each relay ring (see
+      <a href="#reconciliation">Reconciliation</a>).
+    </li>
+    <li>The user's device keeps the master BIP32 private key in secure storage, as required in
+      <a href="#wallet-requirements">Wallet Requirements</a>.
+    </li>
+  </ul>
+
+  </section><section id="threats-and-mitigations"><div class="header-wrapper"><h3 id="tm-threats"><bdi class="secno">11.3 </bdi>Threats and Mitigations</h3><a class="self-link" href="#tm-threats" aria-label="Permalink for Section 11.3"></a></div>
+
+  <section id="copied-passport-data"><div class="header-wrapper"><h4 id="tm-copied-data"><bdi class="secno">11.3.1 </bdi>Copied passport data</h4><a class="self-link" href="#tm-copied-data" aria-label="Permalink for Section 11.3.1"></a></div>
+  <p><strong>Threat:</strong> a party that has read the chip once, such as a hotel, an airline, a terminal or malware,
+    holds all data needed for passive authentication and attempts to register a DID with it.</p>
+  <p><strong>Mitigation:</strong> the <a href="#aa-binding">Active Authentication binding</a> requires a signature by
+    the chip over a challenge derived from the DID being registered. Copied data cannot produce it.</p>
+
+  </section><section id="temporary-physical-access-to-the-passport"><div class="header-wrapper"><h4 id="tm-physical-access"><bdi class="secno">11.3.2 </bdi>Temporary physical access to the passport</h4><a class="self-link" href="#tm-physical-access" aria-label="Permalink for Section 11.3.2"></a></div>
+  <p><strong>Threat:</strong> an adversary with temporary access to the passport, for example a thief, a person
+    holding it in custody, or a malicious reader with the chip in range, obtains a valid Active Authentication
+    signature for a DID of its own choosing and registers it.</p>
+  <p><strong>Mitigation:</strong> the owner can revoke the Trust Anchor, after which neither party can use it (see
+    <a href="#wallet-security">Wallet Security</a>).</p>
+  <p><strong>Residual risk:</strong> passive and active authentication only prove access to the chip at one moment.
+    Because a newer registration for the same Trust Anchor supersedes an older one, an adversary with temporary
+    access can take over the identity of an owner who has already registered, and the owner can take it back by
+    registering again. Only revoking the Trust Anchor ends this.</p>
+
+  </section><section id="theft-of-the-mnemonic-or-the-device"><div class="header-wrapper"><h4 id="tm-key-compromise"><bdi class="secno">11.3.3 </bdi>Theft of the mnemonic or the device</h4><a class="self-link" href="#tm-key-compromise" aria-label="Permalink for Section 11.3.3"></a></div>
+  <p><strong>Threat:</strong> an adversary obtains the BIP39 mnemonic or an unlocked device and signs as the owner.</p>
+  <p><strong>Mitigation:</strong> the scenarios in <a href="#wallet-security">Wallet Security</a>, including
+    <a href="#delegated-revocation">Delegated Revocation</a> when the owner has lost access to their Wallet.</p>
+  <p><strong>Residual risk:</strong> until a revocation has propagated, signatures made with the stolen keys are
+    valid. A revocation object does not expire, so the trusted Peer holding a Delegated Revocation can revoke the
+    owner's DID at any time, also without the owner's consent.</p>
+
+  </section><section id="malicious-relay-peers"><div class="header-wrapper"><h4 id="tm-malicious-relay"><bdi class="secno">11.3.4 </bdi>Malicious Relay Peers</h4><a class="self-link" href="#tm-malicious-relay" aria-label="Permalink for Section 11.3.4"></a></div>
+  <table>
+    <thead>
+    <tr>
+      <th>Behaviour</th>
+      <th>Effect and mitigation</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>Fabricating entries</td>
+      <td>Prevented. Every entry carries the full signed Registration, which every Peer validates independently.</td>
+    </tr>
+    <tr>
+      <td>Withholding entries or revocations</td>
+      <td>Detectable, and repaired by <a href="#reconciliation">reconciliation</a>, which merges the valid entries
+        of multiple Relay Peers. A single honest Relay Peer is sufficient, provided the client reaches it.
+      </td>
+    </tr>
+    <tr>
+      <td>Assigning misleading epochs to entries</td>
+      <td>Entries may be missed by delta synchronization based on <code>since</code>. Full reconciliation still
+        recovers them.
+      </td>
+    </tr>
+    <tr>
+      <td>Misreporting the entry count</td>
+      <td>Skews <a href="#subnetwork-assignment">Subnetwork Assignment</a>; does not affect the validity of any
+        entry.
+      </td>
+    </tr>
+    <tr>
+      <td>Refusing service</td>
+      <td>Clients skip unresponsive Relay Peers (see <a href="#srv-discovery">Relay Discovery via SRV Records</a> and
+        the <a href="#traversal-algorithm">Ring Traversal Algorithm</a>).
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  </section><section id="eclipse-attacks-and-stale-ledgers"><div class="header-wrapper"><h4 id="tm-eclipse"><bdi class="secno">11.3.5 </bdi>Eclipse attacks and stale ledgers</h4><a class="self-link" href="#tm-eclipse" aria-label="Permalink for Section 11.3.5"></a></div>
+  <p><strong>Threat:</strong> an adversary controls every Relay Peer a Wallet reaches, for example by
+    compromising DNS, the <code>SRV</code> records, or the network path of the Wallet. It then withholds a
+    revocation, so that the Wallet accepts a revoked DID.</p>
+  <p><strong>Mitigation:</strong> because all ledger data is self-verifying, such an adversary cannot forge entries;
+    it can only withhold them. When at least two Relay Peers are reachable, Wallets <em class="rfc2119">MUST</em> obtain deltas from at least two
+    distinct Relay Peers, including Relay Peers from their cached list of known Relay Peers, and <em class="rfc2119">MUST</em> compare the
+    resulting root hashes; on a mismatch, the Wallet <em class="rfc2119">MUST</em> perform <a href="#reconciliation">reconciliation</a>.
+    Zones <em class="rfc2119">MUST</em> be signed with DNSSEC, and Relay Peers <em class="rfc2119">MUST</em> serve the
+    <a href="#ssimpl-api-specification">SSIMPL API</a> over TLS.</p>
+  <p><strong>Residual risk:</strong> a Wallet that cannot reach any honest Relay Peer cannot learn about new
+    revocations. Verifiers handling high-value transactions <em class="rfc2119">SHOULD</em> treat a ledger that has not been synchronized
+    recently as insufficient.</p>
+
+  </section><section id="compromise-of-the-dns-controller"><div class="header-wrapper"><h4 id="tm-dns"><bdi class="secno">11.3.6 </bdi>Compromise of the DNS controller</h4><a class="self-link" href="#tm-dns" aria-label="Permalink for Section 11.3.6"></a></div>
+  <p><strong>Threat:</strong> the party that assigns node indices and maintains the zone is compromised or acts
+    maliciously.</p>
+  <p><strong>Effect:</strong> it can refuse to admit new Relay Peers, remove Relay Peers from DNS, or point names at
+    Relay Peers of its own. This affects availability and enables the eclipse attack described above. It cannot
+    forge or alter ledger entries. Delegating each country zone to a different operator limits the impact to
+    that country.</p>
+
+  </section><section id="multiple-identities-per-person"><div class="header-wrapper"><h4 id="tm-sybil"><bdi class="secno">11.3.7 </bdi>Multiple identities per person</h4><a class="self-link" href="#tm-sybil" aria-label="Permalink for Section 11.3.7"></a></div>
+  <p><strong>Threat:</strong> one person controls several valid identities.</p>
+  <p><strong>Mitigation:</strong> one active DID per Trust Anchor, enforced through <code>taHash</code>.</p>
+  <p><strong>Residual risk:</strong> people who hold several valid passports, such as citizens of multiple
+    countries or holders of a second passport issued by the same state, can register one identity per
+    passport.</p>
+
+  </section><section id="replay-of-presentations"><div class="header-wrapper"><h4 id="tm-replay"><bdi class="secno">11.3.8 </bdi>Replay of presentations</h4><a class="self-link" href="#tm-replay" aria-label="Permalink for Section 11.3.8"></a></div>
+  <p><strong>Threat:</strong> a verifier, or anyone who intercepts a presentation, reuses it elsewhere.</p>
+  <p><strong>Mitigation:</strong> a presentation such as the <a href="#ssimpl-jwt">SSIMPL JWT</a> carries a unique
+    identifier (<code>jti</code>) and an expiry. Verifiers <em class="rfc2119">MUST</em> additionally require the presentation to be bound
+    to a challenge they have chosen themselves, carried in the <code>nonce</code> claim.</p>
+</section></section></section>
+
+<hr>
+
+<section id="privacy-considerations"><div class="header-wrapper"><h2 id="x12-privacy-considerations"><bdi class="secno">12. </bdi>Privacy Considerations</h2><a class="self-link" href="#privacy-considerations" aria-label="Permalink for Section 12."></a></div>
+  
+
+  <section id="design-choice-verifiability-over-unlinkability"><div class="header-wrapper"><h3 id="privacy-design-choice"><bdi class="secno">12.1 </bdi>Design Choice: Verifiability over Unlinkability</h3><a class="self-link" href="#privacy-design-choice" aria-label="Permalink for Section 12.1"></a></div>
+  <p>SSIMPL stores the full signed Registration of every identity, including its
+    <a href="#ta-proof">TrustAnchorProof</a>, on a ledger that every Peer holds. This makes every entry independently
+    verifiable by anyone, at any time, without trusting the Relay Peers or any other party. It also means that the
+    passport-derived values in every entry are public. This trade-off is deliberate: SSIMPL favours independent
+    verifiability over unlinkability. A SSIMPL DID is therefore <em>pseudonymous towards parties that do not know
+    the owner's passport</em>, and not anonymous.</p>
+
+  </section><section id="data-on-the-ledger"><div class="header-wrapper"><h3 id="privacy-public-data"><bdi class="secno">12.2 </bdi>Data on the Ledger</h3><a class="self-link" href="#privacy-public-data" aria-label="Permalink for Section 12.2"></a></div>
+  <table>
+    <thead>
+    <tr>
+      <th>Value</th>
+      <th>Who can link it to a person</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>Country (and subnetwork) in the DID</td>
+      <td>Everyone. Every DID discloses the issuing state of its Trust Anchor.</td>
+    </tr>
+    <tr>
+      <td><code>taHash</code> and the DG1 hash</td>
+      <td>Anyone who knows the data printed in the machine-readable zone (MRZ) of the passport, such as a party
+        that has seen the passport or holds a copy of it. These hashes are computed from low-entropy data and can
+        also be confirmed by guessing.
+      </td>
+    </tr>
+    <tr>
+      <td>SOD signature, DG15 (AA public key), DG2 hash, other DG hashes</td>
+      <td>Anyone who has read the chip. These values are unique to one passport.</td>
+    </tr>
+    <tr>
+      <td><code>taExpirationDate</code>, DS certificate</td>
+      <td>Not unique on their own, but they narrow down the issue date and issuing batch.</td>
+    </tr>
+    <tr>
+      <td><code>claims</code></td>
+      <td>Everyone, if claims are included. Wallets <em class="rfc2119">MUST NOT</em> include claims in a Registration.</td>
+    </tr>
+    </tbody>
+  </table>
+  <p>The AA public key also appears in revocations. Ledger entries remain until they expire.</p>
+  <div class="note" role="note" id="issue-container-generatedID-7"><div class="note-title marker" id="h-note-7"><span>Note</span></div><p class="">The values above may qualify as personal data under data-protection law, such as the GDPR, also
+    in hashed form. Operators of Relay Peers <em class="rfc2119">SHOULD</em> assess their obligations accordingly.</p></div>
+
+  </section><section id="presentations"><div class="header-wrapper"><h3 id="privacy-presentations"><bdi class="secno">12.3 </bdi>Presentations</h3><a class="self-link" href="#privacy-presentations" aria-label="Permalink for Section 12.3"></a></div>
+  <ul>
+    <li>A presentation that includes a <a href="#ta-proof">TrustAnchorProof</a>, as in Level 0 and the
+      <a href="#ssimpl-jwt">SSIMPL JWT</a>, carries the same unique values in every presentation. Verifiers that
+      compare presentations can link them, and can link them to the registered DID on the ledger.
+    </li>
+    <li>Claims can only be proven per data group. Proving a name from DG1 reveals the complete MRZ, including the
+      date of birth and document number. Wallets <em class="rfc2119">MUST</em> inform users which data a requested scope reveals before
+      the user approves it.
+    </li>
+    <li>Verifiers <em class="rfc2119">SHOULD</em> request the lowest <a href="#levels-of-authentication">level of authentication</a>
+      sufficient for their purpose, and <em class="rfc2119">SHOULD NOT</em> store Trust Anchor material longer than necessary.
+    </li>
+  </ul>
+
+  </section><section id="child-keys"><div class="header-wrapper"><h3 id="privacy-child-keys"><bdi class="secno">12.4 </bdi>Child Keys</h3><a class="self-link" href="#privacy-child-keys" aria-label="Permalink for Section 12.4"></a></div>
+  <p>Child keys used for ephemeral DIDs <em class="rfc2119">MUST</em> be derived with hardened BIP32 derivation [<cite><a class="bibref" data-link-type="biblio" href="#bib-bip32" title="BIP32">BIP32</a></cite>]. With non-hardened
+    derivation, anyone who learns the parent's extended public key can derive all child public keys, and a leaked
+    child private key together with that key reveals the parent private key.</p>
+  <p>Child DIDs are unlinkable to each other and to the registered DID only if their presentations carry no Trust
+    Anchor material and no signature by the parent key.</p>
+
+  </section><section id="network-metadata"><div class="header-wrapper"><h3 id="privacy-network"><bdi class="secno">12.5 </bdi>Network Metadata</h3><a class="self-link" href="#privacy-network" aria-label="Permalink for Section 12.5"></a></div>
+  <ul>
+    <li>Relay Peers see the IP addresses of the Wallets that contact them, and the timing of their requests.</li>
+    <li>Downloading the ledger of a foreign subnetwork reveals to the serving Relay Peer that the Wallet interacts
+      with an identity from that subnetwork.
+    </li>
+    <li>The holder of a Delegated Revocation learns the owner's DID and AA public key.</li>
+  </ul>
+</section></section>
+
+<hr>
+
+<section id="conclusion-0"><div class="header-wrapper"><h2 id="conclusion"><bdi class="secno">13. </bdi>Conclusion</h2><a class="self-link" href="#conclusion" aria-label="Permalink for Section 13."></a></div>
   
   <p>SSIMPL provides a <strong>self-sovereign identity framework</strong> with a deterministic, peer-validated ledger,
     enabling secure,
@@ -1059,13 +1414,13 @@ DID keypair = BIP32( seed )</pre>
 
 <hr>
 
-<section id="canonicalization-rules-0"><div class="header-wrapper"><h2 id="canonicalization-rules"><bdi class="secno">12. </bdi>Canonicalization Rules</h2><a class="self-link" href="#canonicalization-rules" aria-label="Permalink for Section 12."></a></div>
+<section id="canonicalization-rules-0"><div class="header-wrapper"><h2 id="canonicalization-rules"><bdi class="secno">14. </bdi>Canonicalization Rules</h2><a class="self-link" href="#canonicalization-rules" aria-label="Permalink for Section 14."></a></div>
   
   <p>To ensure that signatures are verifiable and consistent across all peers, every signed object in SSIMPL <em class="rfc2119">MUST</em> be
     serialized in a canonical form before hashing and signing. These
     rules
     remove ambiguity in encoding and field ordering, preventing mismatches between peers.</p>
-  <section id="object-serialization-0"><div class="header-wrapper"><h3 id="object-serialization"><bdi class="secno">12.1 </bdi>Object Serialization</h3><a class="self-link" href="#object-serialization" aria-label="Permalink for Section 12.1"></a></div>
+  <section id="object-serialization-0"><div class="header-wrapper"><h3 id="object-serialization"><bdi class="secno">14.1 </bdi>Object Serialization</h3><a class="self-link" href="#object-serialization" aria-label="Permalink for Section 14.1"></a></div>
   <ol>
     <li>Field Ordering
       <ul>
@@ -1098,20 +1453,20 @@ DID keypair = BIP32( seed )</pre>
       </ul>
     </li>
   </ol>
-  </section><section id="nested-objects-0"><div class="header-wrapper"><h3 id="nested-objects"><bdi class="secno">12.2 </bdi>Nested Objects</h3><a class="self-link" href="#nested-objects" aria-label="Permalink for Section 12.2"></a></div>
+  </section><section id="nested-objects-0"><div class="header-wrapper"><h3 id="nested-objects"><bdi class="secno">14.2 </bdi>Nested Objects</h3><a class="self-link" href="#nested-objects" aria-label="Permalink for Section 14.2"></a></div>
   <ul>
     <li>Recursion: Apply canonicalization rules recursively to all nested objects and arrays.</li>
     <li>Arrays <em class="rfc2119">MUST</em> preserve element order.</li>
     <li>Elements <em class="rfc2119">MUST</em> themselves be canonicalized if they are objects or arrays.</li>
   </ul>
-  </section><section id="signature-message-0"><div class="header-wrapper"><h3 id="signature-message"><bdi class="secno">12.3 </bdi>Signature Message</h3><a class="self-link" href="#signature-message" aria-label="Permalink for Section 12.3"></a></div>
+  </section><section id="signature-message-0"><div class="header-wrapper"><h3 id="signature-message"><bdi class="secno">14.3 </bdi>Signature Message</h3><a class="self-link" href="#signature-message" aria-label="Permalink for Section 14.3"></a></div>
   <ol>
     <li>The message field in every SignatureEnvelope <em class="rfc2119">MUST</em> be the hash of the canonical serialized data object.</li>
     <li>Recommended hash function: SHA-256.</li>
     <li>The hash input is strictly the canonical byte sequence of the data object (no additional metadata).</li>
     <li>Signing the message binds the signer cryptographically to the exact canonical representation of the object.</li>
   </ol>
-  </section><section id="deterministic-encoding-0"><div class="header-wrapper"><h3 id="deterministic-encoding"><bdi class="secno">12.4 </bdi>Deterministic Encoding</h3><a class="self-link" href="#deterministic-encoding" aria-label="Permalink for Section 12.4"></a></div>
+  </section><section id="deterministic-encoding-0"><div class="header-wrapper"><h3 id="deterministic-encoding"><bdi class="secno">14.4 </bdi>Deterministic Encoding</h3><a class="self-link" href="#deterministic-encoding" aria-label="Permalink for Section 14.4"></a></div>
   <p>There are many ways to encode raw bytes or strings, and more are being invented as we speak. It is highly
     inefficient to make these encodings contract-based. SSIMPL therefore highly recommends the use of the Multibase Data
     Format, as defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-multibase" title="The Multibase Data Format">Multibase</a></cite>], which is deterministic.</p>
@@ -1120,7 +1475,7 @@ DID keypair = BIP32( seed )</pre>
     <li>Multibase-encoding <em class="rfc2119">SHOULD</em> be used consistently for any binary data (e.g., cryptographic proofs).</li>
     <li>This ensures that all peers can reproduce the exact same byte sequence for verification.</li>
   </ul>
-  </section><section id="verification-procedure-0"><div class="header-wrapper"><h3 id="verification-procedure"><bdi class="secno">12.5 </bdi>Verification Procedure</h3><a class="self-link" href="#verification-procedure" aria-label="Permalink for Section 12.5"></a></div>
+  </section><section id="verification-procedure-0"><div class="header-wrapper"><h3 id="verification-procedure"><bdi class="secno">14.5 </bdi>Verification Procedure</h3><a class="self-link" href="#verification-procedure" aria-label="Permalink for Section 14.5"></a></div>
   <p>To verify a signature:</p>
   <ol>
     <li>Peer canonicalizes the data object according to the rules above.</li>
@@ -1129,18 +1484,18 @@ DID keypair = BIP32( seed )</pre>
     <li>Peer validates the signature using the provided publicKey and algorithm.</li>
     <li>Only if all checks pass is the object considered valid.</li>
   </ol>
-  </section><section id="rationale-0"><div class="header-wrapper"><h3 id="rationale"><bdi class="secno">12.6 </bdi>Rationale</h3><a class="self-link" href="#rationale" aria-label="Permalink for Section 12.6"></a></div>
+  </section><section id="rationale-0"><div class="header-wrapper"><h3 id="rationale"><bdi class="secno">14.6 </bdi>Rationale</h3><a class="self-link" href="#rationale" aria-label="Permalink for Section 14.6"></a></div>
   <p>Canonicalization guarantees that:</p>
   <ul>
     <li>Signatures are deterministic and portable across implementations.</li>
     <li>Peers can independently verify credentials, ledger entries, and revocations.</li>
     <li>Forks, replay attacks, and accidental divergence due to encoding differences are prevented.</li>
   </ul>
-  </section><section id="canonical-signature-object-pattern-0"><div class="header-wrapper"><h3 id="canonical-signature-object-pattern"><bdi class="secno">12.7 </bdi>Canonical Signature Object Pattern</h3><a class="self-link" href="#canonical-signature-object-pattern" aria-label="Permalink for Section 12.7"></a></div>
+  </section><section id="canonical-signature-object-pattern-0"><div class="header-wrapper"><h3 id="canonical-signature-object-pattern"><bdi class="secno">14.7 </bdi>Canonical Signature Object Pattern</h3><a class="self-link" href="#canonical-signature-object-pattern" aria-label="Permalink for Section 14.7"></a></div>
   <p>All cryptographically signed objects in SSIMPL <strong><em class="rfc2119">MUST</em></strong> follow a uniform, canonical structure, known
     as the <em>SignatureEnvelope</em>. This ensures consistency across all signed data, including ledger entries,
     revocations, and delta payloads.</p>
-  <section id="structure-1"><div class="header-wrapper"><h4 id="structure"><bdi class="secno">12.7.1 </bdi>Structure</h4><a class="self-link" href="#structure" aria-label="Permalink for Section 12.7.1"></a></div>
+  <section id="structure-1"><div class="header-wrapper"><h4 id="structure"><bdi class="secno">14.7.1 </bdi>Structure</h4><a class="self-link" href="#structure" aria-label="Permalink for Section 14.7.1"></a></div>
   <p>Each signed object <strong><em class="rfc2119">MUST</em></strong> include a <code>SignatureEnvelope</code> with the following structure:</p>
   <ul>
     <li><strong><code>message</code></strong> — The cryptographic hash of the canonical serialization of the
@@ -1166,7 +1521,7 @@ DID keypair = BIP32( seed )</pre>
   <span class="hljs-attr">"signer"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;DID of signer&gt;"</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
-  </section></section><section id="canonical-creation-of-the-trust-anchor-hash-epassport-implementation"><div class="header-wrapper"><h3 id="canonical-ta-hash"><bdi class="secno">12.8 </bdi>Canonical creation of the Trust Anchor Hash (ePassport implementation)</h3><a class="self-link" href="#canonical-ta-hash" aria-label="Permalink for Section 12.8"></a></div>
+  </section></section><section id="canonical-creation-of-the-trust-anchor-hash-epassport-implementation"><div class="header-wrapper"><h3 id="canonical-ta-hash"><bdi class="secno">14.8 </bdi>Canonical creation of the Trust Anchor Hash (ePassport implementation)</h3><a class="self-link" href="#canonical-ta-hash" aria-label="Permalink for Section 14.8"></a></div>
   <p>The following, canonical, JSON structure needs to be fed into a hash function (SHA-256 recommended) which results
     in the 'taHash'. It is specific for standardized ePassports. Other TAs should have their own canonical JSON
     structure.</p>
@@ -1177,7 +1532,7 @@ DID keypair = BIP32( seed )</pre>
     <span class="hljs-attr">"documentType"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"P"</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
-  <section id="usage-0"><div class="header-wrapper"><h4 id="usage"><bdi class="secno">12.8.1 </bdi>Usage</h4><a class="self-link" href="#usage" aria-label="Permalink for Section 12.8.1"></a></div>
+  <section id="usage-0"><div class="header-wrapper"><h4 id="usage"><bdi class="secno">14.8.1 </bdi>Usage</h4><a class="self-link" href="#usage" aria-label="Permalink for Section 14.8.1"></a></div>
   <ul>
     <li>Every signed object in SSIMPL <em class="rfc2119">MUST</em> include a signatureEnvelope.</li>
     <li>The message field <em class="rfc2119">MUST</em> be derived from the canonical serialization of the associated data object, ensuring that
@@ -1188,7 +1543,7 @@ DID keypair = BIP32( seed )</pre>
       network.
     </li>
   </ul>
-  </section><section id="rules-and-notes-0"><div class="header-wrapper"><h4 id="rules-and-notes"><bdi class="secno">12.8.2 </bdi>Rules and Notes</h4><a class="self-link" href="#rules-and-notes" aria-label="Permalink for Section 12.8.2"></a></div>
+  </section><section id="rules-and-notes-0"><div class="header-wrapper"><h4 id="rules-and-notes"><bdi class="secno">14.8.2 </bdi>Rules and Notes</h4><a class="self-link" href="#rules-and-notes" aria-label="Permalink for Section 14.8.2"></a></div>
   <ul>
     <li>Optional fields in the data object <em class="rfc2119">MUST NOT</em> affect the canonical hash unless explicitly defined in the
       canonicalization rules.
@@ -1204,8 +1559,8 @@ DID keypair = BIP32( seed )</pre>
 
 <hr>
 
-<section id="ssimpl-api-specification-0"><div class="header-wrapper"><h2 id="ssimpl-api-specification"><bdi class="secno">13. </bdi>SSIMPL API Specification
-  </h2><a class="self-link" href="#ssimpl-api-specification" aria-label="Permalink for Section 13."></a></div>
+<section id="ssimpl-api-specification-0"><div class="header-wrapper"><h2 id="ssimpl-api-specification"><bdi class="secno">15. </bdi>SSIMPL API Specification
+  </h2><a class="self-link" href="#ssimpl-api-specification" aria-label="Permalink for Section 15."></a></div>
   
   <p>This section defines the reference API for Relay Peers in the SSIMPL protocol. It provides endpoints for <strong>DID
     registration</strong>, <strong>revocation</strong>, and <strong>ledger reconciliation</strong>.</p>
@@ -1213,19 +1568,19 @@ DID keypair = BIP32( seed )</pre>
     DID in the canonical
     SignatureEnvelope format, Multibase-encoded</strong>.</p>
   <p>You can also check the open-api spec <a href="https://raw.githubusercontent.com/compilit/ssimpl/refs/heads/main/ssimpl-spec.json">here</a>.</p>
-  <section id="register-a-did-ta"><div class="header-wrapper"><h3 id="register-did"><bdi class="secno">13.1 </bdi>Register a DID/TA</h3><a class="self-link" href="#register-did" aria-label="Permalink for Section 13.1"></a></div>
+  <section id="register-a-did-ta"><div class="header-wrapper"><h3 id="register-did"><bdi class="secno">15.1 </bdi>Register a DID/TA</h3><a class="self-link" href="#register-did" aria-label="Permalink for Section 15.1"></a></div>
   <p><strong>POST</strong> <code>/ledger</code></p>
   <p>Purpose: Register a DID/TA by submitting a registration payload.</p>
   <p><strong>Request payload: <a href="#signedobject-registration">Registration</a></strong></p>
   <p><strong>Response: 201 ACCEPTED</strong></p>
   <hr>
-  </section><section id="revoke-a-did-ta"><div class="header-wrapper"><h3 id="revoke-did"><bdi class="secno">13.2 </bdi>Revoke a DID/TA</h3><a class="self-link" href="#revoke-did" aria-label="Permalink for Section 13.2"></a></div>
+  </section><section id="revoke-a-did-ta"><div class="header-wrapper"><h3 id="revoke-did"><bdi class="secno">15.2 </bdi>Revoke a DID/TA</h3><a class="self-link" href="#revoke-did" aria-label="Permalink for Section 15.2"></a></div>
   <p><strong>PUT</strong> <code>/ledger</code></p>
   <p>Purpose: Revoke a DID/TA by submitting a revocation payload.</p>
   <p><strong>Request payload: <a href="#signedobject-signedobject-revocation">Revocation</a></strong></p>
   <p><strong>Response: 201 ACCEPTED</strong></p>
   <hr>
-  </section><section id="request-a-delta"><div class="header-wrapper"><h3 id="request-delta"><bdi class="secno">13.3 </bdi>Request a Delta</h3><a class="self-link" href="#request-delta" aria-label="Permalink for Section 13.3"></a></div>
+  </section><section id="request-a-delta"><div class="header-wrapper"><h3 id="request-delta"><bdi class="secno">15.3 </bdi>Request a Delta</h3><a class="self-link" href="#request-delta" aria-label="Permalink for Section 15.3"></a></div>
   <p><strong>PUT</strong> <code>/ledger</code></p>
   <p>Purpose: Request the ledger entries added since a given epoch, in order to synchronize the local ledger.</p>
   <p><strong>Request payload: <a href="#ledgerdeltarequest">LedgerDeltaRequest</a></strong></p>
@@ -1234,8 +1589,8 @@ DID keypair = BIP32( seed )</pre>
   <p><strong>Response: 409 CONFLICT</strong></p>
   <p><strong>Response payload: none</strong></p>
   <hr>
-  </section><section id="shared-object-schemas-0"><div class="header-wrapper"><h3 id="shared-object-schemas"><bdi class="secno">13.4 </bdi>Shared Object Schemas</h3><a class="self-link" href="#shared-object-schemas" aria-label="Permalink for Section 13.4"></a></div>
-  <section id="signedobject-signed-t-0"><div class="header-wrapper"><h4 id="signedobject-signed-t"><bdi class="secno">13.4.1 </bdi>SignedObject (Signed&lt;T&gt;)</h4><a class="self-link" href="#signedobject-signed-t" aria-label="Permalink for Section 13.4.1"></a></div>
+  </section><section id="shared-object-schemas-0"><div class="header-wrapper"><h3 id="shared-object-schemas"><bdi class="secno">15.4 </bdi>Shared Object Schemas</h3><a class="self-link" href="#shared-object-schemas" aria-label="Permalink for Section 15.4"></a></div>
+  <section id="signedobject-signed-t-0"><div class="header-wrapper"><h4 id="signedobject-signed-t"><bdi class="secno">15.4.1 </bdi>SignedObject (Signed&lt;T&gt;)</h4><a class="self-link" href="#signedobject-signed-t" aria-label="Permalink for Section 15.4.1"></a></div>
   <table>
     <thead>
     <tr>
@@ -1257,7 +1612,7 @@ DID keypair = BIP32( seed )</pre>
     </tr>
     </tbody>
   </table>
-  </section><section id="signedobject-registration-0"><div class="header-wrapper"><h4 id="signedobject-registration"><bdi class="secno">13.4.2 </bdi>SignedObject: Registration</h4><a class="self-link" href="#signedobject-registration" aria-label="Permalink for Section 13.4.2"></a></div>
+  </section><section id="signedobject-registration-0"><div class="header-wrapper"><h4 id="signedobject-registration"><bdi class="secno">15.4.2 </bdi>SignedObject: Registration</h4><a class="self-link" href="#signedobject-registration" aria-label="Permalink for Section 15.4.2"></a></div>
   <table>
     <thead>
     <tr>
@@ -1270,8 +1625,8 @@ DID keypair = BIP32( seed )</pre>
     <tr>
       <td>data</td>
       <td>object</td>
-      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being registered along with the AA public
-        key.
+      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being registered, including the
+        AA public key (<code>proof.dg15</code>) and the <a href="#aa-binding">Active Authentication binding</a>.
       </td>
     </tr>
     <tr>
@@ -1281,7 +1636,7 @@ DID keypair = BIP32( seed )</pre>
     </tr>
     </tbody>
   </table>
-  </section><section id="signedobject-signedobject-revocation-0"><div class="header-wrapper"><h4 id="signedobject-signedobject-revocation"><bdi class="secno">13.4.3 </bdi>SignedObject: SignedObject: Revocation</h4><a class="self-link" href="#signedobject-signedobject-revocation" aria-label="Permalink for Section 13.4.3"></a></div>
+  </section><section id="signedobject-signedobject-revocation-0"><div class="header-wrapper"><h4 id="signedobject-signedobject-revocation"><bdi class="secno">15.4.3 </bdi>SignedObject: SignedObject: Revocation</h4><a class="self-link" href="#signedobject-signedobject-revocation" aria-label="Permalink for Section 15.4.3"></a></div>
   <table>
     <thead>
     <tr>
@@ -1306,7 +1661,7 @@ DID keypair = BIP32( seed )</pre>
     </tr>
     </tbody>
   </table>
-  </section><section id="signedobject-revocation-0"><div class="header-wrapper"><h4 id="signedobject-revocation"><bdi class="secno">13.4.4 </bdi>SignedObject: Revocation</h4><a class="self-link" href="#signedobject-revocation" aria-label="Permalink for Section 13.4.4"></a></div>
+  </section><section id="signedobject-revocation-0"><div class="header-wrapper"><h4 id="signedobject-revocation"><bdi class="secno">15.4.4 </bdi>SignedObject: Revocation</h4><a class="self-link" href="#signedobject-revocation" aria-label="Permalink for Section 15.4.4"></a></div>
   <table>
     <thead>
     <tr>
@@ -1331,7 +1686,7 @@ DID keypair = BIP32( seed )</pre>
     </tbody>
   </table>
 
-  </section><section id="revocation-1"><div class="header-wrapper"><h4 id="revocation-payload"><bdi class="secno">13.4.5 </bdi>Revocation</h4><a class="self-link" href="#revocation-payload" aria-label="Permalink for Section 13.4.5"></a></div>
+  </section><section id="revocation-1"><div class="header-wrapper"><h4 id="revocation-payload"><bdi class="secno">15.4.5 </bdi>Revocation</h4><a class="self-link" href="#revocation-payload" aria-label="Permalink for Section 15.4.5"></a></div>
   <table>
     <thead>
     <tr>
@@ -1359,7 +1714,7 @@ DID keypair = BIP32( seed )</pre>
     </tbody>
   </table>
 
-  </section><section id="trustanchorproof"><div class="header-wrapper"><h4 id="ta-proof"><bdi class="secno">13.4.6 </bdi>TrustAnchorProof</h4><a class="self-link" href="#ta-proof" aria-label="Permalink for Section 13.4.6"></a></div>
+  </section><section id="trustanchorproof"><div class="header-wrapper"><h4 id="ta-proof"><bdi class="secno">15.4.6 </bdi>TrustAnchorProof</h4><a class="self-link" href="#ta-proof" aria-label="Permalink for Section 15.4.6"></a></div>
 
   <table>
     <thead>
@@ -1408,7 +1763,7 @@ DID keypair = BIP32( seed )</pre>
   <span class="hljs-comment">// Type-specific cryptographic proof material</span>
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span></code></pre>
-  </section><section id="example-in-case-an-epassport-is-used-as-ta"><div class="header-wrapper"><h4 id="x13-4-7-example-in-case-an-epassport-is-used-as-ta"><bdi class="secno">13.4.7 </bdi>Example (in case an ePassport is used as TA):</h4><a class="self-link" href="#example-in-case-an-epassport-is-used-as-ta" aria-label="Permalink for Section 13.4.7"></a></div>
+  </section><section id="example-in-case-an-epassport-is-used-as-ta"><div class="header-wrapper"><h4 id="x15-4-7-example-in-case-an-epassport-is-used-as-ta"><bdi class="secno">15.4.7 </bdi>Example (in case an ePassport is used as TA):</h4><a class="self-link" href="#example-in-case-an-epassport-is-used-as-ta" aria-label="Permalink for Section 15.4.7"></a></div>
   <p>The chain of trust for an ePassport essentially goes like this:</p>
   <p><strong>Public ICAO ML - <i>contains:</i></strong></p>
   <p><strong style="padding-left: 10px">CSCA public key - <i>verifies:</i></strong></p>
@@ -1433,7 +1788,10 @@ DID keypair = BIP32( seed )</pre>
       <span class="hljs-attr">"publicKey"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded public key bytes&gt;"</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">"algorithm"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;algorithm id&gt;"</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">"value"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded signature bytes&gt;"</span>
-    <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"dg15"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded DG15 (AA public key)&gt;"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"aaChallenge"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded 8-byte challenge&gt;"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"aaSignature"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded AA signature&gt;"</span>
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span></code></pre>
 
@@ -1458,14 +1816,58 @@ DID keypair = BIP32( seed )</pre>
       <code>the CSCA</code>.
     </li>
     <li>Verify <code>CSCA</code> is present on the ICAO master list.</li>
+    <li>Verify the Active Authentication binding as described in <a href="#aa-binding">Active Authentication
+      Binding</a>.
+    </li>
   </ol>
+  <p>A <code>TrustAnchorProof</code> of type <code>ICAO_EPASSPORT</code> is valid only if all of the above steps
+    succeed. Peers <em class="rfc2119">MUST</em> reject a Registration whose <code>TrustAnchorProof</code> fails any step, including one
+    that lacks <code>proof.dg15</code>, <code>proof.aaChallenge</code> or <code>proof.aaSignature</code>.</p>
 
-  <div class="note" role="note" id="issue-container-generatedID-4"><div class="note-title marker" id="h-note-4"><span>Note</span></div><p class="">The full <code>proof.dataGroupHashes</code> must be provided in its entirety. The SOD signature
+  <section id="active-authentication-binding"><div class="header-wrapper"><h5 id="aa-binding"><bdi class="secno">15.4.7.1 </bdi>Active Authentication Binding</h5><a class="self-link" href="#aa-binding" aria-label="Permalink for Section 15.4.7.1"></a></div>
+  <p>
+    Passive authentication (steps 2 to 4) proves that the passport data is genuine, but not that the registrant
+    holds the physical chip: anyone who has ever read the chip can copy that data. Active Authentication (AA), as
+    defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-icao9303" title="ICAO9303">ICAO9303</a></cite>] Part 11, closes this gap. The chip signs a challenge with a private key that cannot
+    be read from the chip. By deriving that challenge from the DID, the signature proves that the chip itself
+    signed <em>this</em> DID.
+  </p>
+  <p>The Wallet <em class="rfc2119">MUST</em> compute the challenge as:</p>
+  <pre class="nohighlight">aaChallenge = first 8 bytes of SHA-256( did-bytes )</pre>
+  <p>
+    Where <code>did-bytes</code> is the 37-byte payload of the DID being registered (see
+    <a href="#did-encoding">Byte Layout</a>). The Wallet sends this challenge to the chip during Active
+    Authentication and stores the chip's response as <code>proof.aaSignature</code>.
+  </p>
+  <p>To verify the binding, a Peer <em class="rfc2119">MUST</em>:</p>
+  <ol>
+    <li>Verify that the hash of <code>proof.dg15</code> equals the DG15 entry in
+      <code>proof.dataGroupHashes</code>. This proves that the AA public key belongs to this passport.
+    </li>
+    <li>Decode the DID of the Registration to its 37-byte payload, recompute the challenge as above, and verify
+      that it equals <code>proof.aaChallenge</code>.
+    </li>
+    <li>Verify <code>proof.aaSignature</code> over <code>proof.aaChallenge</code> with the public key in
+      <code>proof.dg15</code>, using the signature scheme defined for Active Authentication in [<cite><a class="bibref" data-link-type="biblio" href="#bib-icao9303" title="ICAO9303">ICAO9303</a></cite>] Part 11.
+    </li>
+  </ol>
+  <div class="note" role="note" id="issue-container-generatedID-8"><div class="note-title marker" id="h-note-8"><span>Note</span></div><p class="">
+    Passports that do not support Active Authentication (no DG15) cannot produce this binding, and therefore
+    cannot be used as a Trust Anchor.
+  </p></div>
+  <div class="warning" id="issue-container-generatedID-9"><div class="warning-title marker" id="h-warning"><span>Warning</span></div><p class="">
+    The chip signs any challenge it is given. A malicious reader that has the chip in range, for example a
+    compromised terminal at a hotel or border crossing, can request a signature over a challenge derived from a
+    DID of its own choosing. The binding protects against copied passport data, not against a malicious reader
+    with access to the chip. See <a href="#tm-physical-access">Temporary physical access to the passport</a>.
+  </p></div>
+
+  <div class="note" role="note" id="issue-container-generatedID-10"><div class="note-title marker" id="h-note-9"><span>Note</span></div><p class="">The full <code>proof.dataGroupHashes</code> must be provided in its entirety. The SOD signature
     is computed over the complete encoded hash list, not over individual entries. Omitting any
     hash from the list will cause signature verification to fail.
   </p></div>
 
-  </section><section id="ssimpl-jwt-0"><div class="header-wrapper"><h4 id="ssimpl-jwt"><bdi class="secno">13.4.8 </bdi>SSIMPL JWT</h4><a class="self-link" href="#ssimpl-jwt" aria-label="Permalink for Section 13.4.8"></a></div>
+  </section></section><section id="ssimpl-jwt-0"><div class="header-wrapper"><h4 id="ssimpl-jwt"><bdi class="secno">15.4.8 </bdi>SSIMPL JWT</h4><a class="self-link" href="#ssimpl-jwt" aria-label="Permalink for Section 15.4.8"></a></div>
   <p>By combining the DID and the owners TrustAnchorProof, one could create a JWT that would allow the bearer to
     authenticate themselves.</p>
   <p>The 'claims' object can be filled with the required scope depending on how pseudonymous you wish to make the JWT.
@@ -1476,6 +1878,7 @@ DID keypair = BIP32( seed )</pre>
   <span class="hljs-attr">"iat"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1765396800</span><span class="hljs-punctuation">,</span>                     <span class="hljs-comment">// Issued at (NumericDate)</span>
   <span class="hljs-attr">"exp"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1765400400</span><span class="hljs-punctuation">,</span>                     <span class="hljs-comment">// Optional expiry (NumericDate)</span>
   <span class="hljs-attr">"jti"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;unique-token-id&gt;"</span><span class="hljs-punctuation">,</span>        <span class="hljs-comment">// Prevent replay attacks</span>
+  <span class="hljs-attr">"nonce"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;verifier-challenge&gt;"</span><span class="hljs-punctuation">,</span>     <span class="hljs-comment">// Challenge chosen by the verifier</span>
   <span class="hljs-attr">"trustAnchor"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"type"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"ICAO_EPASSPORT"</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">"claims"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -1497,13 +1900,16 @@ DID keypair = BIP32( seed )</pre>
         <span class="hljs-attr">"algorithm"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;algorithm id&gt;"</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">"value"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded-SOD-signature&gt;"</span>
       <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"dg15"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded DG15 (AA public key)&gt;"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"aaChallenge"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded 8-byte challenge&gt;"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"aaSignature"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;Multibase-encoded AA signature&gt;"</span><span class="hljs-punctuation">,</span>
       <span class="hljs-comment">//optional, necessary for proving the claims, but contains more data than the actual claims, like the SSN</span>
       <span class="hljs-attr">"DG1"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"P&lt;NLDDOE&lt;&lt;JOHN&lt;WILLIAM&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;ABC1X10A99NLD8805304M2911135215802147&lt;&lt;&lt;&lt;&lt;72"</span>
     <span class="hljs-punctuation">}</span>
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span></code></pre>
 
-  </section><section id="signatureenvelope-0"><div class="header-wrapper"><h4 id="signatureenvelope"><bdi class="secno">13.4.9 </bdi>SignatureEnvelope</h4><a class="self-link" href="#signatureenvelope" aria-label="Permalink for Section 13.4.9"></a></div>
+  </section><section id="signatureenvelope-0"><div class="header-wrapper"><h4 id="signatureenvelope"><bdi class="secno">15.4.9 </bdi>SignatureEnvelope</h4><a class="self-link" href="#signatureenvelope" aria-label="Permalink for Section 15.4.9"></a></div>
   <table>
     <thead>
     <tr>
@@ -1530,7 +1936,7 @@ DID keypair = BIP32( seed )</pre>
     </tr>
     </tbody>
   </table>
-  </section><section id="signature-0"><div class="header-wrapper"><h4 id="signature"><bdi class="secno">13.4.10 </bdi>Signature</h4><a class="self-link" href="#signature" aria-label="Permalink for Section 13.4.10"></a></div>
+  </section><section id="signature-0"><div class="header-wrapper"><h4 id="signature"><bdi class="secno">15.4.10 </bdi>Signature</h4><a class="self-link" href="#signature" aria-label="Permalink for Section 15.4.10"></a></div>
   <table>
     <thead>
     <tr>
@@ -1557,7 +1963,7 @@ DID keypair = BIP32( seed )</pre>
     </tr>
     </tbody>
   </table>
-  </section><section id="ledgerdeltarequest-0"><div class="header-wrapper"><h4 id="ledgerdeltarequest"><bdi class="secno">13.4.11 </bdi>LedgerDeltaRequest</h4><a class="self-link" href="#ledgerdeltarequest" aria-label="Permalink for Section 13.4.11"></a></div>
+  </section><section id="ledgerdeltarequest-0"><div class="header-wrapper"><h4 id="ledgerdeltarequest"><bdi class="secno">15.4.11 </bdi>LedgerDeltaRequest</h4><a class="self-link" href="#ledgerdeltarequest" aria-label="Permalink for Section 15.4.11"></a></div>
   <table>
     <thead>
     <tr>
@@ -1581,7 +1987,7 @@ DID keypair = BIP32( seed )</pre>
     </tr>
     </tbody>
   </table>
-  </section><section id="ledgerdeltaresponse-0"><div class="header-wrapper"><h4 id="ledgerdeltaresponse"><bdi class="secno">13.4.12 </bdi>LedgerDeltaResponse</h4><a class="self-link" href="#ledgerdeltaresponse" aria-label="Permalink for Section 13.4.12"></a></div>
+  </section><section id="ledgerdeltaresponse-0"><div class="header-wrapper"><h4 id="ledgerdeltaresponse"><bdi class="secno">15.4.12 </bdi>LedgerDeltaResponse</h4><a class="self-link" href="#ledgerdeltaresponse" aria-label="Permalink for Section 15.4.12"></a></div>
   <table>
     <thead>
     <tr><th>Field</th>
@@ -1607,7 +2013,7 @@ DID keypair = BIP32( seed )</pre>
     </tr>
     </tbody>
   </table>
-  </section><section id="ledgerentry"><div class="header-wrapper"><h4 id="ledger-entry"><bdi class="secno">13.4.13 </bdi>LedgerEntry</h4><a class="self-link" href="#ledger-entry" aria-label="Permalink for Section 13.4.13"></a></div>
+  </section><section id="ledgerentry"><div class="header-wrapper"><h4 id="ledger-entry"><bdi class="secno">15.4.13 </bdi>LedgerEntry</h4><a class="self-link" href="#ledger-entry" aria-label="Permalink for Section 15.4.13"></a></div>
   <p>To preserve ledger space, the entry has to be made as small as possible. This is a suggested canonicalization of
     the Ledger Entry. After verifying the proofs, this entry is derived, hashed and stored in the Merkle Tree.</p>
   <pre><code aria-busy="false" class="hljs">{expirationEpoch}|{commit}|{DID}</code></pre>
@@ -1748,6 +2154,8 @@ DID keypair = BIP32( seed )</pre>
       <a href="https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html"><cite>The Multibase Data Format</cite></a>. URL: <a href="https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html">https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html</a>
     </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
       <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
+    </dd><dt id="bib-rfc2782">[RFC2782]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc2782"><cite>A DNS RR for specifying the location of services (DNS SRV)</cite></a>. URL: <a href="https://www.rfc-editor.org/rfc/rfc2782">https://www.rfc-editor.org/rfc/rfc2782</a>
     </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
       <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
     </dd><dt id="bib-vc">[VC]</dt><dd>
@@ -1755,4 +2163,45 @@ DID keypair = BIP32( seed )</pre>
     </dd></dl>
   </section></section><p role="navigation" id="back-to-top">
     <a href="#title"><abbr title="Back to Top">↑</abbr></a>
-  </p><script id="respec-highlight-vars">(()=>{document.respec?document.respec.ready.then(e):e();function e(){document.querySelectorAll(`var`).forEach(e=>e.addEventListener(`click`,t))}function t(e){e.stopPropagation();let t=e.target,o=i(t);o.length&&document.body.addEventListener(`click`,()=>{let e=r(t);o.forEach(t=>a(t,e)),[...n.keys()].forEach(e=>n.set(e,!0))},{once:!0})}let n=new Map([[`respec-hl-c1`,!0],[`respec-hl-c2`,!0],[`respec-hl-c3`,!0],[`respec-hl-c4`,!0],[`respec-hl-c5`,!0],[`respec-hl-c6`,!0],[`respec-hl-c7`,!0]]);function r(e){let{value:t}=e.classList,r=/respec-hl-\w+/,i=r.test(t)&&t.match(r);return i?i[0]:n.get(`respec-hl-c1`)===!0?`respec-hl-c1`:[...n.keys()].find(e=>n.get(e))||`respec-hl-c1`}function i(e){let t=s(e.textContent),i=e.closest(`.algorithm, section`);if(!i)return[];let c=r(e),l=[...i.querySelectorAll(`var`)].filter(e=>s(e.textContent)===t&&e.closest(`.algorithm, section`)===i),u=l[0].classList.contains(`respec-hl`);return n.set(c,u),u?(l.forEach(e=>a(e,c)),[]):(l.forEach(e=>o(e,c)),l)}function a(e,t){e.classList.remove(`respec-hl`,t),e.classList.length||e.removeAttribute(`class`)}function o(e,t){e.classList.add(`respec-hl`,t)}function s(e){return e.trim().replace(/\s+/g,` `)}})();</script><script id="respec-dfn-panel">(()=>{document.respec?document.respec.ready.then(e):e();function e(){let e=t();document.body.addEventListener(`keydown`,e),document.body.addEventListener(`click`,e),c()}function t(){let e=null;return t=>{let{target:a,type:o}=t;if(!(!(a instanceof HTMLElement)||o===`keydown`&&t.key!==`Enter`))switch(r(t)){case`show`:{s(e);let r=a.closest(`dfn, .index-term`);if(!r?.id||(e=document.getElementById(`dfn-panel-for-${r.id}`),!e))break;let o=n(t);i(r,e,o);break}case`dock`:e&&(e.style.left=``,e.style.top=``,e.classList.add(`docked`));break;case`hide`:s(e),e=null}}}function n(e){let t=e.target.getBoundingClientRect();return e instanceof MouseEvent&&e.clientX>=t.left&&e.clientY>=t.top?{x:e.clientX,y:e.clientY}:{x:t.x+t.width/2,y:t.y+t.height}}function r(e){let t=e.target,n=!!t.closest(`a`);return t.closest(`dfn:not([data-cite]), .index-term`)?n?`none`:`show`:t.closest(`.dfn-panel`)?t.closest(`.dfn-panel-copy-btn`)?`none`:n?t.classList.contains(`self-link`)?`hide`:`dock`:t.closest(`.dfn-panel`).classList.contains(`docked`)?`hide`:`none`:document.querySelector(`.dfn-panel:not([hidden])`)?`hide`:`none`}function i(e,t,{x:n,y:r}){t.hidden=!1;let i=e.getClientRects(),o=0,s=1/0;for(let e of i){let{top:t,bottom:n}=e,i=Math.abs((t+n)/2-r);i<s&&(s=i,o=t)}let c=window.scrollY+o+i[0].height,l=n-20;t.style.left=`${l}px`,t.style.top=`${c}px`;let u=t.getBoundingClientRect(),d=Math.min(window.innerWidth,window.screen.width);if(u.right>d){let e=Math.max(20,n+20-u.width),r=l-e;t.style.left=`${e}px`;let i=t.querySelector(`.caret`);i&&(i.style.left=`${r}px`)}a(t,e)}function a(e,t){let n=e.querySelectorAll(`a[href], button:not([disabled])`);if(!n.length)return;n.item(0).focus();let r=o(n,e,t);e.addEventListener(`keydown`,r);let i=new MutationObserver(t=>{let[n]=t;n.target.hidden&&(e.removeEventListener(`keydown`,r),i.disconnect())});i.observe(e,{attributes:!0,attributeFilter:[`hidden`]})}function o(e,t,n){let r=e.length-1;return i=>{switch(i.key){case`Tab`:{i.preventDefault();let t=[...e].indexOf(document.activeElement);t+=i.shiftKey?-1:1,t<0?t=r:t>r&&(t=0),e.item(t).focus();break}case`Enter`:i.target instanceof HTMLElement&&i.target.closest(`a[href]`)&&s(t);break;case`Escape`:s(t),n.focus();return}}}function s(e){e&&(e.hidden=!0,e.classList.remove(`docked`))}function c(){document.body.addEventListener(`click`,e=>{let t=e.target,n=t instanceof Element&&t.closest(`.dfn-panel-copy-btn`);if(!n)return;let r=n.querySelector(`code`)?.textContent;r&&navigator.clipboard?.writeText(r).then(()=>n.ariaNotify?.(`Copied`),()=>{})})}})();</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-well-known-relay-peer" aria-label="Details for definition: Well-known Relay Peer">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-well-known-relay-peer" aria-label="Permalink for definition: Well-known Relay Peer. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-well-known-relay-peer-1" title="§ 7.2 Wallet Functionality">§ 7.2 Wallet Functionality</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-relay-ring" aria-label="Details for definition: relay ring">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-relay-ring" aria-label="Permalink for definition: relay ring. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-relay-ring-1" title="§ 9. Ring Traversal Algorithm">§ 9. Ring Traversal Algorithm</a> 
+    </li><li>
+      <a href="#ref-for-dfn-relay-ring-2" title="§ 10.7.1 Motivation">§ 10.7.1 Motivation</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-miss" aria-label="Details for definition: miss">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-miss" aria-label="Permalink for definition: miss. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-miss-1" title="§ 9.1 Walking the ring">§ 9.1 Walking the ring</a> 
+    </li>
+  </ul> 
+    </div><script id="respec-highlight-vars">(()=>{document.respec?document.respec.ready.then(e):e();function e(){document.querySelectorAll(`var`).forEach(e=>e.addEventListener(`click`,t))}function t(e){e.stopPropagation();let t=e.target,o=i(t);o.length&&document.body.addEventListener(`click`,()=>{let e=r(t);o.forEach(t=>a(t,e)),[...n.keys()].forEach(e=>n.set(e,!0))},{once:!0})}let n=new Map([[`respec-hl-c1`,!0],[`respec-hl-c2`,!0],[`respec-hl-c3`,!0],[`respec-hl-c4`,!0],[`respec-hl-c5`,!0],[`respec-hl-c6`,!0],[`respec-hl-c7`,!0]]);function r(e){let{value:t}=e.classList,r=/respec-hl-\w+/,i=r.test(t)&&t.match(r);return i?i[0]:n.get(`respec-hl-c1`)===!0?`respec-hl-c1`:[...n.keys()].find(e=>n.get(e))||`respec-hl-c1`}function i(e){let t=s(e.textContent),i=e.closest(`.algorithm, section`);if(!i)return[];let c=r(e),l=[...i.querySelectorAll(`var`)].filter(e=>s(e.textContent)===t&&e.closest(`.algorithm, section`)===i),u=l[0].classList.contains(`respec-hl`);return n.set(c,u),u?(l.forEach(e=>a(e,c)),[]):(l.forEach(e=>o(e,c)),l)}function a(e,t){e.classList.remove(`respec-hl`,t),e.classList.length||e.removeAttribute(`class`)}function o(e,t){e.classList.add(`respec-hl`,t)}function s(e){return e.trim().replace(/\s+/g,` `)}})();</script><script id="respec-dfn-panel">(()=>{document.respec?document.respec.ready.then(e):e();function e(){let e=t();document.body.addEventListener(`keydown`,e),document.body.addEventListener(`click`,e),c()}function t(){let e=null;return t=>{let{target:a,type:o}=t;if(!(!(a instanceof HTMLElement)||o===`keydown`&&t.key!==`Enter`))switch(r(t)){case`show`:{s(e);let r=a.closest(`dfn, .index-term`);if(!r?.id||(e=document.getElementById(`dfn-panel-for-${r.id}`),!e))break;let o=n(t);i(r,e,o);break}case`dock`:e&&(e.style.left=``,e.style.top=``,e.classList.add(`docked`));break;case`hide`:s(e),e=null}}}function n(e){let t=e.target.getBoundingClientRect();return e instanceof MouseEvent&&e.clientX>=t.left&&e.clientY>=t.top?{x:e.clientX,y:e.clientY}:{x:t.x+t.width/2,y:t.y+t.height}}function r(e){let t=e.target,n=!!t.closest(`a`);return t.closest(`dfn:not([data-cite]), .index-term`)?n?`none`:`show`:t.closest(`.dfn-panel`)?t.closest(`.dfn-panel-copy-btn`)?`none`:n?t.classList.contains(`self-link`)?`hide`:`dock`:t.closest(`.dfn-panel`).classList.contains(`docked`)?`hide`:`none`:document.querySelector(`.dfn-panel:not([hidden])`)?`hide`:`none`}function i(e,t,{x:n,y:r}){t.hidden=!1;let i=e.getClientRects(),o=0,s=1/0;for(let e of i){let{top:t,bottom:n}=e,i=Math.abs((t+n)/2-r);i<s&&(s=i,o=t)}let c=window.scrollY+o+i[0].height,l=n-20;t.style.left=`${l}px`,t.style.top=`${c}px`;let u=t.getBoundingClientRect(),d=Math.min(window.innerWidth,window.screen.width);if(u.right>d){let e=Math.max(20,n+20-u.width),r=l-e;t.style.left=`${e}px`;let i=t.querySelector(`.caret`);i&&(i.style.left=`${r}px`)}a(t,e)}function a(e,t){let n=e.querySelectorAll(`a[href], button:not([disabled])`);if(!n.length)return;n.item(0).focus();let r=o(n,e,t);e.addEventListener(`keydown`,r);let i=new MutationObserver(t=>{let[n]=t;n.target.hidden&&(e.removeEventListener(`keydown`,r),i.disconnect())});i.observe(e,{attributes:!0,attributeFilter:[`hidden`]})}function o(e,t,n){let r=e.length-1;return i=>{switch(i.key){case`Tab`:{i.preventDefault();let t=[...e].indexOf(document.activeElement);t+=i.shiftKey?-1:1,t<0?t=r:t>r&&(t=0),e.item(t).focus();break}case`Enter`:i.target instanceof HTMLElement&&i.target.closest(`a[href]`)&&s(t);break;case`Escape`:s(t),n.focus();return}}}function s(e){e&&(e.hidden=!0,e.classList.remove(`docked`))}function c(){document.body.addEventListener(`click`,e=>{let t=e.target,n=t instanceof Element&&t.closest(`.dfn-panel-copy-btn`);if(!n)return;let r=n.querySelector(`code`)?.textContent;r&&navigator.clipboard?.writeText(r).then(()=>n.ariaNotify?.(`Copied`),()=>{})})}})();</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
