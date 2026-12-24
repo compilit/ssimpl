@@ -768,12 +768,12 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
     <tr><th>Endpoint</th><th>Payload / response</th></tr>
     </thead>
     <tbody>
-    <tr><td><code>POST /revocations</code></td><td>Revocation → 202; 400 if invalid; 421 if another subnetwork</td></tr>
-    <tr><td><code>POST /trust</code></td><td>TrustEntry → 202; 400 if invalid</td></tr>
     <tr><td><code>GET /metadata</code></td><td>→ Metadata</td></tr>
-    <tr><td><code>GET /trust/delta?since=</code></td><td>→ DeltaResponse</td></tr>
+    <tr><td><code>POST /revocations</code></td><td>Revocation → 202; 400 if invalid; 421 if another subnetwork</td></tr>
     <tr><td><code>GET /revocations/delta?since=</code></td><td>→ DeltaResponse</td></tr>
     <tr><td><code>GET /revocations/proof/{commitment}</code></td><td>→ Proof</td></tr>
+    <tr><td><code>POST /trust</code></td><td>TrustEntry → 202; 400 if invalid</td></tr>
+    <tr><td><code>GET /trust/delta?since=</code></td><td>→ DeltaResponse</td></tr>
     <tr><td><code>GET /trust/proof/{lookupKey}</code></td><td>→ Proof</td></tr>
     </tbody>
   </table>
