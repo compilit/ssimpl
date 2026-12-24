@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>SSIMPL Guide</title>
+
+  <script class="remove">
+    const respecConfig = {
+      specStatus: "unofficial",
+      shortName: "ssimpl-guide",
+      editors: [
+        {
+          name: "Bastiën G.A. Bonsel",
+          url: "https://compilit.com",
+        }
+      ],
+      github: "https://github.com/compilit/ssimpl",
+      edDraftURI: "https://github.com/compilit/ssimpl/",
+      additionalCopyrightHolders: "Bastiën G.A. Bonsel",
+      latestVersion: null,
+      localBiblio: {
+        "SSIMPL": {
+          title: "SSIMPL Specification",
+          href: "./index.html",
+        },
+        "SSIMPL-SUITES": {
+          title: "SSIMPL Crypto Suites",
+          href: "./suites.html",
+        },
+        "VC": {
+          title: "Verifiable Credentials Data Model v2.0",
+          href: "https://www.w3.org/TR/vc-data-model-2.0/",
+        },
+        "RFC2782": {
+          title: "A DNS RR for specifying the location of services (DNS SRV)",
+          href: "https://www.rfc-editor.org/rfc/rfc2782",
+        },
+        "RFC7696": {
+          title: "Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms",
+          href: "https://www.rfc-editor.org/rfc/rfc7696",
+        }
+      }
+    };
+  </script>
+
+  <script src="https://www.w3.org/Tools/respec/respec-w3c" async></script>
+</head>
+
+<body>
+<section id="abstract">
+  <p>
+    This guide accompanies the SSIMPL specification [[SSIMPL]]. It explains why SSIMPL is designed as it is, describes
+    optional mechanisms, gives advice to issuers, Wallets, verifiers and operators, and analyses the threats and
+    privacy properties of the protocol. It contains no requirements: everything an implementation must do is in
+    [[SSIMPL]] and [[SSIMPL-SUITES]].
+  </p>
+</section>
+
+<section id="sotd">
+  <p>This document is an independent, informative Editor’s Draft published by the SSIMPL project. It is not
+    affiliated with or endorsed by the W3C or any standards organization. It may change at any time.</p>
+</section>
+
+<!-- ============================================================ WHY -->
+
+<section id="introduction">
+  <h2>Introduction</h2>
+  <p>Authentication on the internet relies heavily on centralized providers. OpenID Connect flows and other single
+    sign-on mechanisms place identity management in the hands of commercial services, which cannot always guarantee
+    the trustworthiness or privacy of the credentials they issue.</p>
+  <p>In the physical world, identity works differently. A government authenticates a person once and issues a
+    document; from then on, the person carries that document and shows it when needed. Nobody phones the government
+    each time the document is shown. SSIMPL replicates this digitally: a government authenticates a person in person
+    and signs credentials for keys that the person's own Wallet generated. The person keeps those credentials,
+    presents them selectively, and alone decides when they are revoked.</p>
+  <p>SSIMPL is designed for the long term. It is post-quantum from day one, its core is independent of any specific
+    algorithm, and its shared state is bounded and partitioned so that every peer can hold its share on a mobile
+    device.</p>
+</section>
+
+<section id="problems">
+  <h2>Problems SSIMPL Solves</h2>
+  <dl>
+    <dt>Bots and fake accounts</dt>
+    <dd>A service can require proof that a government-verified human is behind an account, without learning who that
+      human is.
+    </dd>
+    <dt>Copies of identity documents in databases</dt>
+    <dd>Services verify signed credentials instead of storing scans of identity documents. There is nothing worth
+      stealing on their side.
+    </dd>
+    <dt>Dependence on "log in with" providers</dt>
+    <dd>Identity does not belong to a company and cannot be closed by one. The holder owns the keys.</dd>
+    <dt>Age verification</dt>
+    <dd>An anonymous Adulthood credential proves "this person is an adult" and nothing else.</dd>
+    <dt>Signatures with weight</dt>
+    <dd>"A verified person signed this" remains checkable by anyone, years later.</dd>
+    <dt>Recovery without a help desk</dt>
+    <dd>The mnemonic, an offline revocation secret and chosen delegates keep recovery under the holder's control.</dd>
+  </dl>
+  <p>SSIMPL is honest about its limits:</p>
+  <ul>
+    <li>It requires a government, or a party licensed by one, to issue credentials.</li>
+    <li>With the mandatory suite, the issuer that signed an anonymous credential can link it to the person it was
+      issued to. Verifiers cannot. Unlinkable presentations are a future suite (see <a href="#future-directions"></a>).
+    </li>
+    <li>A credential fraudulently issued in someone else's name cannot be revoked by the impersonated person; it stays
+      valid until it expires.
+    </li>
+    <li>Post-quantum signatures are large. Presentations are several kilobytes and do not fit in a QR code.</li>
+  </ul>
+</section>
+
+<section id="core-promises">
+  <h2>Core Promises</h2>
+  <p>Every part of [[SSIMPL]] serves the following promises. They do not change when algorithms, issuers or ledger
+    sizes change.</p>
+  <ol>
+    <li><strong>You hold your own keys.</strong> Keys are generated by the holder's Wallet. Nobody else generates,
+      uses or recovers them.
+    </li>
+    <li><strong>Only you, or a delegate you chose, can revoke you.</strong> Issuers can sign, never revoke.</li>
+    <li><strong>Everything proves itself.</strong> Every credential, presentation and ledger entry can be verified by
+      anyone, without trusting the party that delivered it.
+    </li>
+    <li><strong>The issuer is trusted only at the moment of signing.</strong> After issuance, the issuer has no role in
+      using, verifying or revoking a credential.
+    </li>
+    <li><strong>Deterministic.</strong> Two honest implementations given the same input always reach the same verdict
+      and the same ledger state.
+    </li>
+    <li><strong>The ledger cannot be falsified.</strong> Nobody can add, alter or forge an entry, because every entry
+      proves itself. Nobody can remove or hide an entry, or show different peers different ledgers, without it being
+      detectable by anyone who can reach at least one honest peer.
+    </li>
+  </ol>
+</section>
+
+<section id="architecture">
+  <h2>Architecture</h2>
+
+  <section id="layers">
+    <h3>Layers</h3>
+    <table class="simple">
+      <thead>
+      <tr><th>Layer</th><th>Defines</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>Identity</td><td>The <code>did:ssimpl</code> method and key derivation</td></tr>
+      <tr><td>Credentials</td><td>Credential structure, types, presentations, verification</td></tr>
+      <tr><td>Trust</td><td>Issuers, the trust list and issuer obligations</td></tr>
+      <tr><td>Ledger</td><td>Country ledgers, revocation and subnetworks</td></tr>
+      <tr><td>Network</td><td>Peers, Relay Peers, discovery and the API</td></tr>
+      <tr><td>Crypto suites</td><td>The interface every algorithm set must provide, defined in [[SSIMPL-SUITES]]</td></tr>
+      </tbody>
+    </table>
+    <p>The separation of the core from the suites follows the guidance of [[RFC7696]]: algorithms are replaceable,
+      and exactly one suite is mandatory, so that every pair of conforming implementations can interoperate.</p>
+  </section>
+
+  <section id="future-proofing">
+    <h3>Future-Proofing</h3>
+    <p>SSIMPL is designed to survive being wrong about the future. Each foreseeable change touches one layer only.</p>
+    <table class="simple">
+      <thead>
+      <tr><th>If this happens…</th><th>…this changes</th><th>…this stays</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>A signature or hash algorithm is weakened</td><td>A new suite is registered and the old one retired;
+        credentials under the old suite expire naturally
+      </td><td>Everything else</td></tr>
+      <tr><td>Quantum-safe unlinkable credentials mature</td><td>A new suite implements the presentation operation
+        unlinkably
+      </td><td>Credential types, verification procedure, ledger</td></tr>
+      <tr><td>A government wants to join</td><td>It follows the issuance procedure and is listed in master lists</td>
+        <td>The protocol</td></tr>
+      <tr><td>A country ledger grows</td><td>Issuers open the next subnetwork; Relay Peers for it are provisioned in
+        advance
+      </td><td>DIDs, credentials, proofs</td></tr>
+      <tr><td>Governments license notaries or banks</td><td>Additional Attestation Signers with a type restriction</td>
+        <td>Verification procedure</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<section id="levels-of-authentication">
+  <h2>Levels of Authentication</h2>
+  <p>A verifier is best served by requesting the lowest level sufficient for its purpose.</p>
+  <dl>
+    <dt>Level 0: verified human</dt>
+    <dd>The holder presents an anonymous credential, such as Humanhood or Adulthood. The presentation contains no DID
+      and no personal claims. The verifier learns only that a human verified by a given country holds the key, and
+      optionally a coarse claim such as adulthood.
+    </dd>
+    <dt>Level 1: stable pseudonym</dt>
+    <dd>The holder presents its DID with its identity credential, revealing no claims. The verifier can recognise the
+      holder across sessions and knows the DID is government-issued, but does not learn who the holder is.
+    </dd>
+    <dt>Level 2: identified</dt>
+    <dd>As Level 1, with selectively revealed claims.</dd>
+  </dl>
+</section>
+
+<!-- ============================================================ OPTIONAL MECHANISMS -->
+
+<section id="optional-mechanisms">
+  <h2>Optional Mechanisms</h2>
+
+  <section id="succession-statement">
+    <h3>Succession Statement</h3>
+    <p>When a holder renews to a new DID, services that knew the old DID no longer recognise it. A succession
+      statement lets the holder link the two, by choice and only towards parties it selects:</p>
+    <pre class="nohighlight">
+SuccessionStatement = Signed_byOldDID( { "predecessor": oldDID, "successor": newDID, "issuedAt": time } )
+    </pre>
+    <p>A succession statement is never published on a ledger. A receiving service verifies the signature with the
+      predecessor's key and the successor's credentials independently. The context string for its signature is
+      defined in [[SSIMPL-SUITES]].</p>
+  </section>
+
+  <section id="ssimpl-jwt">
+    <h3>SSIMPL JWT</h3>
+    <p>A presentation can be carried in a JSON Web Token, for integration with existing systems. The token is signed
+      by the holder's key; its algorithm identifier is defined by the suite.</p>
+    <pre class="nohighlight">
+{
+  "sub": "&lt;did:ssimpl:…&gt;",            // the presented DID; omitted at Level 0
+  "aud": "&lt;verifier identifier&gt;",
+  "iat": 1765396800,
+  "exp": 1765400400,
+  "jti": "&lt;unique token id&gt;",          // prevents replay
+  "nonce": "&lt;verifier challenge&gt;",
+  "presentation": "&lt;Multibase-encoded presentation&gt;"
+}
+    </pre>
+    <p>Because post-quantum presentations are several kilobytes, such tokens belong in request bodies, not in HTTP
+      headers with size limits.</p>
+  </section>
+
+  <section id="subscriptions">
+    <h3>Subscription-Based Credential Distribution</h3>
+    <p>Subscriptions let a peer receive updates to specific credentials of another peer, without access to the full
+      identity and without affecting ledger state. They are off-ledger and purely a delivery mechanism for already
+      valid credentials.</p>
+    <p>A subscription is a unidirectional relationship from a <em>Subject</em> to a <em>Subscriber</em>, granting
+      access to a bounded scope of credentials for a finite duration. The Subject controls which credentials are
+      shared, the duration, the delivery mechanism and the revocation of the subscription. Conceptually, a
+      subscription consists of <code>subject_did</code>, <code>subscriber_did</code>, <code>scope</code>,
+      <code>expires_at</code>, <code>delivery_endpoint</code> and <code>signature_by_subject</code>.</p>
+    <ol>
+      <li>The Subscriber requests access to a scoped set of credentials.</li>
+      <li>The Subject evaluates the request and, if accepted, signs a subscription grant and stores it locally.</li>
+      <li>When a scoped credential is issued or renewed, the Subject pushes a presentation of it to the Subscriber.</li>
+      <li>The Subscriber verifies the presentation as any other and checks it against the scope.</li>
+    </ol>
+    <p>The Subject revokes a subscription by ceasing delivery and optionally notifying the Subscriber. Doing so does
+      not affect credentials already delivered. Relay Peers play no role in subscriptions, and implementations do
+      well to limit metadata leakage through delivery endpoints and timing.</p>
+  </section>
+</section>
+
+<!-- ============================================================ RECOMMENDATIONS -->
+
+<section id="recommendations">
+  <h2>Recommendations for Implementers</h2>
+  <p>The following practices are not required by [[SSIMPL]], but strengthen security, privacy or operability.</p>
+
+  <section id="rec-issuers">
+    <h3>Issuers</h3>
+    <ul>
+      <li><strong>Dual control.</strong> Make sure no single official can issue an identity credential alone, for
+        example by requiring two officials or an approval quorum in the hardware security module. The protocol cannot
+        verify this, so it depends on the issuer's own process.
+      </li>
+      <li><strong>Notify people.</strong> Inform a person whenever a credential is issued in their name, so that
+        fraudulent issuance is noticed.
+      </li>
+      <li><strong>Revoke before reissuing.</strong> Before issuing a new identity credential, ask the holder to revoke,
+        or declare lost, the DIDs previously issued to them.
+      </li>
+      <li><strong>Short ASC validity.</strong> Keep Attestation Signer Certificates short-lived, to bound the damage of
+        a compromised Attestation Signer.
+      </li>
+      <li><strong>Key ceremonies.</strong> Use documented ceremonies requiring several persons for every use of a CSCA
+        key.
+      </li>
+      <li><strong>Choose a national domain.</strong> Declare a domain under the country's own country-code top-level
+        domain or government domain.
+      </li>
+      <li><strong>Keep the previous domain running.</strong> After moving to a new domain, keep the old one operational
+        for as long as credentials issued while it was current can still be valid. Verifiers holding an old trust
+        bundle then find the newer domain declaration there.
+      </li>
+    </ul>
+  </section>
+
+  <section id="rec-wallets">
+    <h3>Wallets</h3>
+    <ul>
+      <li><strong>Write down the secret.</strong> Besides the mnemonic, have the holder write down the revocation secret
+        and keep the Revocable credential, so that revocation remains possible if the mnemonic is lost.
+      </li>
+      <li><strong>Delegates generate their own secret.</strong> A delegate then hands over only its commitment, and
+        nobody else ever knows its secret.
+      </li>
+      <li><strong>Show what is revealed.</strong> Before the holder approves a presentation, show which claims it
+        reveals. A claim reveals its value; a Level 1 presentation reveals the DID.
+      </li>
+      <li><strong>Use suitable channels.</strong> Send presentations in request bodies, over NFC or over Bluetooth, not
+        in HTTP headers or QR codes.
+      </li>
+      <li><strong>Manage foreign data.</strong> Let the holder decide which foreign countries' data is cached.</li>
+    </ul>
+  </section>
+
+  <section id="rec-verifiers">
+    <h3>Verifiers</h3>
+    <ul>
+      <li>Request the lowest level of authentication that suffices.</li>
+      <li>Restrict the trust list where appropriate, for example to the own country. Extending it by configuration makes
+        the verifier responsible for the authenticity of the added CSCAs.
+      </li>
+      <li>For high-value transactions, treat a ledger that has not been synchronized recently as insufficient.</li>
+      <li>Keep the trust bundle together with any signature you intend to re-check later, when the holder is no
+        longer present. It tells you where to find the holder's country.
+      </li>
+      <li>Do not store credential material longer than necessary.</li>
+    </ul>
+  </section>
+
+  <section id="rec-operators">
+    <h3>Relay Peer and DNS Operators</h3>
+    <ul>
+      <li>Remove the <code>SRV</code> records [[RFC2782]] of unresponsive Relay Peers and restore them when they respond
+        again; use a short TTL, such as 300 seconds.
+      </li>
+      <li>Serve each zone from at least two authoritative name servers on independent networks.</li>
+      <li>Provision the relay ring of the next subnetwork while the current one is still open.</li>
+      <li>Archive entries and roots beyond what mobile peers keep, to support verification of old signatures.</li>
+      <li>Shut down the relay ring of a retired subnetwork once nothing refers to it.</li>
+    </ul>
+  </section>
+</section>
+
+<!-- ============================================================ PRACTICE -->
+
+<section id="recovery">
+  <h2>Recovery Scenarios</h2>
+  <table class="simple">
+    <thead>
+    <tr><th>Situation</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>Device lost or stolen</td><td>Restore from the mnemonic on a new device. If the device may be compromised,
+      revoke and be identified again.
+    </td></tr>
+    <tr><td>Mnemonic lost</td><td>Revoke with the separately stored secret, then be identified again.</td></tr>
+    <tr><td>Mnemonic stolen</td><td>Revoke immediately, with the device, the stored secret or a delegate.</td></tr>
+    <tr><td>Mnemonic, device and stored secret all lost</td><td>A delegate revokes. Without a delegate, the DID cannot
+      be revoked and remains valid until it expires.
+    </td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="subnetwork-lifecycle">
+  <h2>Subnetwork Lifecycle</h2>
+  <p>Issuers fill subnetworks in order, and all DIDs of a subnetwork are identified within the same period. They
+    therefore reach their hard limit around the same time, and a subnetwork passes through four stages:</p>
+  <table class="simple">
+    <thead>
+    <tr><th>Stage</th><th>State</th></tr>
+    </thead>
+    <tbody>
+    <tr><td>Open</td><td>DIDs are being assigned to it. Few revocations.</td></tr>
+    <tr><td>Active</td><td>Full; no new DIDs. Revocations accumulate.</td></tr>
+    <tr><td>Draining</td><td>The hard limit of its DIDs is being reached; revocations are pruned.</td></tr>
+    <tr><td>Retired</td><td>Every DID has passed its hard limit. The subnetwork is empty and its relay ring can be shut
+      down.
+    </td></tr>
+    </tbody>
+  </table>
+  <p>Because a subnetwork is filled by issuance while its revocations arrive much later, the Relay Peers for the next
+    subnetwork can be set up long before it carries significant load.</p>
+</section>
+
+<section id="ledger-size-management">
+  <h2>Ledger Size Management</h2>
+  <p>The size of a country ledger is dominated by revocations:</p>
+  <pre class="nohighlight">
+revocations ≈ population × participation × revocation rate per year × average remaining time until hardLimit
+storage     ≈ revocations × size of one revocation
+  </pre>
+  <p>Under the mandatory suite, a revocation is roughly 4.8 KB, mostly one ML-DSA-87 signature. Trust entries add tens
+    of megabytes per country. Lifetimes, renewal and subnetwork sizes are choices of each country:</p>
+  <ul>
+    <li><strong>The hard limit</strong>, the time between in-person identifications, is the main lever. Revocations
+      live until the hard limit of their chain, because renewal carries commitments over. Halving the hard limit
+      roughly halves ledger size.
+    </li>
+    <li><strong>Renewing to a new DID</strong> does not reduce ledger size, and does not improve privacy towards
+      verifiers that see the commitments.
+    </li>
+    <li><strong>The suite</strong> determines the size of one revocation.</li>
+    <li><strong><code>SUBNETWORK_SIZE</code></strong> determines the storage per peer. A practical rule is
+      <code>SUBNETWORK_SIZE ≈ SUBNETWORK_CAPACITY / (expected fraction of DIDs revoked before hardLimit)</code>, with
+      <code>SUBNETWORK_CAPACITY</code> taken from [[SSIMPL-SUITES]].
+    </li>
+  </ul>
+  <aside class="example" title="Netherlands, 18 million holders, 2% revoked per year">
+    <ul>
+      <li>Hard limit 2 years: about 4% of DIDs are revoked before their hard limit, so
+        <code>SUBNETWORK_SIZE</code> ≈ 6.5 million DIDs: about 3 subnetworks, each holding about 1.25 GB in the
+        expected case.
+      </li>
+      <li>Hard limit 10 years: about 20% are revoked, so <code>SUBNETWORK_SIZE</code> ≈ 1.3 million DIDs: about 14
+        subnetworks.
+      </li>
+    </ul>
+  </aside>
+  <p>Verifying holders from a foreign country costs bandwidth for proofs and roots, but no permanent storage. Moderate
+    hard limits are also a courtesy to foreign verifiers.</p>
+</section>
+
+<!-- ============================================================ ANALYSIS -->
+
+<section id="threat-model">
+  <h2>Threat Model</h2>
+
+  <section id="tm-assumptions">
+    <h3>Trust Assumptions</h3>
+    <ul>
+      <li>Issuers authenticate persons honestly and protect their CSCA keys. An issuer that does not can create any
+        number of valid identities; no protocol can prevent that.
+      </li>
+      <li>The algorithms of the suites in use are secure.</li>
+      <li>At least one honest, reachable Relay Peer exists in each relay ring.</li>
+      <li>The holder's device keeps keys in secure storage.</li>
+    </ul>
+  </section>
+
+  <section id="tm-threats">
+    <h3>Threats and Mitigations</h3>
+    <dl>
+      <dt>Corrupt or coerced officials</dt>
+      <dd>Issuers keep audit logs and are advised to apply dual control. An official signing Revocable credentials for
+        non-existent DIDs gains nothing: those can only revoke DIDs nobody uses. Residual risk: an official, or
+        colluding officials, can issue a credential in someone else's name. The impersonated person cannot revoke it;
+        it remains valid until it expires.
+      </dd>
+      <dt>An issuer minting fake anonymous credentials</dt>
+      <dd>Anonymous credentials are unlinkable to persons, so an issuer could mint them for nobody, creating "verified"
+        bots. Residual risk: this is detectable only through national supervision of the issuer's audit logs.
+      </dd>
+      <dt>Compromise of an Attestation Signer</dt>
+      <dd>The country revokes the Attestation Signer from a given time onward. Residual risk: an attacker holding the
+        key can backdate credentials to before the revocation, within the ASC's validity period. Short validity
+        periods bound this.
+      </dd>
+      <dt>Compromise of a CSCA</dt>
+      <dd>Every credential of the country becomes forgeable. Other countries remove the CSCA from their master lists,
+        and the country rolls over to a new CSCA. This is the last resort and affects the whole country.
+      </dd>
+      <dt>A false CSCA at the desk or in a master list</dt>
+      <dd>Own-country trust is obtained in person, and foreign trust only through the own country's signed master list.
+        A government that lists a false foreign CSCA misleads its own peers only.
+      </dd>
+      <dt>A fake ledger or domain</dt>
+      <dd>An attacker can run a ledger of its own, but its root is not in any verifier's trust list, and a domain
+        declaration must be signed by the country's genuine CSCA. Verifiers obtain roots from Relay Peers of the
+        genuine domain, so proofs against a fake ledger do not match.
+      </dd>
+      <dt>Re-credentialing a stolen DID</dt>
+      <dd>An attacker holding the key of a revoked DID tries to obtain a fresh credential for it. An issuer of another
+        country cannot issue for it, because a credential's country must equal the DID's. Its own country's issuers
+        refuse a new identity credential for an existing DID, and every other DID-bound credential carries the DID's
+        original commitments. Residual risk: an issuer that ignores its own audit logs.
+      </dd>
+      <dt>Theft of the mnemonic or device</dt>
+      <dd>The holder revokes with the device, the stored secret or a delegate. Renewal carries commitments over, so a
+        thief who renews cannot escape the revocation. Residual risk: signatures made with stolen keys are valid until
+        the revocation has propagated.
+      </dd>
+      <dt>A leaked revocation secret</dt>
+      <dd>Whoever learns the secret can revoke the DID, but cannot use it. The harm is limited to loss of the DID.</dd>
+      <dt>Malicious Relay Peers</dt>
+      <dd>Fabrication is prevented: every entry is self-proving. Withholding is detectable through root comparison and
+        repaired by reconciliation; a single honest Relay Peer suffices.
+      </dd>
+      <dt>Eclipse attacks and stale ledgers</dt>
+      <dd>An adversary controlling every Relay Peer a peer reaches can withhold a revocation or show an old root.
+        Peers compare roots from at least two distinct Relay Peers; zones are signed with DNSSEC. Residual risk: a peer
+        that reaches no honest Relay Peer cannot learn new revocations.
+      </dd>
+      <dt>Compromise of a DNS operator</dt>
+      <dd>It can refuse to admit Relay Peers, remove them or point names at its own. This affects availability and
+        enables eclipse attacks, but cannot forge or alter entries. Because every country operates its own declared
+        domain, the impact is limited to that country.
+      </dd>
+      <dt>Overfilling a subnetwork</dt>
+      <dd>A subnetwork can hold at most <code>SUBNETWORK_SIZE × (1 + MAX_DELEGATES)</code> revocations, because each
+        commitment can be revealed only once and revocations require valid Revocable credentials. An oversized
+        subnetwork is held by Relay Peers, while Wallets fall back to proofs.
+      </dd>
+      <dt>Algorithm downgrade</dt>
+      <dd>Holder signatures must use the suite in the DID, so a weaker algorithm cannot be substituted.</dd>
+      <dt>Quantum computers</dt>
+      <dd>All suites are post-quantum. Revocation secrets are protected by hashing only.</dd>
+    </dl>
+  </section>
+</section>
+
+<section id="privacy">
+  <h2>Privacy Considerations</h2>
+  <ul>
+    <li><strong>The issuer knows which key belongs to which person.</strong> It authenticated the holder and signed the
+      credentials, including anonymous ones under the mandatory suite. Verifiers cannot link anonymous credentials; an
+      issuer colluding with a verifier can.
+    </li>
+    <li><strong>Attestation Signers reveal the issuing office.</strong> Identity credentials name their Attestation
+      Signer, which narrows down where and roughly when a holder was identified. Anonymous credentials are signed by a
+      single country-level Attestation Signer for this reason.
+    </li>
+    <li><strong>The DID reveals the issuing country and subnetwork.</strong> Subnetworks are filled in order, so the
+      subnetwork reveals roughly when the holder was identified.
+    </li>
+    <li><strong>Claims are revealed per claim.</strong> Undisclosed claims stay hidden; the verifier only learns that
+      they exist.
+    </li>
+    <li><strong>Commitments link renewal chains.</strong> The same commitment appears in the credentials of every DID
+      in a chain, so two verifiers that see an old and a new DID can link them, with or without a succession
+      statement. Renewing to a new DID is a convenience, not a privacy tool.
+    </li>
+    <li><strong>A revocation reveals the DID, its commitment and the signing Attestation Signer.</strong> Revocations
+      are public by design.
+    </li>
+    <li><strong>Network metadata.</strong> Relay Peers see the IP addresses and request timing of the peers that
+      contact them. Requesting a proof for a commitment, or a foreign country's data, reveals interest in it. Stapled
+      proofs and trust bundles avoid such requests by verifiers.
+    </li>
+  </ul>
+</section>
+
+<section id="future-directions">
+  <h2>Future Directions</h2>
+  <ul>
+    <li><strong>Unlinkable presentations.</strong> Quantum-safe anonymous credentials would make every presentation
+      look different, give one deterministic pseudonym per service, and remove batches and refreshes. They fit the
+      presentation operation of a future suite, in line with the concepts of [[VC]].
+    </li>
+    <li><strong>Blind issuance.</strong> Quantum-safe blind signatures would let issuers sign anonymous credentials
+      without learning the subject key, removing the issuer's ability to link them.
+    </li>
+    <li><strong>Personhood without a government.</strong> Mechanisms based on physical presence, such as pseudonym
+      parties or witnessed location logs, could attest Humanhood without an issuer. They are out of scope for now.
+    </li>
+  </ul>
+</section>
+</body>
+</html>

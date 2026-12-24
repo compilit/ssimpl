@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>SSIMPL Crypto Suites</title>
+
+  <script class="remove">
+    const respecConfig = {
+      specStatus: "unofficial",
+      shortName: "ssimpl-suites",
+      editors: [
+        {
+          name: "Bastiën G.A. Bonsel",
+          url: "https://compilit.com",
+        }
+      ],
+      github: "https://github.com/compilit/ssimpl",
+      edDraftURI: "https://github.com/compilit/ssimpl/",
+      additionalCopyrightHolders: "Bastiën G.A. Bonsel",
+      latestVersion: null,
+      localBiblio: {
+        "SSIMPL": {
+          title: "SSIMPL Specification",
+          href: "./index.html",
+        },
+        "BIP39": {
+          title: "BIP39: Mnemonic code for generating deterministic keys",
+          href: "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
+        },
+        "FIPS180-4": {
+          title: "FIPS 180-4: Secure Hash Standard (SHS)",
+          href: "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+        },
+        "FIPS203": {
+          title: "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+          href: "https://csrc.nist.gov/pubs/fips/203/final",
+        },
+        "FIPS204": {
+          title: "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+          href: "https://csrc.nist.gov/pubs/fips/204/final",
+        },
+        "RFC2104": {
+          title: "HMAC: Keyed-Hashing for Message Authentication",
+          href: "https://www.rfc-editor.org/rfc/rfc2104",
+        },
+        "RFC5869": {
+          title: "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+          href: "https://www.rfc-editor.org/rfc/rfc5869",
+        },
+        "RFC7696": {
+          title: "Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms",
+          href: "https://www.rfc-editor.org/rfc/rfc7696",
+        },
+        "RFC9162": {
+          title: "Certificate Transparency Version 2.0",
+          href: "https://www.rfc-editor.org/rfc/rfc9162",
+        },
+        "Multibase": {
+          title: "The Multibase Data Format",
+          href: "https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html",
+        }
+      }
+    };
+  </script>
+
+  <script src="https://www.w3.org/Tools/respec/respec-w3c" async></script>
+  <style>
+    pre.vector {
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      padding: 0.8em 1em;
+      overflow-x: auto;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+
+<body>
+<section id="abstract">
+  <p>
+    This document defines the cryptographic suites of SSIMPL: the registry of suite identifiers, the mandatory
+    post-quantum suite that every implementation supports, the rules for adding and retiring suites, and test
+    vectors. The SSIMPL core specification [[SSIMPL]] is algorithm-neutral and refers to this document for every
+    concrete algorithm.
+  </p>
+</section>
+
+<section id="sotd">
+  <p>This document is an independent Editor’s Draft published by the SSIMPL project, as a companion to the SSIMPL
+    specification. It is not affiliated with, endorsed by, or produced by the W3C or any standards organization.</p>
+  <p>This draft may change at any time. No implementations exist yet. Test vectors that require an ML-DSA or ML-KEM
+    implementation are not yet included and are marked as such.</p>
+</section>
+
+<section id="conformance"></section>
+
+<section id="introduction">
+  <h2>Introduction</h2>
+  <p>A <dfn>suite</dfn> is a complete, named set of algorithms that implements the operations listed in the suite
+    interface of [[SSIMPL]]. Separating suites from the core lets the core stay unchanged when algorithms change, in
+    line with the guidance of [[RFC7696]]: algorithms are replaceable, and exactly one suite is mandatory to
+    implement, so that every pair of conforming implementations can interoperate.</p>
+  <p>SSIMPL is post-quantum only. This document defines no pre-quantum suite and will not register one.</p>
+</section>
+
+<section id="registry">
+  <h2>Suite Registry</h2>
+  <table class="simple">
+    <thead>
+    <tr><th>Identifier</th><th>Name</th><th>Status</th><th>Definition</th></tr>
+    </thead>
+    <tbody>
+    <tr><td><code>0x00</code></td><td>–</td><td>Reserved</td><td>–</td></tr>
+    <tr><td><code>0x01</code></td><td><code>SSIMPL-PQ-1</code></td><td>Mandatory</td><td><a
+        href="#mandatory-suite"></a></td></tr>
+    <tr><td><code>0x02</code>–<code>0xFE</code></td><td>–</td><td>Unassigned</td><td>–</td></tr>
+    <tr><td><code>0xFF</code></td><td>–</td><td>Reserved for a future extension of the identifier space</td><td>–</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <section id="statuses">
+    <h3>Statuses</h3>
+    <dl>
+      <dt><dfn>Mandatory</dfn></dt>
+      <dd>Every conforming implementation MUST support the suite. Exactly one suite has this status.</dd>
+      <dt><dfn>Active</dfn></dt>
+      <dd>The suite MAY be used for new credentials. Implementations MAY support it.</dd>
+      <dt><dfn>Deprecated</dfn></dt>
+      <dd>The suite MUST NOT be used for new credentials or new ledger entries. Existing credentials and entries remain
+        verifiable until they expire.
+      </dd>
+      <dt><dfn>Broken</dfn></dt>
+      <dd>A practical attack is known. Verifiers MUST reject everything under the suite immediately, regardless of
+        expiry.
+      </dd>
+      <dt><dfn>Retired</dfn></dt>
+      <dd>No unexpired credential or entry under the suite can exist any longer. Implementations MAY remove support.
+      </dd>
+    </dl>
+    <p>A suite moves only forward through these statuses, and the identifier of a retired suite is never reused. The
+      statuses are [=mandatory=], [=active=], [=deprecated=], [=broken=] and [=retired=].</p>
+  </section>
+</section>
+
+<section id="mandatory-suite">
+  <h2>Mandatory Suite <code>SSIMPL-PQ-1</code> (<code>0x01</code>)</h2>
+  <p>This [=suite=] provides NIST security category 5 throughout.</p>
+  <table class="simple">
+    <thead>
+    <tr><th>Interface operation</th><th>Algorithm</th></tr>
+    </thead>
+    <tbody>
+    <tr><td><code>hash</code></td><td>SHA-256 [[FIPS180-4]]</td></tr>
+    <tr><td><code>sign</code>, <code>verify</code></td><td>ML-DSA-87 [[FIPS204]], pure (not pre-hash) variant, with
+      context strings
+    </td></tr>
+    <tr><td><code>mnemonicToSeed</code></td><td>[[BIP39]], 256 bits of entropy (24 words)</td></tr>
+    <tr><td><code>deriveKeypair</code>, <code>deriveSecret</code></td><td>Hardened HMAC-SHA512 derivation
+      [[RFC2104]]
+    </td></tr>
+    <tr><td><code>encapsulate</code>, <code>decapsulate</code></td><td>ML-KEM-1024 [[FIPS203]], with HKDF-SHA-256
+      [[RFC5869]]
+    </td></tr>
+    <tr><td><code>createPresentation</code>, <code>verifyPresentation</code></td><td>Holder signature over the
+      challenge (see <a href="#presentation"></a>)
+    </td></tr>
+    <tr><td><code>blindIssue</code></td><td>Not supported</td></tr>
+    </tbody>
+  </table>
+
+  <section id="encoding">
+    <h3>Encoding</h3>
+    <ul>
+      <li>All binary values in canonical serializations are Multibase-encoded [[Multibase]] in <code>base58btc</code>
+        (prefix <code>z</code>).
+      </li>
+      <li>Integers inside hash inputs are encoded as unsigned big-endian integers of the stated width.</li>
+      <li>Public keys, signatures, encapsulation keys and ciphertexts use the byte encodings of [[FIPS204]] and
+        [[FIPS203]].
+      </li>
+    </ul>
+  </section>
+
+  <section id="hash">
+    <h3>Hash and Derived Values</h3>
+    <table class="simple">
+      <thead>
+      <tr><th>Value</th><th>Definition</th><th>Length</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>Key-hash</td><td><code>SHA-256( publicKey )</code></td><td>32 bytes</td></tr>
+      <tr><td>Revocation commitment</td><td><code>SHA-256( r )</code></td><td>32 bytes</td></tr>
+      <tr><td>Claim digest</td><td><code>SHA-256( canonical JSON array [ salt, claimName, claimValue ] )</code>, with
+        <code>salt</code> Multibase-encoded and at least 16 random bytes
+      </td><td>32 bytes</td></tr>
+      <tr><td>Signature-envelope <code>message</code></td><td><code>SHA-256( canonical serialization of the signed data
+        )</code></td><td>32 bytes</td></tr>
+      </tbody>
+    </table>
+    <p>The key-hash length <code>L</code> of this suite is 32, so a <code>did:ssimpl</code> payload is 38 bytes.</p>
+  </section>
+
+  <section id="signatures">
+    <h3>Signatures</h3>
+    <p>Signatures use ML-DSA-87 as specified in [[FIPS204]], in its pure form, signing the 32-byte envelope
+      <code>message</code>. Signers SHOULD use the hedged (randomized) signing mode; verification does not depend on
+      the mode. Every signature uses a context string that names the kind of object signed, so that a signature for
+      one kind of object can never be valid for another:</p>
+    <table class="simple">
+      <thead>
+      <tr><th>Signed object</th><th>Context string (ASCII)</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>Credential</td><td><code>ssimpl-v1:credential</code></td></tr>
+      <tr><td>Attestation Signer Certificate</td><td><code>ssimpl-v1:asc</code></td></tr>
+      <tr><td>CSCA entry and CSCA link entry</td><td><code>ssimpl-v1:csca</code></td></tr>
+      <tr><td>Domain declaration</td><td><code>ssimpl-v1:domain</code></td></tr>
+      <tr><td>Master list</td><td><code>ssimpl-v1:masterlist</code></td></tr>
+      <tr><td>AS revocation</td><td><code>ssimpl-v1:as-revocation</code></td></tr>
+      <tr><td>Presentation</td><td><code>ssimpl-v1:presentation</code></td></tr>
+      <tr><td>Succession statement</td><td><code>ssimpl-v1:succession</code></td></tr>
+      <tr><td>Proof of possession at issuance</td><td><code>ssimpl-v1:possession</code></td></tr>
+      </tbody>
+    </table>
+    <p>Public keys are 2,592 bytes and signatures 4,627 bytes.</p>
+  </section>
+
+  <section id="derivation">
+    <h3>Mnemonic and Derivation</h3>
+    <ol>
+      <li><strong>Mnemonic:</strong> a [[BIP39]] mnemonic of 24 words from the English word list, encoding 256 bits of
+        entropy.
+      </li>
+      <li><strong>Seed:</strong> <code>seed = PBKDF2-HMAC-SHA512( mnemonic, "mnemonic" || passphrase, 2048 iterations,
+        64 bytes )</code>, as in [[BIP39]]. The passphrase is optional and empty by default.
+      </li>
+      <li><strong>Master node:</strong> <code>I = HMAC-SHA512( key = "SSIMPL seed", data = seed )</code>;
+        <code>k<sub>m</sub> = I[0..31]</code>, <code>c<sub>m</sub> = I[32..63]</code>.
+      </li>
+      <li><strong>Hardened child:</strong> for index <code>i</code>,
+        <code>I = HMAC-SHA512( key = c, data = 0x00 || k || uint32( i + 2<sup>31</sup> ) )</code>; the child is
+        <code>( I[0..31], I[32..63] )</code>. Only hardened children exist in SSIMPL.
+      </li>
+      <li><strong>Path:</strong> <code>[purpose, index]</code> as defined in [[SSIMPL]], applied from the master node.
+      </li>
+      <li><strong><code>deriveKeypair</code>:</strong> the 32-byte key <code>k</code> of the path is the seed
+        <code>ξ</code> of <code>ML-DSA.KeyGen_internal</code> [[FIPS204]].
+      </li>
+      <li><strong><code>deriveSecret</code>:</strong> <code>r = SHA-256( "ssimpl-v1:revocation-secret" || k )</code>.
+      </li>
+    </ol>
+    <p>Revocation secrets of delegates are not derived. A delegate generates 32 bytes with a cryptographically secure
+      random generator.</p>
+  </section>
+
+  <section id="merkle">
+    <h3>Merkle Trees and Roots</h3>
+    <p>Merkle trees use the Merkle Tree Hash of [[RFC9162]], with SHA-256 and domain separation between leaves and
+      nodes:</p>
+    <pre class="nohighlight">
+leafHash(entry)  = SHA-256( 0x00 || canonical serialization of entry )
+nodeHash(l, r)   = SHA-256( 0x01 || l || r )
+MTH({})          = SHA-256( "" )
+MTH({d0})        = leafHash(d0)
+MTH(D[n]), n > 1 = nodeHash( MTH(D[0:k]), MTH(D[k:n]) ), k = largest power of two smaller than n
+    </pre>
+    <p>Leaves are sorted by lookup key before the tree is built. Roots commit to their position and size:</p>
+    <pre class="nohighlight">
+subnetworkRoot = SHA-256( 0x02 || uint16(subnetwork) || uint64(entryCount) || MTH )
+trustRoot      = SHA-256( 0x03 || uint64(entryCount) || MTH )
+    </pre>
+    <p>Roots commit to the subnetwork number and the entry count, so that every peer can verify both.</p>
+  </section>
+
+  <section id="kem">
+    <h3>Key Exchange</h3>
+    <p>Key exchange between peers uses ML-KEM-1024 [[FIPS203]]. The 32-byte shared secret is never used directly:
+      keys are derived with HKDF-SHA-256 [[RFC5869]], with an empty salt and an <code>info</code> string starting with
+      <code>ssimpl-v1:kem:</code> followed by the application's purpose. Encapsulation keys and ciphertexts are each
+      1,568 bytes.</p>
+  </section>
+
+  <section id="presentation">
+    <h3>Presentations</h3>
+    <p>A presentation under this suite is the object:</p>
+    <pre class="nohighlight">
+{
+  "challenge":   { "nonce": …, "audience": …, "country": …, "time": … },   // chosen by the verifier
+  "credentials": [ … ],                                      // complete credentials
+  "disclosures": [ [ salt, claimName, claimValue ], … ],     // only the revealed claims
+  "trust": {                                                // optional trust bundle
+    "csca":      …,                                          // the holder's CSCA entry
+    "domain":    …,                                          // the current domain declaration
+    "ascs":      [ … ],                                      // ASCs of the credentials
+    "staples":   [ … ]                                       // non-membership proofs: commitments and AS revocations
+  },
+  "holder":      signature envelope over all fields above
+}
+    </pre>
+    <p>The holder signs with the key named by the credentials' subject, using the context string
+      <code>ssimpl-v1:presentation</code>, and includes its public key in the envelope. For a DID-bound credential, the
+      verifier checks that <code>SHA-256(publicKey)</code> equals the DID's key-hash; for an anonymous credential, that
+      it equals the credential's subject. The verifier MUST reject a presentation whose challenge it did not issue, or
+      whose time lies outside its accepted window.</p>
+    <p>Presentations under this suite are linkable to the presented credentials.</p>
+  </section>
+
+  <section id="parameters">
+    <h3>Parameters and Sizes</h3>
+    <table class="simple">
+      <thead>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><code>SUBNETWORK_CAPACITY</code></td><td>262,144 revocations (2<sup>18</sup>), about 1.25 GB: a guideline
+        for choosing <code>SUBNETWORK_SIZE</code>, not a protocol threshold
+      </td></tr>
+      <tr><td>Revocation (Revocable credential and secret)</td><td>about 4.8 KB</td></tr>
+      <tr><td>Anonymous credential</td><td>about 4.8 KB</td></tr>
+      <tr><td>Identity credential, excluding claims</td><td>about 4.8 KB</td></tr>
+      <tr><td>Attestation Signer Certificate</td><td>about 7.3 KB</td></tr>
+      <tr><td>JWT algorithm identifier</td><td><code>ML-DSA-87</code></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Sizes are approximate and include canonical serialization and base58btc overhead.</p>
+  </section>
+</section>
+
+<section id="adding-and-retiring">
+  <h2>Rules for Adding and Retiring Suites</h2>
+
+  <section id="adding">
+    <h3>Adding a Suite</h3>
+    <p>A new suite MUST:</p>
+    <ul>
+      <li>be post-quantum in every operation;</li>
+      <li>use only algorithms standardized by a recognized standards body;</li>
+      <li>implement every mandatory operation of the suite interface of [[SSIMPL]];</li>
+      <li>define its encodings, key-hash length, context strings, <code>SUBNETWORK_CAPACITY</code> and sizes;</li>
+      <li>include complete test vectors for every operation;</li>
+      <li>receive the lowest unassigned identifier.</li>
+    </ul>
+    <p>A new suite enters the registry as [=active=]. Changing the [=mandatory=] suite requires a new version of this
+      document, and the previous mandatory suite remains supported until it is [=retired=].</p>
+  </section>
+
+  <section id="retiring">
+    <h3>Deprecating and Retiring a Suite</h3>
+    <ul>
+      <li>A suite is [=deprecated=] from a stated date. From then on, issuers MUST NOT issue credentials under it.</li>
+      <li>A deprecated suite becomes [=retired=] once the longest <code>hardLimit</code> of any credential issued
+        under it before deprecation has passed. Because every credential expires, no conversion is ever needed.
+      </li>
+      <li>If a practical attack becomes known, the suite is declared [=broken=] with immediate effect.</li>
+    </ul>
+  </section>
+</section>
+
+<section id="test-vectors">
+  <h2>Test Vectors for <code>SSIMPL-PQ-1</code></h2>
+  <p>All values are hexadecimal unless stated otherwise. Vectors that depend on ML-DSA-87 or ML-KEM-1024 output are
+    not yet included; they will be generated with a reference implementation.</p>
+
+  <section id="tv-derivation">
+    <h3>Mnemonic and Derivation</h3>
+    <pre class="vector">
+mnemonic        abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon
+                abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art
+passphrase      (empty)
+seed            408b285c123836004f4b8842c89324c1f01382450c0d439af345ba7fc49acf70
+                5489c6fc77dbd4e3dc1dd8cc6bc9f043db8ada1e243c4a0eafb290d399480840
+k_m             e1ed64af48f0f9422a20139241848f3b4a1e800ab711f38c7006abc9f0166779
+c_m             c289fbb79c1973cb22182e135677e5cf4a34e0ed4bb5312948ddd87642fe2c30
+ξ  [0, 0]       c1437f9a8fff84393a87f12e5bf937c034079f81ff79a88d9d877d0bf5dde8aa   (first DID key)
+ξ  [1, 0]       ead2cd4c3c4ee902154ce44ae665421c127f96e185a89dce902b1c2ddd4ba83b   (first anonymous key)
+k  [2, 0]       8d842768a11d3cf658d6653243a17da2c1a0db2ed25e3a90aaf079d72beb11f0
+    </pre>
+    <p class="issue">To add: ML-DSA-87 public keys for <code>ξ [0, 0]</code> and <code>ξ [1, 0]</code>, their
+      key-hashes, and the resulting <code>did:ssimpl</code> for country <code>NLD</code>, subnetwork 2.</p>
+  </section>
+
+  <section id="tv-revocation">
+    <h3>Revocation Secret and Commitment</h3>
+    <pre class="vector">
+r                    7b851cedd81445df396968573a5402d8a06aecf867f9c3e2a7be61cea3aea288
+r (Multibase)        z9KAscZc8roVCzrUc1vo2bUurYjX2vM8nEGSC4e8F1Lpw
+commitment           616041d9d6f25b8a2340863192217640b7bb4cdec29241475a45e47b65f393d3
+commitment (Multibase) z7Z7gGeYko866iHWrEkttmKhwTqTwjouqJEizRVp3Qo6a
+    </pre>
+  </section>
+
+  <section id="tv-claims">
+    <h3>Claim Digest</h3>
+    <pre class="vector">
+salt             000102030405060708090a0b0c0d0e0f
+salt (Multibase) z12drXXUifSrRnXLGbXg8E
+claimName        fullName
+claimValue       Jan Jansen
+hash input       ["z12drXXUifSrRnXLGbXg8E","fullName","Jan Jansen"]
+claimDigest      8af6231e0c6455d845eae82dc68d61815624f3290d9ef930fd0e4201b04851fe
+    </pre>
+  </section>
+
+  <section id="tv-merkle">
+    <h3>Merkle Tree and Subnetwork Roots</h3>
+    <p>Leaves are the ASCII byte strings <code>entry-a</code>, <code>entry-b</code> and <code>entry-c</code>, already
+      in sorted order, standing in for canonical serializations.</p>
+    <pre class="vector">
+MTH (empty)                      e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+MTH (3 leaves)                   4961b456f1c20f3582d47523c8c37011eb63e02f9c8cf9af44f4a5e80ad4ddc3
+subnetworkRoot subnetwork 2, count 3   64b6b73c60ebca79efeed88c43016e9070354f1fc16c3d12b2ee81fb4ad2cbb9
+    </pre>
+  </section>
+
+  <section id="tv-pending">
+    <h3>Pending</h3>
+    <p class="issue">To add once a reference implementation exists: ML-DSA-87 signatures for each context string,
+      an ML-KEM-1024 encapsulation and HKDF output, a complete identity credential, a Revocable credential and
+      revocation, an anonymous credential, a presentation, and a membership and non-membership proof.</p>
+  </section>
+</section>
+</body>
+</html>

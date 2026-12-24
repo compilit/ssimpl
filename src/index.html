@@ -6,7 +6,7 @@
 
   <script class="remove">
     const respecConfig = {
-      specStatus: "unofficial",        // Change from "ED" to "unofficial"
+      specStatus: "unofficial",
       shortName: "ssimpl",
       editors: [
         {
@@ -16,36 +16,36 @@
       ],
       github: "https://github.com/compilit/ssimpl",
       edDraftURI: "https://github.com/compilit/ssimpl/",
-      additionalCopyrightHolders: "Bastiën G.A. Bonsel",  // Optional: claim your own copyright
+      additionalCopyrightHolders: "Bastiën G.A. Bonsel",
       latestVersion: null,
       localBiblio: {
         "DIDCORE": {
-          "title": "Decentralized Identifiers (DIDs) v1.0",
-          "href": "https://www.w3.org/TR/did-core/",
-        },
-        "VC": {
-          title: "Verifiable Credentials Data Model v2.0",
-          href: "https://www.w3.org/TR/vc-data-model-2.0/",
-        },
-        "BIP32": {
-          "title": "BIP32",
-          "href": "https://en.bitcoin.it/wiki/BIP_0032",
-        },
-        "BIP39": {
-          "title": "BIP39",
-          "href": "https://en.bitcoin.it/wiki/BIP_0039",
+          title: "Decentralized Identifiers (DIDs) v1.0",
+          href: "https://www.w3.org/TR/did-core/",
         },
         "ICAO9303": {
-          "title": "ICAO9303",
-          "href": "https://www.icao.int/publications/doc-series/doc-9303",
+          title: "ICAO Doc 9303: Machine Readable Travel Documents",
+          href: "https://www.icao.int/publications/doc-series/doc-9303",
+        },
+        "ISO3166": {
+          title: "ISO 3166-1: Codes for the representation of names of countries — Part 1: Country codes",
+          href: "https://www.iso.org/iso-3166-country-codes.html",
         },
         "RFC2782": {
-          "title": "A DNS RR for specifying the location of services (DNS SRV)",
-          "href": "https://www.rfc-editor.org/rfc/rfc2782",
+          title: "A DNS RR for specifying the location of services (DNS SRV)",
+          href: "https://www.rfc-editor.org/rfc/rfc2782",
         },
         "Multibase": {
-          "title": "The Multibase Data Format",
-          "href": "https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html",
+          title: "The Multibase Data Format",
+          href: "https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html",
+        },
+        "SSIMPL-SUITES": {
+          title: "SSIMPL Crypto Suites",
+          href: "./suites.html",
+        },
+        "SSIMPL-GUIDE": {
+          title: "SSIMPL Guide",
+          href: "./guide.html",
         }
       }
     };
@@ -80,35 +80,25 @@
       font-weight: bold;
     }
 
-    .encoding-diagram td.byte {
-      background: #fff;
-      min-width: 2em;
-    }
-
     .encoding-diagram td.group-country {
       background: #ddeeff;
     }
 
     .encoding-diagram td.group-subnetwork {
-      background: #ddffd4;
-    }
-
-    .encoding-diagram td.group-node {
       background: #fff3cc;
     }
 
-    .encoding-diagram td.group-pk {
-      background: #fde8e8;
+    .encoding-diagram td.group-suite {
+      background: #ddffd4;
     }
 
-    code.did-example {
-      display: block;
-      background: #f4f4f4;
-      border-left: 3px solid #0066cc;
-      padding: 0.6em 1em;
-      margin: 0.5em 0;
-      font-size: 0.95em;
-      word-break: break-all;
+    .encoding-diagram td.group-keyhash {
+      background: #fde8e8;
+    }
+    pre.overview-diagram {
+      font-size: 0.72em;
+      line-height: 1.25;
+      overflow-x: auto;
     }
   </style>
 </head>
@@ -116,1941 +106,648 @@
 <body>
 <section id="abstract">
   <p>
-    SSIMPL defines a self-sovereign identity framework backed by
-    government-issued trust anchors and a peer-validated ledger.
+    SSIMPL is a self-sovereign, post-quantum identity framework. A government authenticates a person in person and
+    signs credentials for keys the person's own Wallet generated. Holders keep their credentials. The only shared
+    state is a set of country ledgers holding trust roots and revocations, replicated by peers and verifiable by
+    anyone.
   </p>
 </section>
 
-<section>
-  <h1>Document Status</h1>
-
-  <p>This document is an independent Editor’s Draft published by the SSIMPL project.
-    It is not affiliated with, endorsed by, or produced by the World Wide Web Consortium (W3C) or any W3C Working
-    Group.</p>
-
-  <p>This draft may change at any time and should not be considered a stable standard.</p>
-
-  <p>No patent commitments are made through W3C or any standards organization.</p>
+<section id="sotd">
+  <p>This document is an independent Editor’s Draft published by the SSIMPL project. It is not affiliated with or
+    endorsed by the W3C or any standards organization. It contains the normative requirements of SSIMPL. Rationale,
+    optional mechanisms, recommendations and the full threat and privacy analysis are in the informative
+    [[?SSIMPL-GUIDE]]; algorithms are in [[SSIMPL-SUITES]]. This draft may change at any time.</p>
 </section>
 
 <section id="conformance"></section>
 
-<hr/>
-
-<section>
-  <h1 id="introduction">Introduction</h1>
-
-  <p>The internet has evolved rapidly, but with each iteration new challenges have emerged in protecting
-    personal data. While legislation attempts to safeguard users’ rights, technical solutions are
-    often necessary to prevent misuse and unauthorized access to sensitive information.</p>
-
-  <p>Current authentication and authorization methods rely heavily on centralized providers. OpenID Connect
-    flows and other single sign-on mechanisms place identity management in the hands of commercial
-    services, which cannot always guarantee the trustworthiness or privacy of the credentials they issue.</p>
-
-  <p>In contrast, physical-world identity verification relies on standardized, verifiable documents such
-    as passports or driver’s licenses. Informal authorization uses signatures or initials, which provide
-    contextually appropriate trust without centralized control. SSIMPL was designed to replicate these
-    principles in the digital realm, providing self-sovereign, verifiable credentials while minimizing
-    reliance on third-party intermediaries.</p>
+<section id="terminology">
+  <h2>Terminology</h2>
+  <dl>
+    <dt><dfn>Holder</dfn></dt>
+    <dd>A person who owns a DID and the credentials issued for it.</dd>
+    <dt><dfn>Wallet</dfn></dt>
+    <dd>The software of a [=holder=]. A Wallet is a [=peer=].</dd>
+    <dt><dfn>Peer</dfn></dt>
+    <dd>A participant that stores its part of a [=country ledger=], validates entries and synchronizes.</dd>
+    <dt><dfn>Relay Peer</dfn></dt>
+    <dd>A [=peer=] reachable on a fixed hostname, with the additional duties of <a href="#relay-peers"></a>.</dd>
+    <dt><dfn>Issuer</dfn></dt>
+    <dd>A government, or a party licensed by one, that authenticates persons and signs [=credentials=] through
+      [=Attestation Signers=].
+    </dd>
+    <dt><dfn>Verifier</dfn></dt>
+    <dd>A party that verifies a [=presentation=].</dd>
+    <dt><dfn>Suite</dfn></dt>
+    <dd>A named set of algorithms implementing the interface of <a href="#crypto-suites"></a>, defined in
+      [[SSIMPL-SUITES]].
+    </dd>
+  </dl>
 </section>
 
-<hr/>
-
-<section>
-  <h1 id="overview">Overview</h1>
-  <p>The SSIMPL protocol defines a <strong>Self-Sovereign Identity &amp; Mondial Pseudonymous Ledger</strong> framework
-    that allows
-    individuals to maintain control over their digital identity while enabling verifiable credential issuance and
-    revocation. It bridges physical trust anchors (e.g. ePassports) with digital identity systems, ensuring
-    cryptographic
-    verification without reliance on centralized authorities.</p>
-  <p>SSIMPL addresses several key problems:</p>
-  <ol>
-    <li><strong>Pseudonymous digital identity</strong> - tied to a physical identity.</li>
-    <li><strong>User control over digital identity</strong> – eliminating reliance on centralized identity providers.
-    </li>
-    <li><strong>Verification of identities</strong> – ensuring online credentials correspond to real individuals using
-      cryptographic proofs.
-    </li>
-    <li><strong>Sharing of identity-related data</strong> - allowing secure and transparent sharing of data</li>
-  </ol>
-  <p>The protocol balances decentralization, peer authority, and (optional) server-assisted reconciliation for
-    efficiency
-    and availability. Everything is made to be deterministic by default, so no authorities whatsoever are required
-    except the one that signed the Trust Anchor (TA).</p>
-  <h2 id="identity-trust-model">Identity Trust Model</h2>
-  <p>SSIMPL identities are rooted in cryptographically verifiable credentials derived from <strong>Trust
-    Anchors</strong>, such as
-    government-issued ePassports. A valid wallet:</p>
-  <ul>
-    <li>MUST extract cryptographic material from a TA</li>
-    <li>MUST perform necessary processes to verify chip authenticity. For example, an Active Authentication (AA)
-      challenge.
-    </li>
-    <li>MUST extract and store all relevant claims and their proofs. See <a href="#vcr">VCR</a></li>
-  </ul>
-  <p>This ensures only owners of verifiable physical credentials can create valid DIDs.</p>
-  <h3 id="considerations">Considerations</h3>
-  <p>Identity is hard to verify by nature. Using a state-issued TA is not a perfect solution, but it's the best
-    deterministic proof of (human) identity available at the moment.</p>
-  <p>In transactions where a TA is used, there is often a final verification check done by comparing the photo on the
-    document with the one providing the document. This verification step is the actual crucial part tying the document
-    to the bearer. It is therefore recommended to implement something similar in a SSIMPL wallet. In case of the ICAO
-    ePassport implementations, one could extract the raw bytes from the DG2 (the photograph on the document) and let the
-    user take a picture of themselves. Using image-comparison algorithms/software, it would be possible to add this
-    verification.</p>
-  <h2 id="levels-of-authentication">Levels of Authentication</h2>
-  <p>SSIMPL DIDs can come in two forms: ephemeral and stable. The ephemeral DIDs are created from randomly selected
-    BIP32 children keypairs from their respective stable parent BIP32 keypair. Whereas, their stable counterparts are
-    based upon the actual parent keypairs OR by storing the path to the actual child keypair. The latter situation would
-    give you the benefit of being able to decide for yourself what the scope/lifetime of a keypair would be.</p>
-  <ul>
-    <li><strong>Level 0:</strong> ephemeral DID + TrustAnchorProof confirms human ownership (bot detection).</li>
-    <li><strong>Level 1:</strong> stable DID + TrustAnchorProof confirms human ownership (bot detection) and identifies
-      owner spanning multiple sessions.
-    </li>
-    <li><strong>Level 2:</strong> Level 0/1 + unverifiable attributes (e.g. the owners home address) requested via
-      scope.
-    </li>
-    <li><strong>Level 3:</strong> Level 2 + verifiable credentials requested via scope.</li>
-  </ul>
-  <p>These different levels allow people to authenticate themselves on several levels, depending on the context. Say a
-    person would like to order a product from a website. Using SSIMPL, the webshop could request a certain scope of
-    credentials (like a shipping address). The owner of the identity could then approve or disapprove this request. This
-    flow is very similar to Open ID Connect, except that there is no need for a 3rd party.</p>
-  <h2 id="roles">Roles</h2>
-  <ul>
-    <li><strong>Identity</strong> The owner of the TA and user of the network.</li>
-    <li><strong>Wallet:</strong> The actual software responsible for encapsulating the owners TA.</li>
-    <li><strong>Peers:</strong> Mobile devices with the Wallet installed.</li>
-    <li><strong>Relay Peers:</strong> Servers that act both as Peers and distribution points, allowing other Peers to
-      sync their ledger.
-    </li>
-  </ul>
-</section>
-<hr/>
-<section id="did-method">
-  <h1>The <code>did:ssimpl</code> Method</h1>
-  <p>A SSIMPL DID captures several things: a public key used for signing tied to a verifiable identity and the network
-    where the identity is registered. The significance
-    of the signature can be as little as 'I am a human being and have signed this piece of data', or as much as 'I am
-    John Doe, age 39, and this is my DID'. DIDs rely on the owners ability to restore them when necessary, with the use
-    of the BIP39 mnemonic.</p>
-  <h2 id="did-syntax">DID Syntax</h2>
-  <p>
-    A <code>did:ssimpl</code> identifier has the following structure,
-    conforming to the generic DID syntax defined in [[DIDCORE]]:
-  </p>
-  <pre class="nohighlight">
-ssimpl-did     = "did:ssimpl:" ; ssimpl-specific-id
-ssimpl-specific-id = Multibase( country-bytes || subnet-bytes || pk-bytes )
-subnet-bytes   = 1OCTET        ; unsigned integer (0-255) representing the subnetwork
-country-bytes  = 3ALPHA        ; ICAO 9303 alpha-3 country code
-pk-bytes       = 33OCTET       ; compressed secp256k1 public key
-        </pre>
-  <p>
-    The method-specific identifier is a single Multibase-encoded
-    opaque string. It encodes 37 bytes: 3 bytes of country code, 1 byte of subnetwork
-    and 33 bytes of compressed public key. No delimiters are used.
-    Decoding is deterministic by fixed byte offset.
-  </p>
-
-  <aside class="example" title="Example DID">
-    <code class="did-example">did:ssimpl:MbmxkMDN2WWhHcFFyS21OeFRmQndMc0FlRGNKcVppVW9NYlhu</code>
-    <p>
-      The above identifier decodes to: country = <code>NLD</code>, subnetwork = <code>0</code>,
-      public key = <code>03vYh...</code>.
-    </p>
-  </aside>
-
-  <h2 id="did-encoding">Byte Layout</h2>
-  <p>
-    The 37-byte payload prior to Multibase-encoding is laid out as follows:
-  </p>
-  <div class="encoding-diagram">
-    <table>
-      <tr>
-        <td class="label">Offset</td>
-        <td class="byte">0</td>
-        <td class="byte">1</td>
-        <td class="byte">2</td>
-        <td class="byte">3</td>
-        <td class="byte">4 – 36</td>
-      </tr>
-      <tr>
-        <td class="label">Field</td>
-        <td class="group-country" colspan="3">Country (3 bytes)</td>
-        <td class="group-subnetwork" colspan="1">Subnetwork (1 byte)</td>
-        <td class="group-pk">Public Key (33 bytes)</td>
-      </tr>
-      <tr>
-        <td class="label">Example</td>
-        <td class="group-country"><code>N</code></td>
-        <td class="group-country"><code>L</code></td>
-        <td class="group-country"><code>D</code></td>
-        <td class="group-subnetwork"><code>0</code></td>
-        <td class="group-pk"><code>03vYh...</code></td>
-      </tr>
-    </table>
-  </div>
-  <p>
-    The country code MUST be an ICAO 9303 [[ICAO9303]] alpha-3 code
-    encoded as ASCII uppercase bytes. The public key is a
-    33-byte compressed secp256k1 public key.
-  </p>
-
-  <h2 id="did-decoding">Decoding Algorithm</h2>
-  <p>
-    Given a <code>did:ssimpl</code> identifier, the following algorithm
-    recovers the network coordinates and public key:
-  </p>
-  <ol>
-    <li>
-      Strip the <code>did:ssimpl:</code> prefix to obtain the
-      method-specific identifier string.
-    </li>
-    <li>
-      Multibase-decode the string to obtain a byte array. The result
-      MUST be exactly 37 bytes. If not, the DID is malformed.
-    </li>
-    <li>
-      Extract <code>bytes[0..2]</code> (inclusive) as the country
-      code. Interpret as ASCII. The result MUST be a valid ICAO
-      9303 alpha-3 country code.
-    </li>
-    <li>
-      Extract <code>bytes[3]</code> as the subnetwork
-      code. Interpret as Integer. The result MUST be an integer between 0-255.
-    </li>
-    <li>
-      Extract <code>bytes[4..36]</code> (inclusive) as the 33-byte
-      compressed secp256k1 public key.
-    </li>
-  </ol>
-
-  <h2 id="did-key-derivation">Key Derivation</h2>
-  <p>
-    The keypair corresponding to a <code>did:ssimpl</code> identifier
-    is derived using [[BIP32]] hierarchical deterministic key derivation.
-    The seed is computed as:
-  </p>
-  <pre class="nohighlight">
-seed = HASH( mnemonic )
-DID keypair = BIP32( seed )
-  </pre>
-  <p>
-    Where <code>mnemonic</code> is the user's secret mnemonic phrase, and <code>HASH</code>
-    is a cryptographically secure hash function (SHA-256 or equivalent).
-  </p>
-  <p>
-    For TA-backed identities, the mnemonic is additionally bound to the
-    passport's AA public key:
-  </p>
-  <pre class="nohighlight">
-seed = HASH( mnemonic || HASH( aa_public_key ) )
-  </pre>
-  <p>
-    This ties the DID keypair to one specific passport: a new passport yields a new DID, even with the same
-    mnemonic. It does <em>not</em> prove possession of the passport, because the AA public key is stored in
-    DG15 and is therefore not secret. Possession of the passport chip is proven by the Active Authentication
-    signature in the <a href="#ta-proof">TrustAnchorProof</a>; see <a href="#aa-binding">Active Authentication
-    Binding</a>.
-  </p>
-  <p class="note">
-    The salt MUST be changed between identity rotation events to
-    ensure that successive DIDs derived from the same mnemonic are
-    computationally unlinkable.
-  </p>
-</section>
-<hr/>
-<section id="network-addressing">
-  <h1>Network Addressing</h1>
-  <h2 id="network-structure">Network Structure</h2>
-  <p>
-    SSIMPL networks are organized hierarchically by country and
-    subnetwork. Each country identified by its ICAO 9303 alpha-3 code
-    constitutes a top-level network. Large countries MAY be subdivided
-    into subnetworks to bound ledger size on mobile devices.
-  </p>
-  <p>
-    Every peer holds a complete copy of the ledger for their own
-    network. No peer holds a privileged or partial role. Relay peers
-    and wallet peers are structurally identical.
-  </p>
-  <p>
-    A network SHOULD be sized such that its ledger remains manageable
-    on a contemporary mobile device. A suggested ceiling is one million
-    registered identities per subnetwork, corresponding to approximately
-    4 gigabytes of ledger storage at maximum capacity. This is also where the subnetworks come into play. Each
-    subnetwork can be used for one separate ledger. Depending on the identity you're interacting with, you either need
-    your ledger AND theirs, or can keep using your own.
-  </p>
-
-  <h2 id="dns-addressing">DNS Addressing Scheme</h2>
-  <p>
-    Individual nodes are addressed using DNS subdomain names under the network's domain
-    (e.g. <code>ssimpl.org</code>). Following DNS conventions, the most specific label comes first.
-    The addressing scheme is:
-  </p>
-  <pre class="nohighlight">
-&lt;node&gt;.&lt;subnetwork&gt;.&lt;country&gt;.&lt;domain&gt;
-  </pre>
-  <p>
-    Where <code>&lt;node&gt;</code> is the decimal node number, <code>&lt;subnetwork&gt;</code> is the
-    decimal subnetwork number, and <code>&lt;country&gt;</code> is the lowercase ICAO 9303
-    alpha-3 country code.
-  </p>
-  <p>
-    Because each label is a child of the one to its right, <code>&lt;country&gt;.&lt;domain&gt;</code> and
-    <code>&lt;subnetwork&gt;.&lt;country&gt;.&lt;domain&gt;</code> are real parent zones. Each country zone MAY
-    therefore be delegated to the party that operates the Relay Peers of that country.
-  </p>
-
-  <aside class="example" title="DNS address examples">
-    <dl>
-      <dt><code>3.0.nld.ssimpl.org</code></dt>
-      <dd>Netherlands, subnetwork 0, node 3.</dd>
-      <dt><code>12.4.usa.ssimpl.org</code></dt>
-      <dd>United States, subnetwork 4, node 12.</dd>
-      <dt><code>0.0.deu.ssimpl.org</code></dt>
-      <dd>Germany, subnetwork 0, node 0.</dd>
-    </dl>
-  </aside>
-
-  <p>
-    Each node name MUST resolve (directly, or through a <code>CNAME</code> record) to the Relay Peer's
-    address. Wildcard records MUST NOT be configured beneath a subnetwork name
-    (e.g. <code>*.0.nld.ssimpl.org</code>): every node index would then resolve, and the
-    <a href="#traversal-algorithm">ring traversal algorithm</a> could not detect the end of the
-    relay ring. The DNS infrastructure does not carry
-    authoritative identity data; it serves only as a bootstrap
-    mechanism for peer discovery.
-  </p>
-
-  <h3 id="srv-discovery">Relay Discovery via SRV Records</h3>
-  <p>
-    A client wishing to reach any Relay Peer within a given subnetwork or country, without knowing a node index,
-    uses DNS <code>SRV</code> records as defined in [[RFC2782]]:
-  </p>
-  <pre class="nohighlight">
-_ssimpl._tcp.&lt;subnetwork&gt;.&lt;country&gt;.ssimpl.org   ; all live Relay Peers in the subnetwork
-_ssimpl._tcp.&lt;country&gt;.ssimpl.org                 ; all live Relay Peers in the country
-  </pre>
-  <p>
-    Each <code>SRV</code> record lists one Relay Peer: its target is the Relay Peer's node name and its port is the
-    port on which the Relay Peer serves the <a href="#ssimpl-api-specification">SSIMPL API</a>.
-  </p>
-
-  <aside class="example" title="SRV records for subnetwork 0 of the Netherlands">
-    <pre class="nohighlight">
-_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 0.0.nld.ssimpl.org.
-_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 1.0.nld.ssimpl.org.
-_ssimpl._tcp.0.nld.ssimpl.org. 300 IN SRV 10 50 443 3.0.nld.ssimpl.org.
+<section id="overview" class="informative">
+  <h2>Overview</h2>
+  <figure id="fig-overview">
+    <pre class="nohighlight overview-diagram">
+                   GOVERNMENT OF COUNTRY X (issuer)
+┌──────────────────────────────────────────────────────────────────┐
+│  CSCA (root key, offline HSM)                                    │
+│    │ signs                                                       │
+│    ├──▶ ASC ──certifies──▶ Attestation Signer(s)                 │
+│    ├──▶ domain declaration ("our Relay Peers: ssimpl.x.gov")     │
+│    ├──▶ master list (foreign CSCAs we trust)                     │
+│    └──▶ AS revocations                                           │
+│                                                                  │
+│  Desk (in person)            Online service                      │
+│  identity + Revocable        Humanhood / Adulthood, renewal      │
+└─────────┬──────────────────────────┬─────────────────┬───────────┘
+          │ (1) authenticate,        │ (2) refresh     │ (6) publish
+          │     sign, hand over      │     credentials │     trust entries
+          │     CSCA + domain decl.  │                 ▼
+          ▼                          │      ┌──────────────────────────────┐
+┌─────────────────────────────┐      │      │  COUNTRY LEDGER (X)          │
+│  HOLDER'S WALLET (peer)     │◀─────┘      │                              │
+│                             │             │  Trust entries (whole        │
+│  mnemonic                   │             │  country): CSCA · link ·     │
+│   ├─ DID key → did:ssimpl   │             │  domain declaration ·        │
+│   │  country‖subnet‖suite‖  │             │  master list · ASCs ·        │
+│   │  key-hash               │             │  AS revocations              │
+│   ├─ anonymous keys         │             │  ──────────────────────────  │
+│   └─ revocation secret r    │  (5) sync   │  Subnetwork 0 │ 1 │ 2 │ …    │
+│                             │◀───────────▶│  revocations (Revocable + r) │
+│  credentials:               │  own subnet │                              │
+│   identity (claims, H(r))   │  + trust    │  held by RELAY PEERS:        │
+│   Humanhood / Adulthood     │  entries    │  one relay ring per          │
+│   Revocable (DID ‖ H(r))    │             │  subnetwork, found via DNS:  │
+└──────┬─────────────┬────────┘             │  &lt;node&gt;.&lt;subnet&gt;.&lt;domain&gt;    │
+       │             │ (4) revoke:          │  _ssimpl._tcp.&lt;subnet&gt;.…     │
+       │             │   Revocable + r ────▶│                              │
+       │             │   (holder/delegate)  └───────────────▲──────────────┘
+       │ (3) presentation                                   │
+       │     + trust bundle                                 │ (3c) current roots
+       │     (CSCA, domain decl., ASCs,                     │      from ≥ 2 Relay
+       │      stapled proofs)                               │      Peers; fresh
+       ▼                                                    │      proofs if needed
+┌───────────────────────────────────────────┐               │
+│  VERIFIER (peer, possibly in country Y)   │───────────────┘
+│                                           │
+│  (3a) is X's CSCA in MY master list?      │◀── own country Y's ledger:
+│  (3b) credential → ASC → CSCA signatures  │    Y's CSCA (from Y's desk),
+│  (3c) roots current? proofs valid?        │    Y's master list (lists X)
+│  (3d) not revoked, not expired, key ok    │
+└───────────────────────────────────────────┘
     </pre>
-    <p>Node 2 is offline and has been removed from the record set; its node name and index remain assigned.</p>
-  </aside>
-
-  <p>The operator of the zone (see <a href="#relay-peer-registration">Relay Peer Bootstrapping</a>):</p>
-  <ul>
-    <li>MUST add an <code>SRV</code> record for every Relay Peer when its node index is assigned, both at the
-      subnetwork name and at the country name.
-    </li>
-    <li>SHOULD health-check the listed Relay Peers and remove the records of unresponsive Relay Peers, and restore
-      them when they respond again.
-    </li>
-    <li>SHOULD use a short TTL (e.g. 300 seconds), so that removals propagate quickly.</li>
-    <li>SHOULD serve the zone from at least two authoritative name servers on independent networks.</li>
-  </ul>
-
-  <p>A client resolving a subnetwork or country:</p>
+    <figcaption>How issuers, holders, ledgers, Relay Peers and verifiers relate.</figcaption>
+  </figure>
   <ol>
-    <li>MUST query the <code>SRV</code> record set and order the Relay Peers by priority and weight as defined in
-      [[RFC2782]].
+    <li><strong>In-person issuance:</strong> the issuer authenticates the holder and assigns the open subnetwork; the
+      Wallet generates the DID and <code>r</code> and sends only <code>H(r)</code>; an Attestation Signer signs the
+      identity and Revocable credentials; the Wallet receives the CSCA and domain declaration.
     </li>
-    <li>MUST try the Relay Peers in that order until one responds. A listed Relay Peer that does not respond is
-      skipped; it is not an error condition.
+    <li><strong>Online:</strong> anonymous credentials are refreshed and credentials renewed, with commitments and
+      subnetwork carried over.
     </li>
-    <li>If no listed Relay Peer responds, or the <code>SRV</code> query fails, SHOULD fall back to its cached list of
-      known Relay Peers (see <a href="#wallet-functionality">Wallet Functionality</a>), and then to the
-      <a href="#traversal-algorithm">ring traversal algorithm</a>.
+    <li><strong>Presentation:</strong> the holder presents credentials, with a trust bundle towards foreign verifiers.
+      The verifier decides trust from its own master list (a), checks the signature chain (b), obtains current roots
+      from two Relay Peers of the holder's country and checks proofs (c), and checks revocation, expiry and key
+      possession (d).
     </li>
+    <li><strong>Revocation:</strong> the holder or a delegate submits the Revocable credential and <code>r</code>
+      directly to a Relay Peer of the DID's subnetwork.
+    </li>
+    <li><strong>Synchronization:</strong> peers keep the trust entries and their own subnetwork current, comparing
+      roots across Relay Peers.
+    </li>
+    <li><strong>Trust entries</strong> are signed by the CSCA and prove themselves; anyone may submit them.</li>
   </ol>
-  <p class="note">
-    The <code>SRV</code> record set is a discovery aid, not an authority. Stale or missing records only affect how
-    quickly a client finds a responsive Relay Peer; they never affect the validity of ledger data.
-  </p>
-  <p class="note">
-    Country codes in DNS addresses are lowercase for compatibility
-    with DNS conventions, while country codes within DID byte payloads
-    are uppercase ASCII per ICAO 9303.
-  </p>
+</section>
 
-  <h2 id="network-resolution">Network Resolution from a DID</h2>
-  <p>
-    Given a <code>did:ssimpl</code> identifier, the corresponding
-    network and node are resolved as follows:
-  </p>
-  <ol>
-    <li>
-      Decode the DID per the algorithm in
-      <a href="#did-decoding"></a> to obtain
-      <code>country</code> and <code>subnetwork</code>.
-    </li>
-    <li>
-      To query any peer in the DID's subnetwork (e.g. for ledger
-      synchronization), resolve the <code>SRV</code> record set at
-      <code>_ssimpl._tcp.&lt;subnetwork&gt;.lower(country).ssimpl.org</code>, as described in
-      <a href="#srv-discovery">Relay Discovery via SRV Records</a>.
-    </li>
-    <li>
-      To address a specific node whose index is known, construct
-      <code>&lt;node&gt;.&lt;subnetwork&gt;.lower(country).ssimpl.org</code>. If no Relay Peer can be found
-      through the <code>SRV</code> record set, fall back to the
-      <a href="#traversal-algorithm">ring traversal algorithm</a>, starting at node 0.
-    </li>
-    <li>
-      Resolve via DNS to obtain the peer's IP address. The port is taken from the Relay Peer's <code>SRV</code>
-      record; if it is not known, the default HTTPS port (443) is used.
-    </li>
-  </ol>
+<section id="did-method">
+  <h2>The <code>did:ssimpl</code> Method</h2>
 
-  <h2 id="network-segregation">Network Segregation and Ledger Size</h2>
-  <p>
-    Country-based network segregation provides a natural bound on
-    ledger size. Peers overwhelmingly interact with others from the
-    same country, meaning most peers need only one ledger. Additional
-    ledgers are downloaded lazily on first encounter with a foreign
-    DID and MAY be pruned after a configurable period of inactivity.
-  </p>
-  <p>
-    For countries with populations where passport adoption would
-    exceed the recommended per-subnetwork ceiling, additional
-    subnetworks MUST be provisioned. Subnetwork assignment for new
-    registrations SHOULD be load-balanced across available subnetworks
-    within the country, as described in <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
-  </p>
+  <section id="did-syntax">
+    <h3>Syntax</h3>
+    <p>A <code>did:ssimpl</code> identifier conforms to [[DIDCORE]]:</p>
+    <pre class="nohighlight">
+ssimpl-did         = "did:ssimpl:" ssimpl-specific-id
+ssimpl-specific-id = Multibase( country-bytes || subnetwork-bytes || suite-byte || key-hash )
+country-bytes      = 3ALPHA      ; ISO 3166-1 alpha-3 country code, ASCII uppercase
+subnetwork-bytes   = 2OCTET      ; unsigned big-endian subnetwork number
+suite-byte         = 1OCTET      ; suite identifier
+key-hash           = *OCTET      ; suite.hash(holder public key); length defined by the suite
+    </pre>
+  </section>
 
-  <h3 id="subnetwork-assignment">Subnetwork Assignment</h3>
-  <p>
-    The subnetwork is part of the DID's byte layout, so it MUST be chosen before the DID is created, and it
-    cannot change afterwards. No party assigns it: a new Wallet chooses its own subnetwork as follows.
-  </p>
-  <ol>
-    <li>Determine the country from the Trust Anchor (e.g. the issuing state of the ePassport).</li>
-    <li>Query the country-level <code>SRV</code> record set,
-      <code>_ssimpl._tcp.lower(country).ssimpl.org</code>, as described in
-      <a href="#srv-discovery">Relay Discovery via SRV Records</a>. Every target in that set is a node name of the
-      form <code>&lt;node&gt;.&lt;subnetwork&gt;.&lt;country&gt;.ssimpl.org</code>, so the set of distinct
-      <code>&lt;subnetwork&gt;</code> labels is the set of available subnetworks.
-    </li>
-    <li>For each available subnetwork, request the ledger metadata from one responsive Relay Peer of that
-      subnetwork, and read its entry count (see <a href="#relay-peer-responsibilities">Relay Peer
-      Responsibilities</a>).
-    </li>
-    <li>Choose the subnetwork with the lowest entry count. Subnetworks whose entry count has reached the
-      per-subnetwork ceiling SHOULD NOT be chosen unless no other subnetwork is available. Ties are broken by
-      choosing the lowest subnetwork index.
-    </li>
-    <li>Bootstrap the Wallet with the ledger of the chosen subnetwork, and use that subnetwork in the DID.</li>
-  </ol>
-  <p>
-    If the country-level <code>SRV</code> record set lists no Relay Peers, the Wallet MUST use subnetwork
-    <code>0</code>.
-  </p>
-  <p class="note">
-    Entry counts are reported by Relay Peers and are not cryptographically verified at this point. A Relay Peer that
-    misreports its count can only skew the load balancing; it cannot affect the validity of any DID or ledger entry.
-  </p>
+  <section id="did-encoding">
+    <h3>Byte Layout</h3>
+    <div class="encoding-diagram">
+      <table>
+        <tr>
+          <td class="label">Offset</td>
+          <td class="group-country">0</td>
+          <td class="group-country">1</td>
+          <td class="group-country">2</td>
+          <td class="group-subnetwork">3</td>
+          <td class="group-subnetwork">4</td>
+          <td class="group-suite">5</td>
+          <td class="group-keyhash">6 … 5+L</td>
+        </tr>
+        <tr>
+          <td class="label">Field</td>
+          <td class="group-country" colspan="3">Country (3 bytes)</td>
+          <td class="group-subnetwork" colspan="2">Subnetwork (2 bytes)</td>
+          <td class="group-suite">Suite (1 byte)</td>
+          <td class="group-keyhash">Key-hash (L bytes)</td>
+        </tr>
+        <tr>
+          <td class="label">Example</td>
+          <td class="group-country">N</td>
+          <td class="group-country">L</td>
+          <td class="group-country">D</td>
+          <td class="group-subnetwork">0x00</td>
+          <td class="group-subnetwork">0x02</td>
+          <td class="group-suite">0x01</td>
+          <td class="group-keyhash">32 bytes</td>
+        </tr>
+      </table>
+    </div>
+    <p><code>L</code> is the key-hash length defined by the suite. Under the mandatory suite of [[SSIMPL-SUITES]], <code>L</code> is
+      32 and a DID payload is 38 bytes.</p>
+  </section>
 
-  <aside class="example" title="Ledger size estimates">
-    <p>
-      At 4 kilobytes per entry and a ceiling of one million identities:
-    </p>
+  <section id="did-decoding">
+    <h3>Decoding</h3>
+    <ol>
+      <li>Strip <code>did:ssimpl:</code> and Multibase-decode [[Multibase]] the remainder.</li>
+      <li>Bytes 0–2 MUST be a valid ISO 3166-1 alpha-3 country code [[ISO3166]].</li>
+      <li>Bytes 3–4 are the [=subnetwork=] number.</li>
+      <li>Byte 5 is the suite. It MUST be registered and not broken; otherwise the DID is unsupported. Every holder
+        signature for the DID MUST use this suite, and a DID MUST NOT be created under a deprecated suite.
+      </li>
+      <li>The remaining bytes are the key-hash. Their number MUST equal the suite's key-hash length; otherwise the DID
+        is malformed.
+      </li>
+    </ol>
+  </section>
+
+  <section id="did-key-derivation">
+    <h3>Key Derivation</h3>
+    <p>All holder keys and the holder's own revocation secret MUST be derived from one mnemonic, with hardened steps
+      only:</p>
+    <pre class="nohighlight">
+seed    = suite.mnemonicToSeed( mnemonic )
+keypair = suite.deriveKeypair( seed, [purpose, index] )
+secret  = suite.deriveSecret( seed, [purpose, index] )
+    </pre>
+    <table class="simple">
+      <thead>
+      <tr><th>Purpose</th><th>Derives</th><th>Index</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>0</td><td>DID keypairs</td><td>DID generation, starting at 0</td></tr>
+      <tr><td>1</td><td>Keys of [=anonymous credentials=]</td><td>Counter</td></tr>
+      <tr><td>2</td><td>The holder's [=revocation secret=]</td><td>In-person identification counter</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<section id="credentials">
+  <h2>Credentials</h2>
+  <p>A <dfn>credential</dfn> is a set of claims about a subject key, signed by an [=Attestation Signer=]. Credentials
+    are never stored on a ledger. A [=holder=] obtains an [=identity credential=] in person.</p>
+
+  <section id="credential-structure">
+    <h3>Structure</h3>
+    <table class="simple">
+      <thead>
+      <tr><th>Field</th><th>Requirement</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><code>type</code></td><td>The credential type.</td></tr>
+      <tr><td><code>suite</code></td><td>The suite of the signature.</td></tr>
+      <tr><td><code>country</code></td><td>Issuing country. For DID-bound credentials, MUST equal the country in the DID.
+      </td></tr>
+      <tr><td><code>subnetwork</code></td><td>DID-bound credentials only. MUST equal the subnetwork in the DID.</td></tr>
+      <tr><td><code>subject</code></td><td>The DID, or for an anonymous credential the hash of its public key.</td></tr>
+      <tr><td><code>issuedAt</code>, <code>exp</code></td><td>Time of signing and expiry. <code>exp</code> MUST be
+        finite.
+      </td></tr>
+      <tr><td><code>identifiedAt</code>, <code>hardLimit</code></td><td>DID-bound credentials only. Time of the last
+        in-person identification, and the latest time any credential derived from it may be valid.
+        <code>exp</code> MUST NOT exceed <code>hardLimit</code>.
+      </td></tr>
+      <tr><td><code>claims</code></td><td>Salted claim digests (see <a href="#selective-disclosure"></a>).</td></tr>
+      <tr><td><code>commitments</code></td><td>[=Revocation commitments=]. Every DID-bound credential MUST carry all
+        commitments of its DID's identity credential, except a Revocable credential, which carries exactly one. MUST
+        be absent from anonymous credentials.
+      </td></tr>
+      <tr><td><code>signature</code></td><td>Signature envelope of an Attestation Signer, referencing its
+        [=Attestation Signer Certificate=] by hash.
+      </td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="credential-types">
+    <h3>Credential Types</h3>
+    <dl>
+      <dt><dfn>Identity credential</dfn></dt>
+      <dd>Subject: a DID. Claims: at least Full Name, Date of Birth and Country of Birth. Carries the commitments of
+        the holder and of at most <code>MAX_DELEGATES</code> (3) delegates; issuers MUST NOT sign more.
+      </dd>
+      <dt><dfn data-lt="anonymous credentials">Anonymous credential</dfn></dt>
+      <dd>Subject: a purpose-1 key. Types include <code>Humanhood</code> (no claims) and <code>Adulthood</code>. Not
+        revocable. MUST be signed by a single country-level Attestation Signer and MUST carry only coarse claims.
+      </dd>
+      <dt><dfn data-lt="Revocable credentials">Revocable credential</dfn></dt>
+      <dd>Subject: a DID. Carries exactly one commitment. One is issued for the holder and one for each delegate. Its
+        <code>exp</code> MUST equal <code>hardLimit</code>. It is used only in a revocation.
+      </dd>
+    </dl>
+  </section>
+
+  <section id="selective-disclosure">
+    <h3>Selective Disclosure</h3>
+    <p>Each claim is stored as <code>suite.hash( encode( salt, claimName, claimValue ) )</code>, with a salt of at
+      least 16 random bytes per claim. To reveal a claim, the holder discloses <code>(salt, claimName,
+      claimValue)</code>; the verifier MUST check that its digest is listed in the credential.</p>
+  </section>
+
+  <section id="presentations">
+    <h3>Presentations</h3>
+    <p>A <dfn>presentation</dfn> proves possession of a credential, revealing only chosen claims. It is created and
+      verified by the suite: <code>suite.createPresentation( credentials, disclosedClaims, holderKey, challenge
+      )</code> and <code>suite.verifyPresentation( presentation, challenge )</code>. The challenge is chosen by the
+      verifier and MUST include a nonce, the verifier's identity, the verifier's country and a time. When a presentation
+      carries a [=trust bundle=] is defined in <a href="#trust-bundles"></a>.</p>
+  </section>
+
+  <section id="verification-procedure">
+    <h3>Verification Procedure</h3>
+    <p>A [=verifier=] MUST perform all steps; a presentation is valid only if every step succeeds.</p>
+    <ol>
+      <li>The suite is registered and supported.</li>
+      <li>Every credential signature verifies under its ASC; the ASC verifies under a [=CSCA=] in the verifier's
+        [=trust list=] and permits the credential type; <code>issuedAt</code> lies within the ASC's validity and
+        before any revocation of its Attestation Signer, checked locally or with a proof.
+      </li>
+      <li>The current time is before <code>exp</code> and, where present, <code>hardLimit</code>.</li>
+      <li>For DID-bound credentials, <code>country</code> and <code>subnetwork</code> equal those in the DID, and the
+        credential carries the commitments of the DID's identity credential.
+      </li>
+      <li><code>suite.verifyPresentation</code> succeeds for the verifier's challenge, and for DID-bound credentials
+        <code>suite.hash(publicKey)</code> equals the DID's key-hash and the holder's signature uses the DID's suite.
+      </li>
+      <li>Every disclosed claim matches a listed digest.</li>
+      <li>For DID-bound credentials, no revocation exists for any of their commitments in the DID's subnetwork,
+        checked locally or with a proof against a current subnetwork root (see <a href="#subnetwork-proofs"></a>).
+      </li>
+    </ol>
+  </section>
+</section>
+
+<section id="canonicalization">
+  <h2>Canonicalization and Signatures</h2>
+
+  <section id="object-serialization">
+    <h3>Serialization</h3>
+    <p>Every signed or hashed object MUST be serialized canonically:</p>
     <ul>
-      <li>Netherlands (NLD): single subnetwork, ~4 GB at full capacity.</li>
-      <li>United States (USA): requires multiple subnetworks at meaningful adoption; each subnetwork ~4 GB .</li>
+      <li>object fields sorted lexicographically by key; arrays keep their order; rules apply recursively;</li>
+      <li>no whitespace outside strings; UTF-8 without byte order mark;</li>
+      <li>integers only, without leading zeros or exponents; times in integer seconds since the Unix epoch;</li>
+      <li><code>true</code>, <code>false</code> and <code>null</code> as JSON literals;</li>
+      <li>binary values Multibase-encoded in the base defined by the suite.</li>
     </ul>
-  </aside>
+  </section>
 
-  <h2 id="cross-network">Cross-Network Verification</h2>
-  <p>
-    When a peer encounters a DID from a foreign network, they
-    MUST download the relevant subnetwork ledger before verifying
-    the identity. Ledgers are cached locally and synchronized
-    incrementally on subsequent interactions.
-  </p>
-  <p>
-    A peer MAY pre-emptively download ledgers for networks they
-    anticipate interacting with — for example, before international
-    travel. Implementations SHOULD provide a mechanism for users to
-    manage which ledgers are retained on their device.
-  </p>
-  <p>
-    Ledger freshness is maintained by delta synchronization: a peer
-    requests only entries added since their last known ledger state.
-    Full re-download is not required after initial acquisition.
-  </p>
-</section>
-<hr/>
-<section>
-  <h1 id="wallet-specification">Wallet Specification</h1>
-  <p id="vcr">The wallet is a Self-Sovereign means of identification that can be installed and bootstrapped entirely
-    independent
-    of
-    any authority. It solely relies on cryptographic proof. This cryptographic proof is contained within the so-called
-    VCR. The Verifiable Credential Root is a VC, as defined in [[VC]], necessary to link the signer of this VC to the
-    related public key &amp; DID.</p>
-  <p>The VCR can also be used as the root of a chain of VCs. This way it can, either explicitly or implicitly, verify
-    association
-    to other credentials further up in the chain.</p>
-  <h2 id="wallet-requirements">Wallet Requirements</h2>
-  <p>Wallets <strong>MUST</strong>:</p>
-  <ul>
-    <li>Extract cryptographic material from a Trust Anchor (TA).</li>
-    <li>Support Active Authentication challenge verification.</li>
-    <li>Derive a BIP32 keypair (as defined in [[BIP32]]), from the BIP39 mnemonic (as defined in [[BIP39]]).</li>
-    <li>Present the BIP39 mnemonic to the owner.
-      <span class="note">The BIP39 mnemonic should be stored redundantly, preferably
-        offline.</span>
-    </li>
-    <li>Generate a fresh BIP32 keypair (as defined in [[BIP32]]).</li>
-    <li>Store the master BIP32 private key in a secure storage section of their device (e.g. Apple Keychain, Android
-      Keystore).
-    </li>
-    <li>Sign and manage the TA data.</li>
-    <li>Generate (BIP32 child) DIDs compliant with <code>did:ssimpl</code> for interoperability.</li>
-    <li>Support JWT issuance and asymmetric key exchange.</li>
-  </ul>
-  <p>Wallets <strong>SHOULD</strong>:</p>
-  <ul>
-    <li>Encrypt credentials for local storage.</li>
-    <li>Extract and store additional VCs such as DG11 for user
-      convenience.
-    </li>
-  </ul>
-  <h2 id="wallet-functionality">Wallet Functionality</h2>
-  <ul>
-    <li>Before any transaction, the Wallet MUST call either the Well-known Relay Peer, or one of its known Relay Peers
-      for the
-      latest delta. The <dfn>Well-known Relay Peer</dfn> is the first responsive Relay Peer found through the
-      <code>SRV</code> record set of the Wallet's own subnetwork, as described in
-      <a href="#srv-discovery">Relay Discovery via SRV Records</a>. A new Wallet first chooses its subnetwork as
-      described in <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
-    </li>
-    <li>If the Wallet is new, it must first be bootstrapped. Which means acquiring the full current Ledger. This is done
-      by
-      requesting deltas in chunks between epochs, starting with 0 (Unix Time). Until the Ledger is fully in place,
-      the
-      Wallet MUST NOT allow any transactions.
-    </li>
-    <li>Before any transaction, the Wallet MUST call either the [=Well-known Relay Peer=], or one of its known Relay
-      Peers for the
-      latest list of known Relay Peers.
-    </li>
-  </ul>
-
-  <h2 id="wallet-security">Wallet Security</h2>
-  <p>A SSIMPL Wallet has certain security scenarios that need to be addressed:</p>
-  <ul>
-    <li><strong>The owners TA is lost/stolen</strong>: The owner MUST revoke their current TA - No transactions can
-      take place until a new TA has been used to bootstrap.
-    </li>
-    <li><strong>The owners device is lost/stolen</strong>: The owner MUST use their BIP39 mnemonic to restore their
-      Wallet on a new device, then the owner MUST revoke their current DID and reinitialize their wallet. AND The owner
-      MUST revoke their current TA through Delegated Revocation.
-    </li>
-    <li><strong>The owners BIP39 mnemonic is lost/stolen</strong>: The owner MUST revoke their current DID and
-      reinitialize their wallet. This will result in a double entry in respect to the same TA. But the 'older' one will
-      be automatically ignored.
-    </li>
-    <li><strong>The owners BIP39 mnemonic AND TA is lost/stolen</strong>: The owner MUST use their BIP39 mnemonic to
-      restore their
-      Wallet on a new device, then the owner MUST revoke their current DID and reinitialize their wallet. AND The owner
-      MUST revoke their current TA through Delegated Revocation.
-    </li>
-    <li><strong>⚠️The owners BIP39 mnemonic AND TA is lost/stolen AND Delegated Revocation hasn't been
-      configured</strong>:
-      There is currently no way to come back from this scenario. Until the natural expiration of the used TA, a
-      malicious
-      actor could potentially impersonate the owner of the original Identity. SSIMPL implementations MUST therefore have
-      a mandatory Delegated Revocation exchange flow.
-    </li>
-  </ul>
-  <h2 id="revocation">Revocation</h2>
-  <p>Revocation can be done by pushing a <a href="#signedobject-signedobject-revocation">Revocation</a> to the ledger.
-    Every wallet
-    gets a locally stored revocation object which can also be shared for <a href="#delegated-revocation">Delegated
-      Revocation</a></p>
-  <p>A Revocation object does not expire, the only requirement that has to be fulfilled is that the signer field (DID)
-    matches the signature. So if a revocation object falls into wrong hands, they cannot use it without the related
-    private key.</p>
-  <h2 id="delegated-revocation">Delegated Revocation</h2>
-  <p>In order to mitigate the scenario where the user has no access to their wallet anymore, SSIMPL
-    offers a relatively straight-forward solution: two Peers (you and someone you trust, like a close relative) exchange
-    a complete <a href="#signedobject-signedobject-revocation">Revocation</a>. In case of emergency, either Peer can
-    always revoke the other Peers DID. This system also introduces semi-forced mutual trust.</p>
-  <p>Important to note is that revocations are snapshots created at some point in time. But they have to be re-signed by
-    the owner of the 'signer' DID at the moment of revocation. This makes the complete payload a nested signed
-    object.</p>
-  <h2 id="activation-process-in-case-of-an-e-passport-">Example activation Process</h2>
-  <ol>
-    <li>User installs wallet.</li>
-    <li>Wallet prompts for MRZ line.</li>
-    <li>NFC scan and extraction of passport data.</li>
-    <li>Choice of a subnetwork (see <a href="#subnetwork-assignment">Subnetwork Assignment</a>) and bootstrapping
-      of that subnetwork's ledger.
-    </li>
-    <li>Creation of Verifiable Credential Root (VCR).</li>
-    <li>BIP39 mnemonic generation (and presentation to the user).</li>
-    <li>BIP32 keypair derivation and storage.</li>
-    <li>Signing of the TrustAnchorProof.</li>
-    <li>(lazy) publication of the TrustAnchorProof to the network.</li>
-  </ol>
+  <section id="signature-envelope">
+    <h3>Signature Envelope</h3>
+    <table class="simple">
+      <thead>
+      <tr><th>Field</th><th>Content</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><code>message</code></td><td><code>suite.hash</code> of the canonical signed data.</td></tr>
+      <tr><td><code>suite</code></td><td>Suite identifier.</td></tr>
+      <tr><td><code>signer</code></td><td>The holder's DID, or the hash of the signer's ASC or CSCA entry.</td></tr>
+      <tr><td><code>publicKey</code></td><td>Required for holder signatures; omitted for issuer signatures.</td></tr>
+      <tr><td><code>value</code></td><td>The signature over <code>message</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Implementations MUST recompute <code>message</code>, MUST check a holder's <code>publicKey</code> against the
+      DID's key-hash and its <code>suite</code> against the DID's suite, and MUST reject any object for which a check or the signature fails.</p>
+  </section>
 </section>
 
-<hr/>
+<section id="issuers">
+  <h2>Issuers</h2>
+  <p>An [=issuer=] authenticates persons and signs credentials. It has no other role in the protocol, and in
+    particular cannot revoke holders.</p>
 
-<section>
-  <h1 id="relay-peer-specification">Relay Peer Specification</h1>
-  <p>The Relay Peer is a special kind of Peer in the sense that it is static and reachable over the internet on a fixed
-    hostname. It acts like any other Peer, but it also adds a storage layer for the Ledger and serves as distribution
-    point for the Ledger. All Relay Peers of a subnetwork together form a <dfn>relay ring</dfn> on which all other (mobile) Peers of
-    that subnetwork 'ride'. Each subnetwork has its own relay ring.
-    This is purely infrastructural to help communication between Peers. It doesn't give any special privileges or
-    authorities to any of the Relay Peers and does therefore still fulfill all requirements to be called
-    decentralized.</p>
-  <p class="note">Any network can use their own domain</p>
-  <p>The relay ring serves two distinct purposes:</p>
-  <ol>
-    <li><strong>Bootstrap and discovery</strong>— any client or new Relay Peer can locate an active peer without
-      prior knowledge. Discovery normally uses the <a href="#srv-discovery">SRV record set</a>; traversing the relay
-      ring until a responsive node is found is the fallback.
-    </li>
-    <li><strong>Exhaustive reconciliation</strong>— a client that detects ledger inconsistency can traverse the
-      entire relay ring to collect and reconcile all known valid entries.
-    </li>
-  </ol>
-  <p>Index gaps MAY occur when a Relay Peer goes permanently offline. Gaps of fewer than
-    <code>MAX_MISSES</code> consecutive nodes do not affect ring traversal; see
-    <a href="#traversal-algorithm">Ring Traversal Algorithm</a>. Re-indexing is outside the scope of this
-    specification.</p>
+  <section id="csca-and-as">
+    <h3>Key Hierarchy</h3>
+    <dl>
+      <dt><dfn>CSCA</dfn></dt>
+      <dd>The country's root key. It MUST be a post-quantum suite key. CSCA rollover MUST use a link entry signed by
+        the previous CSCA.
+      </dd>
+      <dt><dfn data-lt="Attestation Signers">Attestation Signer</dfn></dt>
+      <dd>A delegated signing key.</dd>
+      <dt><dfn>Attestation Signer Certificate</dfn> (ASC)</dt>
+      <dd>Signed by the CSCA; contains the Attestation Signer's public key, suite, validity period and permitted
+        credential types. Its certificate profile MUST differ from that of travel-document signers.
+      </dd>
+    </dl>
+    <p>An AS revocation, signed by the CSCA, states a time <code>revokedAt</code>; credentials with
+      <code>issuedAt</code> before it remain valid.</p>
+  </section>
 
-  <h3 id="relay-peer-responsibilities">Relay Peer Responsibilities</h3>
-  <ul>
-    <li><strong>Receive, validate and store</strong> new Registrations/Revocations.</li>
-    <li><strong>Propagate ledger changes</strong> to a minimum quorum of <strong>N = 3*</strong> other Relay Peers upon
-      receiving
-      a new valid ledger entry or revocation, using the <a href="#traversal-algorithm">traversal algorithm</a>.
-    </li>
-    <li><strong>Provide metadata</strong> about the ledger. The ledger metadata MUST include the Relay Peer's
-      subnetwork index and the number of valid entries in its ledger (the entry count), which new Wallets use for
-      <a href="#subnetwork-assignment">Subnetwork Assignment</a>.
-    </li>
-  </ul>
-  <p class="note">
-    *if N >= 3, otherwise the minimum quorum should just be <strong>N</strong>
-  </p>
-  <h2 id="relay-peer-bootstrap-and-verification">Relay Peer Bootstrap and Verification</h2>
-  <p>To enable deterministic network formation and secure onboarding of Relay Peers, the SSIMPL protocol defines a
-    bootstrap
-    and verification procedure.</p>
-  <h3 id="relay-peer-registration">Relay Peer Bootstrapping</h3>
-  <p>Upon first contact with the network:</p>
-  <ol>
-    <li>The DNS controller assigns the next available index and creates the corresponding DNS record
-      <code>{nodeIndex}.{subnetworkIndex}.{country}.ssimpl.org</code> pointing to the new Relay Peer's hostname. The
-      subnetwork index allows a country to be split into multiple subnetworks, each with its own relay ring.
-      The DNS controller also adds the new Relay Peer to the <code>SRV</code> record sets of its subnetwork and
-      country, as described in <a href="#srv-discovery">Relay Discovery via SRV Records</a>.
-    </li>
-    <li>Requests deltas from one (or more) of the Relay Peers in its relay ring in chunks based on the time between
-      two epochs.
-      Starting with 0 (Unix Time) if it has never been online and otherwise starting with the epoch it was last online.
-    </li>
-  </ol>
+  <section id="in-person-issuance">
+    <h3>In-Person Issuance</h3>
+    <ol>
+      <li>The issuer authenticates the holder in person.</li>
+      <li>The issuer tells the Wallet the country's open subnetwork (see <a href="#subnetwork-assignment"></a>). The
+        Wallet forms a new DID; the issuer MUST NOT issue an identity credential for a DID issued before, except by
+        renewal.
+      </li>
+      <li>The [=Wallet=] derives the DID keypair and its revocation secret. Each delegate supplies only the commitment of
+        its own secret.
+      </li>
+      <li>The Wallet sends the DID, public key, proof of possession and all commitments. The private key, mnemonic and
+        secret MUST NOT leave the Wallet.
+      </li>
+      <li>An Attestation Signer signs the identity credential and one Revocable credential per commitment.</li>
+      <li>The issuer hands the Wallet the country's CSCA and current [=domain declaration=].</li>
+      <li>The Wallet shows the mnemonic and the secret to the holder for offline storage.</li>
+    </ol>
+  </section>
 
-  <p>Index assignment is strictly sequential per subnetwork: the assigned index MUST equal the highest currently
-    assigned index in that subnetwork plus one. The DNS controller is the sole arbiter of index assignment.</p>
+  <section id="online-issuance">
+    <h3>Online Issuance</h3>
+    <p>A Wallet authenticated with its DID key and identity credential MAY obtain anonymous credentials and renewals
+      online. The issuer MUST refuse both for a DID with a revoked commitment. On renewal, for the same or a new DID,
+      the issuer MUST copy <code>identifiedAt</code>, <code>hardLimit</code>, the subnetwork and the commitments,
+      MUST NOT accept new commitments, and MUST NOT set <code>exp</code> beyond <code>hardLimit</code>.</p>
+  </section>
 
-  <p>A newly registered Relay Peer MAY take several minutes to become discoverable via DNS, due to
-    TTL propagation. This is acceptable behavior.</p>
+  <section id="issuer-compliance">
+    <h3>Issuer Obligations</h3>
+    <ul>
+      <li>Issuers MUST keep audit logs of every credential they issue. Retention follows national policy.</li>
+      <li>Before issuing a DID-bound credential, a licensed issuer MUST verify the holder's identity credential,
+        including its revocation status, and MUST copy its country, subnetwork and commitments.
+      </li>
+      <li>CSCA keys MUST be generated and used only in hardware security modules.</li>
+      <li>Anonymous credentials MUST NOT carry precise values such as a date of birth or a postcode.</li>
+    </ul>
+  </section>
 </section>
 
-<section>
-  <h1 id="traversal-algorithm">Ring Traversal Algorithm</h1>
-
-  <p>The ring traversal algorithm is used for both peer discovery and gossip propagation within a single [=relay ring=].
-    It uses the following inputs:</p>
+<section id="trust-list">
+  <h2>Trust List</h2>
+  <p>The <dfn>trust list</dfn> of a peer is the set of CSCAs it accepts:</p>
   <ul>
-    <li><code>c</code>: the lowercase country code and <code>s</code>: the subnetwork index of the relay ring.</li>
-    <li><code>i</code>: the traversing node's own node index. A client without a node index uses <code>i = -1</code>.
+    <li><strong>Own country:</strong> a Wallet receives its country's CSCA and domain declaration at in-person
+      issuance. A Relay Peer MUST be configured with the CSCA out of band. Rollovers are followed through link entries.
     </li>
-    <li><code>MAX_MISSES</code>: the number of consecutive misses after which the end of the ring is assumed. The
-      default is <strong>3</strong>.
+    <li><strong>Foreign countries:</strong> a CSCA listed in the current <dfn>master list</dfn> of the own country,
+      signed by the own country's CSCA.
     </li>
   </ul>
-  <p>A <dfn>miss</dfn> is any attempt where the name <code>{j}.{s}.{c}.ssimpl.org</code> does not resolve, or
-    resolves but the node does not respond. A miss is not an error condition; the node is skipped.</p>
+</section>
 
-  <h3>Walking the ring</h3>
+<section id="ledger">
+  <h2>Ledger</h2>
+
+  <section id="country-ledgers">
+    <h3>Country Ledgers</h3>
+    <p>Each country has one <dfn>country ledger</dfn>. Its entries are self-proving; anyone MAY submit them. It holds:
+    </p>
+    <table class="simple">
+      <thead>
+      <tr><th>Entry</th><th>Signed by</th><th>Lookup key</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>CSCA entry, CSCA link entry</td><td>CSCA (link: previous CSCA)</td><td><code>hash(CSCA public key)</code>
+      </td><td>Country</td></tr>
+      <tr><td>[=Master list=]</td><td>CSCA</td><td><code>hash(CSCA public key) || "masterlist"</code></td>
+        <td>Country</td></tr>
+      <tr><td>Domain declaration</td><td>CSCA</td><td><code>hash(CSCA public key) || "domain"</code></td>
+        <td>Country</td></tr>
+      <tr><td>ASC</td><td>CSCA</td><td><code>hash(ASC)</code></td><td>Country</td></tr>
+      <tr><td>AS revocation</td><td>CSCA</td><td><code>hash(ASC)</code></td><td>Country</td></tr>
+      <tr><td>Revocation</td><td>Self-proving</td><td>Commitment</td><td>Subnetwork</td></tr>
+      </tbody>
+    </table>
+    <p>A <dfn>domain declaration</dfn> states the DNS domain of the country's Relay Peers. CSCA entries, CSCA link
+      entries, domain declarations, master lists, ASCs and AS revocations are together called <dfn>trust
+      entries</dfn>. They are never trusted on receipt: every trust entry MUST be verified against its signature, up
+      to the peer's configured own-country CSCA or, for a foreign country, a CSCA in the own country's master list.</p>
+  </section>
+
+  <section id="canonical-construction">
+    <h3>Canonical Construction</h3>
+    <p>For the trust entries and for each subnetwork, peers MUST:</p>
+    <ol>
+      <li>remove expired and invalid entries;</li>
+      <li>sort entries by lookup key; for master lists and domain declarations keep only the one with the latest
+        <code>issuedAt</code>, and discard any other duplicate;
+      </li>
+      <li>compute the Merkle root, and from it the root committing to the subnetwork and entry count, as defined by
+        the suite.
+      </li>
+    </ol>
+  </section>
+
+  <section id="validation-and-pruning">
+    <h3>Validation and Pruning</h3>
+    <ul>
+      <li>A peer MUST validate every entry before storing it.</li>
+      <li>A revocation MUST be pruned once the <code>exp</code> of its Revocable credential has passed.</li>
+      <li>Peers MUST NOT remove or modify valid entries.</li>
+    </ul>
+  </section>
+
+  <section id="reconciliation">
+    <h3>Reconciliation</h3>
+    <p>The authoritative state of a subnetwork is the union of all valid entries held by its peers, after pruning.
+      A peer MUST, when at least two Relay Peers of a subnetwork are reachable, obtain deltas from at least two and
+      compare roots. On a mismatch it MUST traverse the [=relay ring=], request full deltas, validate all entries,
+      merge the valid ones and recompute the root.</p>
+  </section>
+</section>
+
+<section id="revocation">
+  <h2>Revocation</h2>
+  <p>A <dfn>revocation secret</dfn> <code>r</code> is known only to the holder or one delegate. Its hash is a
+    <dfn data-lt="revocation commitments">revocation commitment</dfn>. A revocation is:</p>
+  <pre class="nohighlight">
+Revocation = { "revocable": RevocableCredential, "secret": r }
+  </pre>
+  <p>A peer MUST accept a revocation if and only if its [=Revocable credential=] passes the verification procedure
+    apart from key possession and revocation status, and <code>suite.hash(secret)</code> equals its commitment. Every
+    DID whose credentials carry that commitment is then revoked, permanently.</p>
+</section>
+
+<section id="subnetworks">
+  <h2>Subnetworks</h2>
+
+  <section id="subnetwork-assignment">
+    <h3>Assignment</h3>
+    <p>A <dfn>subnetwork</dfn> is a numbered part of a country ledger. The issuer assigns each new DID to the
+      country's open subnetwork; once <code>SUBNETWORK_SIZE</code> DIDs (national policy) have been assigned, the next
+      number opens. Numbers start at 0, are sequential and MUST NOT be reused. A revocation belongs to the subnetwork
+      in its Revocable credential; a peer MUST reject a revocation stored under any other subnetwork.</p>
+  </section>
+
+  <section id="subnetwork-proofs">
+    <h3>Proofs</h3>
+    <p>A peer MUST hold the revocations of its own subnetwork (a Wallet: its DID's) and the roots of all non-retired
+      subnetworks of its country. A Wallet MAY keep only the root of its own subnetwork if that subnetwork exceeds
+      what the device can hold; Relay Peers MUST hold their subnetworks in full. Revocation status elsewhere is checked with a membership or non-membership proof
+      against such a root, obtained from a peer of that subnetwork or attached by the holder to its presentation. The
+      verifier MUST check that the root is current.</p>
+  </section>
+
+  <section id="trust-bundles">
+    <h3>Trust Bundles</h3>
+    <p>A <dfn>trust bundle</dfn> consists of the holder's CSCA entry, current domain declaration,
+      the ASCs of its credentials, and non-membership proofs for its commitments (against its subnetwork root) and
+      for AS revocations of its Attestation Signers (against the trust root). A presentation to a verifier whose
+      country, as stated in the challenge, differs from the country of the presented credentials MUST carry a trust
+      bundle; towards a verifier of the same country it MAY. A verifier MUST verify every element as
+      it would from a ledger, MUST accept the presented CSCA only if it is in its own [=trust list=], and MUST check
+      that the roots are current; for a foreign country, by obtaining them from at least two Relay Peers of the
+      presented domain.</p>
+  </section>
+</section>
+
+<section id="relay-peers">
+  <h2>Relay Peers</h2>
+  <p>The Relay Peers of a subnetwork form a <dfn>relay ring</dfn>. A [=Relay Peer=] MUST:</p>
+  <ul>
+    <li>validate before storing every revocation for the subnetworks it serves and every [=trust entry=] of its
+      country, rejecting anything that fails validation;
+    </li>
+    <li>reject revocations for other subnetworks with <code>421 Misdirected Request</code>;</li>
+    <li>propagate every new valid entry to at least <code>N = 3</code> other Relay Peers of the ring (all, if fewer),
+      using <a href="#traversal-algorithm"></a>;
+    </li>
+    <li>serve the API of <a href="#api"></a>, including proofs for the subnetworks it serves.</li>
+  </ul>
+  <p>The operator of the country's declared domain assigns node indices strictly sequentially per ring. A Relay Peer
+    bootstraps by requesting deltas, from epoch 0 or from the last epoch it saw.</p>
+</section>
+
+<section id="addressing">
+  <h2>Addressing and Discovery</h2>
+  <pre class="nohighlight">
+&lt;node&gt;.&lt;subnetwork&gt;.&lt;domain&gt;           ; a Relay Peer
+_ssimpl._tcp.&lt;subnetwork&gt;.&lt;domain&gt;    ; live Relay Peers of a subnetwork
+_ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country
+  </pre>
+  <p><code>&lt;node&gt;</code> and <code>&lt;subnetwork&gt;</code> are decimal. <code>&lt;domain&gt;</code> MUST be
+    the domain in the country's current, valid domain declaration; there is no global SSIMPL domain.</p>
+  <ul>
+    <li>Node names MUST resolve to their Relay Peer. Wildcard records MUST NOT exist beneath a subnetwork name.</li>
+    <li>Zones MUST be signed with DNSSEC. Relay Peers MUST serve the API over TLS.</li>
+    <li>The zone operator MUST add an <code>SRV</code> record [[RFC2782]] for every Relay Peer when its index is
+      assigned.
+    </li>
+    <li>Clients MUST order <code>SRV</code> records by priority and weight and try them until one responds.</li>
+  </ul>
+</section>
+
+<section id="traversal-algorithm">
+  <h2>Ring Traversal</h2>
+  <p>Inputs: declared domain <code>D</code>, subnetwork <code>s</code>, the traversing node's own index <code>i</code>
+    (<code>-1</code> without one), and <code>MAX_MISSES</code> (default 3). A <dfn>miss</dfn> is an attempt where
+    <code>{j}.{s}.{D}</code> does not resolve or does not respond.</p>
   <ol>
     <li>Set <code>j = i + 1</code> and <code>misses = 0</code>.</li>
-    <li>Attempt contact with <code>{j}.{s}.{c}.ssimpl.org</code>.</li>
-    <li>On a response, visit the node (see below) and reset <code>misses</code> to 0. On a [=miss=], increment
+    <li>Contact node <code>j</code>. On a response, visit it and reset <code>misses</code>; on a [=miss=], increment
       <code>misses</code>.
     </li>
-    <li>If <code>misses</code> is less than <code>MAX_MISSES</code>, increment <code>j</code> and go to step 2.</li>
-    <li>Otherwise, assume the end of the ring has been reached. Set <code>j = 0</code> and contact every node
-      from <code>0</code> up to and including <code>i</code> (the starting point), visiting each responsive node.
-      <code>MAX_MISSES</code> does not apply during this second pass.
-    </li>
-    <li>When <code>i</code> has been reached again, the whole ring has been traversed.</li>
+    <li>While <code>misses &lt; MAX_MISSES</code>, increment <code>j</code> and repeat step 2.</li>
+    <li>Then contact nodes <code>0</code> to <code>i</code>, visiting each responsive node.</li>
   </ol>
-
-  <h3>For discovery (finding any single responsive peer)</h3>
-  <p>Ring traversal is the fallback for discovery; clients SHOULD first use the
-    <a href="#srv-discovery">SRV record set</a>. Visiting a node means stopping the traversal: the first responsive
-    node is the discovered peer. If the whole ring has been traversed without a response, discovery fails.</p>
-
-  <h3>For gossip propagation (pushing a ledger change)</h3>
-  <ol>
-    <li>Visiting a node means pushing the change to it. Count each successful push.</li>
-    <li>If the minimum quorum of <strong>N = 3</strong> successful pushes is reached, propagation is complete and the
-      traversal stops.
-    </li>
-    <li>If the whole ring has been traversed without reaching quorum, propagation MUST still be considered
-      complete — quorum is a best-effort guarantee.
-    </li>
-  </ol>
-  <p class="note">A run of <code>MAX_MISSES</code> or more consecutive dead nodes is indistinguishable from the end of
-    the ring, so nodes beyond such a run are not reached by traversal. Implementations MAY use a larger
-    <code>MAX_MISSES</code> in rings that are known to contain large gaps.</p>
-  <p>A peer that receives a pushed change via gossip MUST validate the entry before storing it, and
-    <strong>MUST NOT</strong> re-propagate it (the originating peer is responsible for reaching quorum).</p>
-
-  <hr/>
+  <p>For discovery, the first visited node is the result. For gossip, visiting means pushing; propagation ends after
+    <code>N = 3</code> successful pushes or a full traversal. A receiving peer MUST validate a pushed entry and MUST
+    NOT re-propagate it.</p>
 </section>
-<section>
-  <h1 id="ledger-specification">Ledger Specification</h1>
-  <p>The SSIMPL ledger is a <strong>deterministically canonical, peer-replicated structure</strong> tracking valid DIDs,
-    maintained across
-    Peers and Relay Peers.</p>
-  <h2 id="goals">Goals</h2>
+
+<section id="api">
+  <h2>API</h2>
+  <p>All endpoints are public and use canonical serialization. Revocation endpoints apply to the subnetwork in the
+    request's hostname; a Relay Peer MUST answer requests for a subnetwork it does not serve with <code>421
+    Misdirected Request</code>.</p>
+  <table class="simple">
+    <thead>
+    <tr><th>Endpoint</th><th>Payload / response</th></tr>
+    </thead>
+    <tbody>
+    <tr><td><code>POST /revocations</code></td><td>Revocation → 202; 400 if invalid; 421 if another subnetwork</td></tr>
+    <tr><td><code>POST /trust</code></td><td>TrustEntry → 202; 400 if invalid</td></tr>
+    <tr><td><code>GET /metadata</code></td><td>→ Metadata</td></tr>
+    <tr><td><code>GET /trust/delta?since=</code></td><td>→ DeltaResponse</td></tr>
+    <tr><td><code>GET /revocations/delta?since=</code></td><td>→ DeltaResponse</td></tr>
+    <tr><td><code>GET /revocations/proof/{commitment}</code></td><td>→ Proof</td></tr>
+    <tr><td><code>GET /trust/proof/{lookupKey}</code></td><td>→ Proof</td></tr>
+    </tbody>
+  </table>
+  <dl>
+    <dt>Revocation</dt>
+    <dd><code>revocable</code>, <code>secret</code>.</dd>
+    <dt>TrustEntry</dt>
+    <dd><code>kind</code> (<code>csca</code>, <code>cscaLink</code>, <code>domain</code>, <code>masterList</code>, <code>asc</code>,
+      <code>asRevocation</code>), <code>data</code>, <code>signatures</code>.
+    </dd>
+    <dt>Metadata</dt>
+    <dd><code>country</code>, <code>suites</code>, <code>openSubnetwork</code>, <code>subnetworks</code>
+      (<code>{number, entryCount, root}</code>), <code>trustRoot</code>.
+    </dd>
+    <dt>DeltaResponse</dt>
+    <dd><code>currentEpoch</code>, <code>root</code>, <code>entries</code>.</dd>
+    <dt>Proof</dt>
+    <dd><code>commitment</code>, <code>member</code>, <code>leaves</code>, <code>paths</code>, <code>root</code>,
+      <code>entryCount</code>.
+    </dd>
+  </dl>
+  <p>A Relay Peer whose state lags behind a requester's MUST respond with <code>503 Service Unavailable</code> and
+    start reconciliation.</p>
+</section>
+
+<section id="security-privacy">
+  <h2>Security and Privacy Considerations</h2>
+  <p>The protocol leaves the following risks, analysed in [[?SSIMPL-GUIDE]]:</p>
   <ul>
-    <li>Track valid DIDs without a central authority.</li>
-    <li>Support bounded state and deterministic pruning.</li>
-    <li>Enable single-peer verification.</li>
-    <li>Eventual consistency via optional gossip or client/server reconciliation.</li>
-    <li>Mobile-friendly operation: total ledger storage per device of roughly 5–30 GB, consisting of the device's own
-      subnetwork ledger (&le; ~4 GB) plus any cached foreign subnetwork ledgers. See
-      <a href="#network-segregation">Network Segregation and Ledger Size</a>.
+    <li>A credential fraudulently issued in someone else's name cannot be revoked by the impersonated person; it stays
+      valid until it expires.
     </li>
-  </ul>
-  <h2 id="state-and-canonical-construction">State and Canonical Construction</h2>
-  <ol>
-    <li>Filter expired entries based on <code>did_expiry</code> and <code>GRACE_PERIOD</code>.</li>
-    <li>Normalize entries into canonical byte format.</li>
-    <li>Sort lexicographically by <code>did_expiry</code> then by <code>hash(did)</code>.</li>
-    <li>Compute <code>root_hash</code> using a <strong>Merkle tree</strong> over the current, complete, pruned ledger.
+    <li>An issuer can mint anonymous credentials for non-existent persons; only supervision of its audit logs can
+      detect this.
     </li>
-  </ol>
-  <h2 id="merkle-tree">Merkle Tree</h2>
-  <p>The SSIMPL ledger uses a <strong>Merkle tree</strong> to enable efficient verification of ledger state and
-    individual entries.</p>
-  <h3 id="mt-structure">Structure</h3>
-  <ul>
-    <li><strong>Leaves:</strong> Hashes of canonical ledger entries. See <a href="#ledger-entry">LedgerEntry</a></li>
-    <li><strong>Branches:</strong> Hashes of concatenated child nodes.</li>
-    <li><strong>Root:</strong> <code>root_hash</code> representing the current canonical ledger state.</li>
-  </ul>
-  <h3 id="updates">Updates</h3>
-  <ol>
-    <li>New ledger entries are appended as leaves.</li>
-    <li>The affected branches are rehashed up to the root.</li>
-    <li>Pruning does not delete nodes; the canonical ledger for the current epoch defines which entries are considered
-      valid.
-    </li>
-  </ol>
-  <h3 id="merkle-proofs">Merkle Proofs</h3>
-  <ul>
-    <li>To prove inclusion of a DID <code>xyz</code>, a peer can provide the leaf hash and the branch hashes up to
-      <code>root_hash</code>.
-    </li>
-    <li>Other peers can recompute the root from the proof and verify it matches the canonical <code>root_hash</code>.
-    </li>
-  </ul>
-  <!--  <h3 id="relation-to-checkpoints">Relation to Checkpoints</h3>-->
-  <!--  <ul>-->
-  <!--    <li>Checkpoints store a <code>root_hash</code> for a specific epoch.</li>-->
-  <!--    <li>Peers can verify their ledger or deltas by starting from the latest checkpoint and applying updates.</li>-->
-  <!--  </ul>-->
-  <h2 id="validation-rules">Validation Rules</h2>
-  <p>An entry is valid if:</p>
-  <ol>
-    <li><code>current_time</code> &lt; <code>did_expiry</code> + <code>GRACE_PERIOD</code>.</li>
-    <li><code>hash(verifiable_credential_root.data)</code> equals <code>verifiable_credential_root.signature_document.message</code>.
-    </li>
-    <li>The public key in the DID matches <code>signature_document.signature.public_key</code>.</li>
-    <li>Signature verification succeeds:
-      <code>verify_signature(
-        verifiable_credential_root.signature_document.message,
-        verifiable_credential_root.signature_document.signature.value,
-        verifiable_credential_root.signature_document.signature.public_key,
-        verifiable_credential_root.signature_document.signature.algorithm
-        )</code></li>
-  </ol>
-  <p>Expired or invalid entries are ignored and removed during canonical construction.</p>
-  <h2 id="pruning-and-mutability">Pruning and Mutability</h2>
-  <ul>
-    <li><p>Peers <strong>MAY</strong> remove their own entries and expired entries. To revoke a DID:</p>
-      <ol>
-        <li>Store a revocation payload on the local Ledger.</li>
-        <li>Store and submit a revocation payload to (Relay) Peers.</li>
-      </ol>
-    </li>
-    <li><p>Peers <strong>MUST NOT</strong> remove valid entries or modify others' entries.</p>
-    </li>
-    <li>Deterministic pruning ensures consistent ledger state across peers.</li>
-  </ul>
-  <h2 id="reconciliation">Reconciliation</h2>
-  <ul>
-    <li>Iterative delta exchange ensures eventual convergence.</li>
-    <li>Relay Peers act as distribution points while also validating entries.</li>
-    <li>Stateless Relay Peers MAY bootstrap from peers but SHOULD persist data for efficiency.</li>
-    <li>Upon requesting deltas from other Peers, any requesting RelayPeer MUST send their index* along with the request.
-      A regular Peer doesn't have an index, so this requirement can be ignored in that case.
-    </li>
-  </ul>
-  <p class="note">
-    *the way this index is shared is beyond the scope of this document. However, it is recommended to use a custom
-    header like 'x-ssimpl-index'.
-  </p>
-  <p>Repeat until reconciled:</p>
-  <ol>
-    <li>(Relay)Peer sends <a href="#ledgerdeltarequest">LedgerDeltaRequests</a> to <strong>2-N</strong> other
-      (Relay)Peers.
-    </li>
-    <li><strong>Matching hash:</strong> No action required.</li>
-    <li><strong>Hash mismatch:</strong> Merge attached Entries.</li>
-    <li><strong>Still mismatched:</strong> (Relay)Peer sends <a href="#ledgerdeltarequest">LedgerDeltaRequests</a> to
-      <strong>2-N</strong>
-      other (Relay)Peers. Etc.
-    </li>
-  </ol>
-  <h3 id="relay-peer-error-handling">Relay Peer Ledger Divergence</h3>
-  <p>If a Relay Peer encounters any kind of unrecoverable exception resulting in one or more missed entries, the
-    ledgers' state will diverge from that of the network. This scenario should, eventually, be automatically repaired by
-    other Peers requesting
-    deltas from the faulty Relay Peer. To spot divergence, the requested Relay Peer can see that
-    the received 'currentEpoch' is larger than its own. A requested Relay Peer MUST in that scenario respond with
-    <strong>503 Service Unavailable</strong> and trigger a reconciliation process.</p>
-  <!--  <h2 id="merkle-checkpoints">Merkle Checkpoints</h2>-->
-  <!--  <p>To enable efficient verification of ledger history and prevent forks from propagating, the SSIMPL protocol-->
-  <!--    introduces-->
-  <!--    Merkle checkpoints. These checkpoints allow peers to validate that their current ledger state stems from a-->
-  <!--    previously-->
-  <!--    agreed-upon canonical state.</p>-->
-  <!--  <h3 id="definition">Definition</h3>-->
-  <!--  <p>A Merkle checkpoint is a snapshot of the canonical ledger at a given epoch, containing:</p>-->
-  <!--  <ul>-->
-  <!--    <li>epoch — The deterministic epoch number of the snapshot</li>-->
-  <!--    <li>root_hash — The canonical ledger Merkle root at that epoch</li>-->
-  <!--    <li>metadata (optional) — Any additional information, such as total entry count, checkpoint creator DID, or a-->
-  <!--      reference-->
-  <!--      timestamp-->
-  <!--    </li>-->
-  <!--  </ul>-->
-  <!--  <h3 id="purpose">Purpose</h3>-->
-  <!--  <p>Merkle checkpoints serve three main purposes:</p>-->
-  <!--  <ol>-->
-  <!--    <li>Anchoring history — They provide a trusted reference point for peers to verify that their current ledger is an-->
-  <!--      extension of a previous canonical state.-->
-  <!--    </li>-->
-  <!--    <li>Fork detection — Peers can detect divergence by comparing their checkpointed root hash with peers’ reported-->
-  <!--      checkpoints.-->
-  <!--    </li>-->
-  <!--    <li>Efficient reconciliation — When a peer joins the network or recovers from offline mode, it can request deltas-->
-  <!--      starting from the latest known checkpoint rather than from the genesis ledger.-->
-  <!--    </li>-->
-  <!--  </ol>-->
-  <!--  <h3 id="creation-and-storage">Creation and Storage</h3>-->
-  <!--  <ul>-->
-  <!--    <li>Peers MAY create checkpoints at deterministic intervals (e.g., end of each epoch).</li>-->
-  <!--    <li>Relay Peers SHOULD store checkpoints for availability, enabling efficient delta requests for mobile peers.</li>-->
-  <!--    <li>Checkpoints themselves are immutable; once created, they cannot be modified or deleted.</li>-->
-  <!--  </ul>-->
-  <!--  <h3 id="verification">Verification</h3>-->
-  <!--  <p>To verify a ledger using a checkpoint:</p>-->
-  <!--  <ol>-->
-  <!--    <li>Obtain the checkpoint for the target epoch (epoch, root_hash).</li>-->
-  <!--    <li>Compute the canonical ledger state from the checkpoint epoch to the current state.</li>-->
-  <!--    <li>Recompute the Merkle root for the resulting ledger.</li>-->
-  <!--    <li>Confirm that the recomputed root matches the current root_hash.</li>-->
-  <!--  </ol>-->
-  <!--  <p>A mismatch indicates ledger tampering or divergence, and the peer MUST reject the inconsistent entries.</p>-->
-  <!--  <h3 id="pruning-and-expiry">Pruning and Expiry</h3>-->
-  <!--  <ul>-->
-  <!--    <li>Checkpoints older than a configurable retention window MAY be pruned to reduce storage overhead.</li>-->
-  <!--    <li>Retention policies SHOULD be deterministic and consistent across peers to maintain canonical verification-->
-  <!--      paths.-->
-  <!--    </li>-->
-  <!--  </ul>-->
-  <!--  <h3 id="security-considerations">Security Considerations</h3>-->
-  <!--  <ul>-->
-  <!--    <li>Checkpoint integrity — Checkpoints must be signed by the creating peer using their DID key.</li>-->
-  <!--    <li>Fork prevention — Peers must reject any checkpoint that does not extend a known valid previous checkpoint.</li>-->
-  <!--    <li>Replay attacks — Timestamps and epoch numbers help prevent replay of stale checkpoints.</li>-->
-  <!--  </ul>-->
-  <!--  <h2 id="security-properties">Security Properties</h2>-->
-  <!--  <ul>-->
-  <!--    <li>Single-peer revocation verification.</li>-->
-  <!--    <li>Privacy-preserving registration.</li>-->
-  <!--    <li>Resistance to illegal pruning and tampering.</li>-->
-  <!--    <li>Bounded state growth.</li>-->
-  <!--    <li>Eventual convergence under client/server reconciliation.</li>-->
-  <!--  </ul>-->
-
-  <h2>Ledger Reconciliation</h2>
-
-  <h3>Motivation</h3>
-
-  <p>Because any Relay Peer may selectively withhold valid ledger entries — whether due to malice,
-    misconfiguration, or partial failure — no single peer's ledger can be considered authoritative
-    in isolation. The Merkle <code>rootHash</code> comparison allows a client to detect
-    divergence, but does not resolve it.</p>
-
-  <p>This section defines a <strong>reconciliation protocol</strong> that allows any peer or wallet to reconstruct
-    the authoritative ledger state of a subnetwork by exhaustively querying that subnetwork's [=relay ring=].</p>
-
-  <h3>The Completeness Principle</h3>
-
-  <p>The authoritative ledger state is defined as the <strong>union of all cryptographically valid entries
-    across 2-N peers</strong>. This follows directly from two properties of the ledger:</p>
-  <ul>
-    <li>Entries can only be <em>added</em>, never fabricated — every valid entry carries a signature that can
-      be independently verified.
-    </li>
-    <li>A peer with fewer valid entries than another is, by definition, holding an incomplete view.
-      There is no scenario in which fewer entries represents more accurate state.
-    </li>
-  </ul>
-
-  <p>Therefore: <strong>a larger valid ledger always supersedes a smaller one</strong>. Majority voting over
-    <code>rootHash</code> values is explicitly <em>not</em> the reconciliation mechanism — a single honest peer holding
-    one valid entry not present on any other peer is sufficient to make that entry canonical.</p>
-
-  <h3>Reconciliation Procedure</h3>
-
-  <p>To perform full reconciliation, a client MUST:</p>
-
-  <ol>
-    <li><strong>Traverse 2-N nodes of the entire ring</strong> using the <a href="#traversal-algorithm">traversal
-      algorithm</a>,
-      requesting a
-      full ledger delta
-      (since epoch 0) from every responsive peer.
-    </li>
-    <li><strong>Validate every entry</strong> received from every peer against the canonicalization and validation
-      rules defined in <a href="#validation-rules">Validation Rules</a>. Invalid entries MUST be discarded.
-    </li>
-    <li><strong>Merge all valid entries</strong> into a local union ledger. The union is the set of all unique,
-      valid entries across all peer responses.
-    </li>
-    <li><strong>Recompute the canonical ledger</strong> from the union by applying the pruning and sorting rules
-      defined in <a href="#state-and-canonical-construction">State and Canonical Construction</a>.
-    </li>
-    <li><strong>Recompute the <code>rootHash</code></strong> over the canonical ledger. This is the post-reconciliation
-      authoritative state.
-    </li>
-  </ol>
-  <p>The client MAY then push any entries present in its reconciled ledger but absent from a given
-    peer's ledger back to that peer, to aid network convergence.</p>
-
-  <h3>Security Properties</h3>
-
-  <p>The reconciliation protocol provides the following guarantees:</p>
-
-  <ul>
-    <li><strong>A single honest peer is sufficient</strong> to preserve any valid entry against a malicious majority
-      attempting to suppress it, provided the honest peer is reachable during reconciliation.
-    </li>
-    <li><strong>Fabrication remains impossible</strong> — a malicious peer cannot introduce entries it did not
-      legitimately sign, as all entries are independently verifiable.
-    </li>
-    <li><strong>Suppression is detectable</strong> — a peer whose ledger is a strict subset of the reconciled state
-      is provably withholding entries, and MAY be flagged as untrustworthy by the client for future
-      interactions.
+    <li>A compromised Attestation Signer can backdate credentials within its ASC's validity period.</li>
+    <li>A peer that reaches no honest Relay Peer cannot learn new revocations.</li>
+    <li>Under the mandatory suite, the issuer can link anonymous credentials to the person it issued them to.</li>
+    <li>A DID reveals its issuing country and, through its subnetwork, roughly when its holder was identified.
+      Commitments link the DIDs of a renewal chain.
     </li>
   </ul>
 </section>
-<hr/>
 
-<section id="threat-model">
-  <h1>Threat Model</h1>
-  <p>This section describes the adversaries SSIMPL is designed to withstand, the mitigations the protocol provides,
-    and the risks that remain. It is informative, except where it uses conformance keywords.</p>
-
-  <h2 id="tm-assets">Assets</h2>
-  <ul>
-    <li><strong>Identity control:</strong> the DID private keys and the BIP39 mnemonic from which they are derived.</li>
-    <li><strong>Trust Anchor:</strong> the physical passport and its chip, in particular the Active Authentication
-      private key that cannot be read from the chip.
-    </li>
-    <li><strong>Ledger integrity:</strong> the guarantee that every ledger entry is valid and that no valid entry is
-      suppressed.
-    </li>
-    <li><strong>Availability:</strong> the ability of Wallets to obtain a current ledger, in particular current
-      revocations.
-    </li>
-    <li><strong>Privacy:</strong> see <a href="#privacy-considerations">Privacy Considerations</a>.</li>
-  </ul>
-
-  <h2 id="tm-trust-assumptions">Trust Assumptions</h2>
-  <ul>
-    <li>Issuing states sign only genuine passports, and the ICAO master list contains only genuine CSCA certificates.
-      A state that issues fraudulent passports can create any number of valid SSIMPL identities. This is outside
-      the scope of this specification.
-    </li>
-    <li>The cryptographic primitives used (SHA-256, secp256k1, and the signature schemes of [[ICAO9303]]) are
-      secure.
-    </li>
-    <li>At least one honest, reachable Relay Peer exists in each relay ring (see
-      <a href="#reconciliation">Reconciliation</a>).
-    </li>
-    <li>The user's device keeps the master BIP32 private key in secure storage, as required in
-      <a href="#wallet-requirements">Wallet Requirements</a>.
-    </li>
-  </ul>
-
-  <h2 id="tm-threats">Threats and Mitigations</h2>
-
-  <h3 id="tm-copied-data">Copied passport data</h3>
-  <p><strong>Threat:</strong> a party that has read the chip once, such as a hotel, an airline, a terminal or malware,
-    holds all data needed for passive authentication and attempts to register a DID with it.</p>
-  <p><strong>Mitigation:</strong> the <a href="#aa-binding">Active Authentication binding</a> requires a signature by
-    the chip over a challenge derived from the DID being registered. Copied data cannot produce it.</p>
-
-  <h3 id="tm-physical-access">Temporary physical access to the passport</h3>
-  <p><strong>Threat:</strong> an adversary with temporary access to the passport, for example a thief, a person
-    holding it in custody, or a malicious reader with the chip in range, obtains a valid Active Authentication
-    signature for a DID of its own choosing and registers it.</p>
-  <p><strong>Mitigation:</strong> the owner can revoke the Trust Anchor, after which neither party can use it (see
-    <a href="#wallet-security">Wallet Security</a>).</p>
-  <p><strong>Residual risk:</strong> passive and active authentication only prove access to the chip at one moment.
-    Because a newer registration for the same Trust Anchor supersedes an older one, an adversary with temporary
-    access can take over the identity of an owner who has already registered, and the owner can take it back by
-    registering again. Only revoking the Trust Anchor ends this.</p>
-
-  <h3 id="tm-key-compromise">Theft of the mnemonic or the device</h3>
-  <p><strong>Threat:</strong> an adversary obtains the BIP39 mnemonic or an unlocked device and signs as the owner.</p>
-  <p><strong>Mitigation:</strong> the scenarios in <a href="#wallet-security">Wallet Security</a>, including
-    <a href="#delegated-revocation">Delegated Revocation</a> when the owner has lost access to their Wallet.</p>
-  <p><strong>Residual risk:</strong> until a revocation has propagated, signatures made with the stolen keys are
-    valid. A revocation object does not expire, so the trusted Peer holding a Delegated Revocation can revoke the
-    owner's DID at any time, also without the owner's consent.</p>
-
-  <h3 id="tm-malicious-relay">Malicious Relay Peers</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Behaviour</th>
-      <th>Effect and mitigation</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>Fabricating entries</td>
-      <td>Prevented. Every entry carries the full signed Registration, which every Peer validates independently.</td>
-    </tr>
-    <tr>
-      <td>Withholding entries or revocations</td>
-      <td>Detectable, and repaired by <a href="#reconciliation">reconciliation</a>, which merges the valid entries
-        of multiple Relay Peers. A single honest Relay Peer is sufficient, provided the client reaches it.
-      </td>
-    </tr>
-    <tr>
-      <td>Assigning misleading epochs to entries</td>
-      <td>Entries may be missed by delta synchronization based on <code>since</code>. Full reconciliation still
-        recovers them.
-      </td>
-    </tr>
-    <tr>
-      <td>Misreporting the entry count</td>
-      <td>Skews <a href="#subnetwork-assignment">Subnetwork Assignment</a>; does not affect the validity of any
-        entry.
-      </td>
-    </tr>
-    <tr>
-      <td>Refusing service</td>
-      <td>Clients skip unresponsive Relay Peers (see <a href="#srv-discovery">Relay Discovery via SRV Records</a> and
-        the <a href="#traversal-algorithm">Ring Traversal Algorithm</a>).
-      </td>
-    </tr>
-    </tbody>
-  </table>
-
-  <h3 id="tm-eclipse">Eclipse attacks and stale ledgers</h3>
-  <p><strong>Threat:</strong> an adversary controls every Relay Peer a Wallet reaches, for example by
-    compromising DNS, the <code>SRV</code> records, or the network path of the Wallet. It then withholds a
-    revocation, so that the Wallet accepts a revoked DID.</p>
-  <p><strong>Mitigation:</strong> because all ledger data is self-verifying, such an adversary cannot forge entries;
-    it can only withhold them. When at least two Relay Peers are reachable, Wallets MUST obtain deltas from at least two
-    distinct Relay Peers, including Relay Peers from their cached list of known Relay Peers, and MUST compare the
-    resulting root hashes; on a mismatch, the Wallet MUST perform <a href="#reconciliation">reconciliation</a>.
-    Zones MUST be signed with DNSSEC, and Relay Peers MUST serve the
-    <a href="#ssimpl-api-specification">SSIMPL API</a> over TLS.</p>
-  <p><strong>Residual risk:</strong> a Wallet that cannot reach any honest Relay Peer cannot learn about new
-    revocations. Verifiers handling high-value transactions SHOULD treat a ledger that has not been synchronized
-    recently as insufficient.</p>
-
-  <h3 id="tm-dns">Compromise of the DNS controller</h3>
-  <p><strong>Threat:</strong> the party that assigns node indices and maintains the zone is compromised or acts
-    maliciously.</p>
-  <p><strong>Effect:</strong> it can refuse to admit new Relay Peers, remove Relay Peers from DNS, or point names at
-    Relay Peers of its own. This affects availability and enables the eclipse attack described above. It cannot
-    forge or alter ledger entries. Delegating each country zone to a different operator limits the impact to
-    that country.</p>
-
-  <h3 id="tm-sybil">Multiple identities per person</h3>
-  <p><strong>Threat:</strong> one person controls several valid identities.</p>
-  <p><strong>Mitigation:</strong> one active DID per Trust Anchor, enforced through <code>taHash</code>.</p>
-  <p><strong>Residual risk:</strong> people who hold several valid passports, such as citizens of multiple
-    countries or holders of a second passport issued by the same state, can register one identity per
-    passport.</p>
-
-  <h3 id="tm-replay">Replay of presentations</h3>
-  <p><strong>Threat:</strong> a verifier, or anyone who intercepts a presentation, reuses it elsewhere.</p>
-  <p><strong>Mitigation:</strong> a presentation such as the <a href="#ssimpl-jwt">SSIMPL JWT</a> carries a unique
-    identifier (<code>jti</code>) and an expiry. Verifiers MUST additionally require the presentation to be bound
-    to a challenge they have chosen themselves, carried in the <code>nonce</code> claim.</p>
-</section>
-
-<hr/>
-
-<section id="privacy-considerations">
-  <h1>Privacy Considerations</h1>
-
-  <h2 id="privacy-design-choice">Design Choice: Verifiability over Unlinkability</h2>
-  <p>SSIMPL stores the full signed Registration of every identity, including its
-    <a href="#ta-proof">TrustAnchorProof</a>, on a ledger that every Peer holds. This makes every entry independently
-    verifiable by anyone, at any time, without trusting the Relay Peers or any other party. It also means that the
-    passport-derived values in every entry are public. This trade-off is deliberate: SSIMPL favours independent
-    verifiability over unlinkability. A SSIMPL DID is therefore <em>pseudonymous towards parties that do not know
-    the owner's passport</em>, and not anonymous.</p>
-
-  <h2 id="privacy-public-data">Data on the Ledger</h2>
-  <table>
-    <thead>
-    <tr>
-      <th>Value</th>
-      <th>Who can link it to a person</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>Country (and subnetwork) in the DID</td>
-      <td>Everyone. Every DID discloses the issuing state of its Trust Anchor.</td>
-    </tr>
-    <tr>
-      <td><code>taHash</code> and the DG1 hash</td>
-      <td>Anyone who knows the data printed in the machine-readable zone (MRZ) of the passport, such as a party
-        that has seen the passport or holds a copy of it. These hashes are computed from low-entropy data and can
-        also be confirmed by guessing.
-      </td>
-    </tr>
-    <tr>
-      <td>SOD signature, DG15 (AA public key), DG2 hash, other DG hashes</td>
-      <td>Anyone who has read the chip. These values are unique to one passport.</td>
-    </tr>
-    <tr>
-      <td><code>taExpirationDate</code>, DS certificate</td>
-      <td>Not unique on their own, but they narrow down the issue date and issuing batch.</td>
-    </tr>
-    <tr>
-      <td><code>claims</code></td>
-      <td>Everyone, if claims are included. Wallets MUST NOT include claims in a Registration.</td>
-    </tr>
-    </tbody>
-  </table>
-  <p>The AA public key also appears in revocations. Ledger entries remain until they expire.</p>
-  <p class="note">The values above may qualify as personal data under data-protection law, such as the GDPR, also
-    in hashed form. Operators of Relay Peers SHOULD assess their obligations accordingly.</p>
-
-  <h2 id="privacy-presentations">Presentations</h2>
-  <ul>
-    <li>A presentation that includes a <a href="#ta-proof">TrustAnchorProof</a>, as in Level 0 and the
-      <a href="#ssimpl-jwt">SSIMPL JWT</a>, carries the same unique values in every presentation. Verifiers that
-      compare presentations can link them, and can link them to the registered DID on the ledger.
-    </li>
-    <li>Claims can only be proven per data group. Proving a name from DG1 reveals the complete MRZ, including the
-      date of birth and document number. Wallets MUST inform users which data a requested scope reveals before
-      the user approves it.
-    </li>
-    <li>Verifiers SHOULD request the lowest <a href="#levels-of-authentication">level of authentication</a>
-      sufficient for their purpose, and SHOULD NOT store Trust Anchor material longer than necessary.
-    </li>
-  </ul>
-
-  <h2 id="privacy-child-keys">Child Keys</h2>
-  <p>Child keys used for ephemeral DIDs MUST be derived with hardened BIP32 derivation [[BIP32]]. With non-hardened
-    derivation, anyone who learns the parent's extended public key can derive all child public keys, and a leaked
-    child private key together with that key reveals the parent private key.</p>
-  <p>Child DIDs are unlinkable to each other and to the registered DID only if their presentations carry no Trust
-    Anchor material and no signature by the parent key.</p>
-
-  <h2 id="privacy-network">Network Metadata</h2>
-  <ul>
-    <li>Relay Peers see the IP addresses of the Wallets that contact them, and the timing of their requests.</li>
-    <li>Downloading the ledger of a foreign subnetwork reveals to the serving Relay Peer that the Wallet interacts
-      with an identity from that subnetwork.
-    </li>
-    <li>The holder of a Delegated Revocation learns the owner's DID and AA public key.</li>
-  </ul>
-</section>
-
-<hr/>
-
-<section>
-  <h1 id="conclusion">Conclusion</h1>
-  <p>SSIMPL provides a <strong>self-sovereign identity framework</strong> with a deterministic, peer-validated ledger,
-    enabling secure,
-    verifiable DIDs anchored in government-issued credentials.</p>
-  <p>All entries and operations are <strong>canonical, rule-derived, and independently verifiable by peers</strong>,
-    ensuring a fully
-    trustworthy and decentralized identity ecosystem.</p>
-</section>
-
-<hr/>
-
-<section>
-  <h2 id="canonicalization-rules">Canonicalization Rules</h2>
-  <p>To ensure that signatures are verifiable and consistent across all peers, every signed object in SSIMPL MUST be
-    serialized in a canonical form before hashing and signing. These
-    rules
-    remove ambiguity in encoding and field ordering, preventing mismatches between peers.</p>
-  <h2 id="object-serialization">Object Serialization</h2>
-  <ol>
-    <li>Field Ordering
-      <ul>
-        <li>All objects MUST have their fields sorted lexicographically by key name.</li>
-        <li>Example: For {&quot;b&quot;:2,&quot;a&quot;:1}, canonical form is {&quot;a&quot;:1,&quot;b&quot;:2}.</li>
-      </ul>
-    </li>
-    <li>Whitespace
-      <ul>
-        <li>No unnecessary whitespace is allowed.</li>
-        <li>Only minimal separators required by the serialization format are permitted.</li>
-      </ul>
-    </li>
-    <li>Encoding
-      <ul>
-        <li>All strings MUST be UTF-8 encoded.</li>
-        <li>No BOM (Byte Order Mark) or non-standard characters are allowed.</li>
-      </ul>
-    </li>
-    <li>Number Representation
-      <ul>
-        <li>Numbers MUST be represented without leading zeros (except zero itself) and without exponential notation.
-        </li>
-        <li>Example: 1.0 → 1; 01 → invalid.</li>
-      </ul>
-    </li>
-    <li>Boolean and Null
-      <ul>
-        <li>true, false, and null MUST use JSON literals exactly as shown (case-sensitive).</li>
-      </ul>
-    </li>
-  </ol>
-  <h2 id="nested-objects">Nested Objects</h2>
-  <ul>
-    <li>Recursion: Apply canonicalization rules recursively to all nested objects and arrays.</li>
-    <li>Arrays MUST preserve element order.</li>
-    <li>Elements MUST themselves be canonicalized if they are objects or arrays.</li>
-  </ul>
-  <h2 id="signature-message">Signature Message</h2>
-  <ol>
-    <li>The message field in every SignatureEnvelope MUST be the hash of the canonical serialized data object.</li>
-    <li>Recommended hash function: SHA-256.</li>
-    <li>The hash input is strictly the canonical byte sequence of the data object (no additional metadata).</li>
-    <li>Signing the message binds the signer cryptographically to the exact canonical representation of the object.</li>
-  </ol>
-  <h2 id="deterministic-encoding">Deterministic Encoding</h2>
-  <p>There are many ways to encode raw bytes or strings, and more are being invented as we speak. It is highly
-    inefficient to make these encodings contract-based. SSIMPL therefore highly recommends the use of the Multibase Data
-    Format, as defined in [[Multibase]], which is deterministic.</p>
-  <ul>
-    <li>Multibase or Base64url encoding MUST be used consistently for any binary data (e.g., cryptographic proofs).</li>
-    <li>Multibase-encoding SHOULD be used consistently for any binary data (e.g., cryptographic proofs).</li>
-    <li>This ensures that all peers can reproduce the exact same byte sequence for verification.</li>
-  </ul>
-  <h2 id="verification-procedure">Verification Procedure</h2>
-  <p>To verify a signature:</p>
-  <ol>
-    <li>Peer canonicalizes the data object according to the rules above.</li>
-    <li>Peer hashes the canonicalized bytes to compute the message.</li>
-    <li>Peer verifies that the computed message matches the message in signatureEnvelope.</li>
-    <li>Peer validates the signature using the provided publicKey and algorithm.</li>
-    <li>Only if all checks pass is the object considered valid.</li>
-  </ol>
-  <h2 id="rationale">Rationale</h2>
-  <p>Canonicalization guarantees that:</p>
-  <ul>
-    <li>Signatures are deterministic and portable across implementations.</li>
-    <li>Peers can independently verify credentials, ledger entries, and revocations.</li>
-    <li>Forks, replay attacks, and accidental divergence due to encoding differences are prevented.</li>
-  </ul>
-  <h2 id="canonical-signature-object-pattern">Canonical Signature Object Pattern</h2>
-  <p>All cryptographically signed objects in SSIMPL <strong>MUST</strong> follow a uniform, canonical structure, known
-    as the <em>SignatureEnvelope</em>. This ensures consistency across all signed data, including ledger entries,
-    revocations, and delta payloads.</p>
-  <h3 id="structure">Structure</h3>
-  <p>Each signed object <strong>MUST</strong> include a <code>SignatureEnvelope</code> with the following structure:</p>
-  <ul>
-    <li><strong><code>message</code></strong> — The cryptographic hash of the canonical serialization of the
-      <code>data</code> object.
-    </li>
-    <li><strong><code>signature</code></strong> — Object containing the signature itself:
-      <ul>
-        <li><code>publicKey</code> — Base64url-encoded public key corresponding to the signing private key.</li>
-        <li><code>algorithm</code> — Signature algorithm used (e.g., EdDSA, ECDSA).</li>
-        <li><code>value</code> — Base64url-encoded signature value.</li>
-      </ul>
-    </li>
-    <li><strong><code>signer</code></strong> — DID of the entity producing the signature.</li>
-  </ul>
-  <p><strong>Example (in JSON for clarity):</strong></p>
-  <pre><code>{
-  "message": "&lt;hash-of-canonical-data&gt;",
-  "signature": {
-    "publicKey": "&lt;Multibase-encoded public key&gt;",
-    "algorithm": "&lt;algorithm identifier&gt;",
-    "value": "&lt;Multibase-encoded signature&gt;"
-  },
-  "signer": "&lt;DID of signer&gt;"
-}
-</code></pre>
-  <h2 id="canonical-ta-hash">Canonical creation of the Trust Anchor Hash (ePassport implementation)</h2>
-  <p>The following, canonical, JSON structure needs to be fed into a hash function (SHA-256 recommended) which results
-    in the 'taHash'. It is specific for standardized ePassports. Other TAs should have their own canonical JSON
-    structure.</p>
-  <pre><code>{
-    "dateOfBirth": 580963131,
-    "documentExpiryDate": 1960861131,
-    "documentNumber": "ABC123...example",
-    "documentType": "P"
-}
-</code></pre>
-  <h3 id="usage">Usage</h3>
-  <ul>
-    <li>Every signed object in SSIMPL MUST include a signatureEnvelope.</li>
-    <li>The message field MUST be derived from the canonical serialization of the associated data object, ensuring that
-      identical logical objects produce identical hashes.
-    </li>
-    <li>This pattern guarantees interoperability, verifiability, and deterministic ordering for all signed objects
-      across the
-      network.
-    </li>
-  </ul>
-  <h3 id="rules-and-notes">Rules and Notes</h3>
-  <ul>
-    <li>Optional fields in the data object MUST NOT affect the canonical hash unless explicitly defined in the
-      canonicalization rules.
-    </li>
-    <li>Implementations MUST reject signatures if the hash does not match the canonicalized data object.</li>
-    <li>Adherence to this pattern is mandatory to ensure correct ledger validation, delta verification, and revocation
-      processing.
-    </li>
-  </ul>
-  <p>This canonical signature object pattern provides a single, consistent approach for proving authorship and integrity
-    across all SSIMPL objects.</p>
-</section>
-
-<hr/>
-
-<section>
-  <h1 id="ssimpl-api-specification">SSIMPL API Specification
-  </h1>
-  <p>This section defines the reference API for Relay Peers in the SSIMPL protocol. It provides endpoints for <strong>DID
-    registration</strong>, <strong>revocation</strong>, and <strong>ledger reconciliation</strong>.</p>
-  <p>All requests <strong>MUST</strong> be authenticated using a <code>Bearer</code> token, containing a <strong>signed
-    DID in the canonical
-    SignatureEnvelope format, Multibase-encoded</strong>.</p>
-  <p>You can also check the open-api spec <a
-      href="https://raw.githubusercontent.com/compilit/ssimpl/refs/heads/main/ssimpl-spec.json">here</a>.</p>
-  <h3 id="register-did">Register a DID/TA</h3>
-  <p><strong>POST</strong> <code>/ledger</code></p>
-  <p>Purpose: Register a DID/TA by submitting a registration payload.</p>
-  <p><strong>Request payload: <a href="#signedobject-registration">Registration</a></strong></p>
-  <p><strong>Response: 201 ACCEPTED</strong></p>
-  <hr/>
-  <h3 id="revoke-did">Revoke a DID/TA</h3>
-  <p><strong>PUT</strong> <code>/ledger</code></p>
-  <p>Purpose: Revoke a DID/TA by submitting a revocation payload.</p>
-  <p><strong>Request payload: <a href="#signedobject-signedobject-revocation">Revocation</a></strong></p>
-  <p><strong>Response: 201 ACCEPTED</strong></p>
-  <hr/>
-  <h3 id="request-delta">Request a Delta</h3>
-  <p><strong>PUT</strong> <code>/ledger</code></p>
-  <p>Purpose: Request the ledger entries added since a given epoch, in order to synchronize the local ledger.</p>
-  <p><strong>Request payload: <a href="#ledgerdeltarequest">LedgerDeltaRequest</a></strong></p>
-  <p><strong>Response: 200 OK</strong></p>
-  <p><strong>Response payload: <a href="#ledgerdeltaresponse">LedgerDeltaResponse</a></strong></p>
-  <p><strong>Response: 409 CONFLICT</strong></p>
-  <p><strong>Response payload: none</strong></p>
-  <hr/>
-  <h2 id="shared-object-schemas">Shared Object Schemas</h2>
-  <h3 id="signedobject-signed-t">SignedObject (Signed&lt;T&gt;)</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>data</td>
-      <td>object/string</td>
-      <td>Contains the actual data this payload represents</td>
-    </tr>
-    <tr>
-      <td>signatureEnvelope</td>
-      <td>object</td>
-      <td>Signature verifying the <code>data</code>. See <a href="#signatureenvelope">SignatureEnvelope</a></td>
-    </tr>
-    </tbody>
-  </table>
-  <h3 id="signedobject-registration">SignedObject: Registration</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>data</td>
-      <td>object</td>
-      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being registered, including the
-        AA public key (<code>proof.dg15</code>) and the <a href="#aa-binding">Active Authentication binding</a>.
-      </td>
-    </tr>
-    <tr>
-      <td>signatureEnvelope</td>
-      <td>object</td>
-      <td>Signature verifying the revocation. See <a href="#signatureenvelope">SignatureEnvelope</a>.</td>
-    </tr>
-    </tbody>
-  </table>
-  <h3 id="signedobject-signedobject-revocation">SignedObject: SignedObject: Revocation</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>data</td>
-      <td>object</td>
-      <td>Contains the signed Revocation. See <a href="#signedobject-revocation">Signed Revocation</a>
-      </td>
-    </tr>
-    <tr>
-      <td>signatureEnvelope</td>
-      <td>object</td>
-      <td>Signature verifying the revocation. The used private key has to be related to the 'signer' field inside the
-        payload. See <a href="#signatureenvelope">SignatureEnvelope</a>.
-      </td>
-    </tr>
-    </tbody>
-  </table>
-  <h3 id="signedobject-revocation">SignedObject: Revocation</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>data</td>
-      <td>object</td>
-      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked along with the AA public
-        key and the DID of the revoking identity. See <a href="#revocation-payload">Revocation Payload</a>
-      </td>
-    </tr>
-    <tr>
-      <td>signatureEnvelope</td>
-      <td>object</td>
-      <td>Signature verifying the revocation. See <a href="#signatureenvelope">SignatureEnvelope</a>.</td>
-    </tr>
-    </tbody>
-  </table>
-
-  <h3 id="revocation-payload">Revocation</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>taProof</td>
-      <td>object</td>
-      <td>Contains the <a href="#ta-proof">TrustAnchorProof</a> of the identity being revoked</td>
-    </tr>
-    <tr>
-      <td>aaPublicKey</td>
-      <td>string</td>
-      <td>Contains the AA public key of the revoked identity.</td>
-    </tr>
-    <tr>
-      <td>signer</td>
-      <td>string</td>
-      <td>Contains the DID of the identity that is allowed to re-sign this revocation.</td>
-    </tr>
-    </tbody>
-  </table>
-
-  <h3 id="ta-proof">TrustAnchorProof</h3>
-
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>type</td>
-      <td>string</td>
-      <td>Identifies the TA implementation.</td>
-    </tr>
-    <tr>
-      <td>taHash</td>
-      <td>string</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>taExpirationDate</td>
-      <td>number</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>proof</td>
-      <td>object</td>
-      <td>TA-specific cryptographic proof material.</td>
-    </tr>
-    <tr>
-      <td>claims</td>
-      <td>object</td>
-      <td>Optional claims extracted from the TA, provable with the proof material.</td>
-    </tr>
-    </tbody>
-  </table>
-  <pre><code>{
-  "type": "ICAO_EPASSPORT",
-  "taHash": "&lt;canonical-hash-of-the-ta&gt;",
-  "taExpirationDate": 42,
-  "claims": {
-    //optional claims
-  },
-  "proof": {
-  // Type-specific cryptographic proof material
-  }
-}</code></pre>
-  <h3>Example (in case an ePassport is used as TA):</h3>
-  <p>The chain of trust for an ePassport essentially goes like this:</p>
-  <p><strong>Public ICAO ML - <i>contains:</i></strong></p>
-  <p><strong style="padding-left: 10px">CSCA public key - <i>verifies:</i></strong></p>
-  <p><strong style="padding-left: 20px">DS certificate signature - <i>is part of:</i></strong></p>
-  <p><strong style="padding-left: 30px">DS certificate - <i>contains:</i></strong></p>
-  <p><strong style="padding-left: 40px">DS public key - <i>verifies:</i></strong></p>
-  <p><strong style="padding-left: 50px">SOD signature - <i>verifies:</i></strong></p>
-  <p><strong style="padding-left: 60px">DG hash list - <i>contains:</i></strong></p>
-  <p><strong style="padding-left: 70px">DG hashes - <i>verifies:</i></strong></p>
-  <p><strong style="padding-left: 80px">DG sections (Verifiable Credentials)</strong></p>
-  <pre><code>{
-  "type": "ICAO_EPASSPORT",
-  "taHash": "&lt;canonical-hash-of-the-ta&gt;",
-  "taExpirationDate": 42,
-  "claims": {
-    //optional
-  },
-  "proof": {
-    "dsc": "&lt;dsCertificatePEM&gt;",
-    "dataGroupHashes": "&lt;DG-id, DG-hash dictionary&gt;",
-    "signature": {
-      "publicKey": "&lt;Multibase-encoded public key bytes&gt;",
-      "algorithm": "&lt;algorithm id&gt;",
-      "value": "&lt;Multibase-encoded signature bytes&gt;"
-    },
-    "dg15": "&lt;Multibase-encoded DG15 (AA public key)&gt;",
-    "aaChallenge": "&lt;Multibase-encoded 8-byte challenge&gt;",
-    "aaSignature": "&lt;Multibase-encoded AA signature&gt;"
-  }
-}</code></pre>
-
-  <p>
-    The <code>type</code> field identifies the Trust Anchor implementation and determines
-    how <code>claims</code> and <code>proof</code> are interpreted. Peers <em>MUST</em> reject
-    any <code>TrustAnchorProof</code> whose <code>type</code> they do not recognize.
-  </p>
-
-  <p>
-    For the <code>ICAO_EPASSPORT</code> type, verification proceeds as follows:
-  </p>
-
-  <ol>
-    <li>Match the claims with their corresponding proof, <code>e.g. proof.DG1</code>.
-    </li>
-    <li>Re-encode the complete <code>proof.dataGroupHashes</code> into its original ASN.1/DER structure and verify
-      <code>proof.signature</code>
-      against it using the public key in <code>proof.dsc</code> (DSC).
-    </li>
-    <li>Verify <code>proof.dsc</code> (DSC) was signed by
-      <code>the CSCA</code>.
-    </li>
-    <li>Verify <code>CSCA</code> is present on the ICAO master list.</li>
-    <li>Verify the Active Authentication binding as described in <a href="#aa-binding">Active Authentication
-      Binding</a>.
-    </li>
-  </ol>
-  <p>A <code>TrustAnchorProof</code> of type <code>ICAO_EPASSPORT</code> is valid only if all of the above steps
-    succeed. Peers MUST reject a Registration whose <code>TrustAnchorProof</code> fails any step, including one
-    that lacks <code>proof.dg15</code>, <code>proof.aaChallenge</code> or <code>proof.aaSignature</code>.</p>
-
-  <h4 id="aa-binding">Active Authentication Binding</h4>
-  <p>
-    Passive authentication (steps 2 to 4) proves that the passport data is genuine, but not that the registrant
-    holds the physical chip: anyone who has ever read the chip can copy that data. Active Authentication (AA), as
-    defined in [[ICAO9303]] Part 11, closes this gap. The chip signs a challenge with a private key that cannot
-    be read from the chip. By deriving that challenge from the DID, the signature proves that the chip itself
-    signed <em>this</em> DID.
-  </p>
-  <p>The Wallet MUST compute the challenge as:</p>
-  <pre class="nohighlight">
-aaChallenge = first 8 bytes of SHA-256( did-bytes )
-  </pre>
-  <p>
-    Where <code>did-bytes</code> is the 37-byte payload of the DID being registered (see
-    <a href="#did-encoding">Byte Layout</a>). The Wallet sends this challenge to the chip during Active
-    Authentication and stores the chip's response as <code>proof.aaSignature</code>.
-  </p>
-  <p>To verify the binding, a Peer MUST:</p>
-  <ol>
-    <li>Verify that the hash of <code>proof.dg15</code> equals the DG15 entry in
-      <code>proof.dataGroupHashes</code>. This proves that the AA public key belongs to this passport.
-    </li>
-    <li>Decode the DID of the Registration to its 37-byte payload, recompute the challenge as above, and verify
-      that it equals <code>proof.aaChallenge</code>.
-    </li>
-    <li>Verify <code>proof.aaSignature</code> over <code>proof.aaChallenge</code> with the public key in
-      <code>proof.dg15</code>, using the signature scheme defined for Active Authentication in [[ICAO9303]] Part 11.
-    </li>
-  </ol>
-  <p class="note">
-    Passports that do not support Active Authentication (no DG15) cannot produce this binding, and therefore
-    cannot be used as a Trust Anchor.
-  </p>
-  <p class="warning">
-    The chip signs any challenge it is given. A malicious reader that has the chip in range, for example a
-    compromised terminal at a hotel or border crossing, can request a signature over a challenge derived from a
-    DID of its own choosing. The binding protects against copied passport data, not against a malicious reader
-    with access to the chip. See <a href="#tm-physical-access">Temporary physical access to the passport</a>.
-  </p>
-
-  <p class="note">The full <code>proof.dataGroupHashes</code> must be provided in its entirety. The SOD signature
-    is computed over the complete encoded hash list, not over individual entries. Omitting any
-    hash from the list will cause signature verification to fail.
-  </p>
-
-  <h3 id="ssimpl-jwt">SSIMPL JWT</h3>
-  <p>By combining the DID and the owners TrustAnchorProof, one could create a JWT that would allow the bearer to
-    authenticate themselves.</p>
-  <p>The 'claims' object can be filled with the required scope depending on how pseudonymous you wish to make the JWT.
-    One could even omit the claims, and only provide the hash list. This proves that the bearer owns a Trust Anchor
-    which was signed by a trusted authority.</p>
-  <pre>
-    <code>{
-  "sub": "&lt;did:ssimpl...&gt;",             // The DID being asserted
-  "iat": 1765396800,                     // Issued at (NumericDate)
-  "exp": 1765400400,                     // Optional expiry (NumericDate)
-  "jti": "&lt;unique-token-id&gt;",        // Prevent replay attacks
-  "nonce": "&lt;verifier-challenge&gt;",     // Challenge chosen by the verifier
-  "trustAnchor": {
-    "type": "ICAO_EPASSPORT",
-    "claims": {
-      "firstNames": "John William",
-      "lastName": "Doe",
-      "birthDate": "1988-05-30"
-    },
-    "proof": {
-      "dsc": "&lt;Multibase-encoded-DS-certificate&gt;",
-      "dataGroupHashes": {
-        "DG1":  "&lt;sha-256-hash-of-dg1&gt;",
-        "DG2":  "&lt;sha-256-hash-of-dg2&gt;",
-        "DG11": "&lt;sha-256-hash-of-dg11&gt;",
-        "DG14": "&lt;sha-256-hash-of-dg14&gt;",
-        "DG15": "&lt;sha-256-hash-of-dg15&gt;"
-      },
-      "signature": {
-        "publicKey": "&lt;Multibase-encoded public key bytes&gt;",
-        "algorithm": "&lt;algorithm id&gt;",
-        "value": "&lt;Multibase-encoded-SOD-signature&gt;"
-      },
-      "dg15": "&lt;Multibase-encoded DG15 (AA public key)&gt;",
-      "aaChallenge": "&lt;Multibase-encoded 8-byte challenge&gt;",
-      "aaSignature": "&lt;Multibase-encoded AA signature&gt;",
-      //optional, necessary for proving the claims, but contains more data than the actual claims, like the SSN
-      "DG1": "P&lt;NLDDOE&lt;&lt;JOHN&lt;WILLIAM&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;ABC1X10A99NLD8805304M2911135215802147&lt;&lt;&lt;&lt;&lt;72"
-    }
-  }
-}</code></pre>
-
-  <h3 id="signatureenvelope">SignatureEnvelope</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>message</td>
-      <td>string</td>
-      <td>Hash of the canonical serialization of the signed data</td>
-    </tr>
-    <tr>
-      <td>signature</td>
-      <td>object</td>
-      <td>Signature object containing algorithm, publicKey, and value. See <a href="#signature">Signature</a></td>
-    </tr>
-    <tr>
-      <td>signer</td>
-      <td>string</td>
-      <td>DID or public key identifier of the signer</td>
-    </tr>
-    </tbody>
-  </table>
-  <h3 id="signature">Signature</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>publicKey</td>
-      <td>string</td>
-      <td>Public key of signer</td>
-    </tr>
-    <tr>
-      <td>algorithm</td>
-      <td>string</td>
-      <td>Signing algorithm</td>
-    </tr>
-    <tr>
-      <td>value</td>
-      <td>string</td>
-      <td>Multibase-encoded signature value</td>
-    </tr>
-    </tbody>
-  </table>
-  <h3 id="ledgerdeltarequest">LedgerDeltaRequest</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Field</th>
-      <th>Type</th>
-      <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>since</td>
-      <td>integer</td>
-      <td>Last ledger epoch known to the peer</td>
-    </tr>
-    <tr>
-      <td>rootHash</td>
-      <td>string</td>
-      <td>Merkle root hash of the peer's current ledger state - to verify the Relay Peers current Ledger is an
-        extension of the one the Peer has
-      </td>
-    </tr>
-    </tbody>
-  </table>
-  <h3 id="ledgerdeltaresponse">LedgerDeltaResponse</h3>
-  <table>
-    <thead>
-    <th>Field</th>
-    <th>Type</th>
-    <th>Description</th>
-    </thead>
-    <tbody>
-    <tr>
-      <td>currentEpoch</td>
-      <td>integer</td>
-      <td>Current epoch of the relay peer ledger</td>
-    </tr>
-    <tr>
-      <td>rootHash</td>
-      <td>string</td>
-      <td>Merkle root hash of the ledger after applying the returned entries
-      </td>
-    </tr>
-    <tr>
-      <td>entries</td>
-      <td>array</td>
-      <td>Ordered ledger entries newer than the provided <code>since</code> epoch</td>
-    </tr>
-    </tbody>
-  </table>
-  <h3 id="ledger-entry">LedgerEntry</h3>
-  <p>To preserve ledger space, the entry has to be made as small as possible. This is a suggested canonicalization of
-    the Ledger Entry. After verifying the proofs, this entry is derived, hashed and stored in the Merkle Tree.</p>
-  <pre><code>{expirationEpoch}|{commit}|{DID}</code></pre>
-  <p>This compact form is only used as the Merkle leaf. Peers MUST additionally store the full signed
-    <a href="#signedobject-registration">Registration</a> (including its <a href="#ta-proof">TrustAnchorProof</a>)
-    for every entry, so that entries can be independently re-validated when they are served to other peers during
-    delta synchronization and <a href="#reconciliation">reconciliation</a>. The full signed Registration accounts for the
-    approximately 4 kilobytes per entry assumed in the ledger size estimates.</p>
-</section>
-<section class="appendix informative">
-  <h2>Subscription-Based Credential Distribution</h2>
-
-  <p>
-    This appendix defines an optional mechanism for scoped, push-based credential
-    distribution between peers. Subscriptions allow a peer to receive updates
-    to specific verifiable credentials issued by another peer, without granting
-    access to the full identity or affecting ledger state.
-  </p>
-
-  <p>
-    Subscriptions are <strong>off-ledger</strong> and do not participate in DID
-    registration, ledger consensus, Merkle state construction, or revocation
-    semantics. They are purely a delivery mechanism for already valid,
-    cryptographically signed credentials.
-  </p>
-
-  <h3>Subscription Model</h3>
-
-  <p>
-    A subscription represents a unidirectional relationship from a
-    <em>Subject</em> to a <em>Subscriber</em>, granting the subscriber access to
-    a bounded scope of credentials for a finite duration.
-  </p>
-
-  <p>
-    The Subject retains full control over:
-  </p>
-
-  <ul>
-    <li>Which credentials are shared</li>
-    <li>The duration of the subscription</li>
-    <li>The delivery mechanism</li>
-    <li>Revocation of the subscription</li>
-  </ul>
-
-  <h3>Subscription Properties</h3>
-
-  <p>
-    A subscription is defined by the following conceptual properties:
-  </p>
-
-  <ul>
-    <li><strong>subject_did</strong> – The DID of the credential holder</li>
-    <li><strong>subscriber_did</strong> – The DID of the receiving peer</li>
-    <li><strong>scope</strong> – A bounded set of credential identifiers or claim types</li>
-    <li><strong>expires_at</strong> – Expiration timestamp of the subscription</li>
-    <li><strong>delivery_endpoint</strong> – Endpoint or channel used for push delivery</li>
-    <li><strong>signature_by_subject</strong> – Signature authorizing the subscription</li>
-  </ul>
-
-  <p>
-    The exact wire format of subscription objects is implementation-defined and
-    outside the scope of this specification.
-  </p>
-  <p>As far as authentication goes: it is recommended to use a Multibase encoded SignedObject&lt;DID&gt;.</p>
-
-  <h3>Subscription Flow</h3>
-
-  <ol>
-    <li>The Subscriber requests access to a scoped set of credentials.</li>
-    <li>The Subject evaluates the request and, if accepted, signs a subscription grant.</li>
-    <li>The Subject stores the subscription locally.</li>
-    <li>When a scoped credential is created, updated, or reissued, the Subject
-      pushes the new signed credential to the Subscriber.
-    </li>
-    <li>The Subscriber verifies the credential signature and scope independently.</li>
-  </ol>
-
-  <h3>Verification</h3>
-
-  <p>
-    Subscription-delivered credentials are verified in the same way as any other
-    SSIMPL verifiable credential:
-  </p>
-
-  <ul>
-    <li>Signature verification using the issuer’s DID key</li>
-    <li>Scope validation against the subscription grant</li>
-    <li>Expiration and revocation checks as defined by the credential type</li>
-  </ul>
-
-  <p>
-    No ledger interaction is required to validate a subscription or its delivered
-    credentials.
-  </p>
-
-  <h3>Revocation and Expiry</h3>
-
-  <p>
-    Subscriptions are revoked by the Subject by ceasing delivery of credentials
-    and optionally notifying the Subscriber. Expired subscriptions MUST NOT be
-    used to deliver new credentials.
-  </p>
-
-  <p>
-    Subscription revocation does not affect the validity of previously issued
-    credentials, which remain verifiable according to their own signatures and
-    expiry rules.
-  </p>
-
-  <h3>Security Considerations</h3>
-
-  <ul>
-    <li>Subscriptions MUST be explicitly authorized by the Subject via signature.</li>
-    <li>Subscribers MUST verify credential signatures independently.</li>
-    <li>Relay Peers MUST NOT interpret or enforce subscription semantics.</li>
-    <li>Subscriptions MUST NOT be used to infer global identity state.</li>
-  </ul>
-
-  <p>
-    Implementations SHOULD take care to minimize metadata leakage through
-    delivery endpoints and timing correlations.
-  </p>
-
+<section id="crypto-suites">
+  <h2>Crypto Suites</h2>
+  <p>A suite MUST provide <code>sign</code>/<code>verify</code>, <code>hash</code>, <code>mnemonicToSeed</code>,
+    <code>deriveKeypair</code>, <code>deriveSecret</code>, <code>encapsulate</code>/<code>decapsulate</code> and
+    <code>createPresentation</code>/<code>verifyPresentation</code>, and MUST define its encodings, key-hash length
+    and test vectors. Every DID, credential, envelope and entry names its suite.
+    Credentials MUST NOT be issued under a deprecated suite.</p>
+  <p>Every implementation MUST support the mandatory suite <code>0x01</code> of [[SSIMPL-SUITES]]. Only post-quantum
+    [=suites=] are permitted.</p>
 </section>
 </body>
 </html>

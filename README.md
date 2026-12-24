@@ -7,9 +7,10 @@ annotated HTML source file into a formatted specification document.
 
 | File | Purpose |
 |---|---|
-| `src/index.html` | **The source.** Edit this file. |
-| `index.html` | **The build output.** Generated from `src/index.html`; do not edit by hand, changes are overwritten on the next build. ||
-| `ssimpl-spec.json` | OpenAPI description of the Relay Peer API. Not part of the ReSpec build. |
+| `src/index.html` | **The source** of the normative core specification. |
+| `src/suites.html` | **The source** of the normative companion *SSIMPL Crypto Suites*. |
+| `src/guide.html` | **The source** of the informative *SSIMPL Guide*: rationale, optional mechanisms, recommendations, threat model and privacy. |
+| `index.html`, `suites.html`, `guide.html` | **The build output.** Generated from the files in `src/`; do not edit by hand, changes are overwritten on the next build. |
 | `package.json` | Declares the ReSpec dependency and the `build` script. |
 
 ## Setup
@@ -39,7 +40,7 @@ sudo chown -R $(whoami) node_modules package.json package-lock.json ~/.cache
 npm run build
 ```
 
-This runs `respec --src src/index.html --out index.html`. A successful build prints nothing. Warnings (for example broken links or unused definitions) are printed
+This runs ReSpec for all three documents in `src/`. A successful build prints nothing. Warnings (for example broken links or unused definitions) are printed
 as `[WARNING]` and should be fixed in `src/index.html`.
 
 ## Deployment
@@ -53,7 +54,7 @@ the platform does not run ReSpec; it only copies the committed files into `publi
 | Output directory | `public` |
 | Environment variable | `PUPPETEER_SKIP_DOWNLOAD=true` (skips the headless Chrome download during `npm install`) |
 
-Always run `npm run build` locally and commit the updated `index.html` before deploying.
+Always run `npm run build` locally and commit the updated `index.html`, `suites.html` and `guide.html` before deploying.
 
 ## Previewing while editing
 

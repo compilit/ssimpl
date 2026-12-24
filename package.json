@@ -3,8 +3,8 @@
   "private": true,
   "description": "SSIMPL specification, built with ReSpec",
   "scripts": {
-    "build": "respec --src src/index.html --out index.html",
-    "build:site": "mkdir -p public && cp index.html ssimpl-spec.json public/"
+    "build": "respec --src src/index.html --out index.html && respec --src src/suites.html --out suites.html && respec --src src/guide.html --out guide.html",
+    "build:site": "mkdir -p public && cp index.html suites.html guide.html public/"
   },
   "devDependencies": {
     "respec": "^37.8.1"

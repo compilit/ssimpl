@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 37.12.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+.issue-label{text-transform:initial}.warning>p:first-child{margin-top:0}.warning{border-left-style:solid;border-left-width:.5em;padding:.5em}span.warning{padding:.1em .5em .15em}.issue.closed span.issue-number{text-decoration:line-through}.issue.closed span.issue-number:after{content:" (Closed)";font-size:smaller}#issue-summary li.closed{text-decoration:line-through}#issue-summary li.closed .closed-status{font-size:smaller}.warning{border-color:#f11;border-color:var(--warning-border,#f11);background:#fbe9e9;background:var(--warning-bg,#fbe9e9);color:var(--text,black);border-style:solid;border-width:.2em}.warning-title:before{content:"⚠";float:left;margin-top:-.3em;padding-right:.3em;font-size:1.3em}li.task-list-item{list-style:none}input.task-list-item-checkbox{vertical-align:middle;margin:0 .35em .25em -1.6em}.issue a.respec-gh-label{text-transform:none;border:none;border-radius:4px;margin:0 2px;padding:5px;font-size:10px;font-weight:700;text-decoration:none;display:inline-block;position:relative;bottom:2px}
+</style>
+<style>
+dfn{cursor:pointer}.dfn-panel{z-index:35;background:#fff;background:var(--indextable-hover-bg,#fff);color:var(--text,black);min-width:300px;max-width:500px;box-shadow:0 1em 3em -.4em #0000004d,0 0 1px 1px #0000000d;box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,#0000004d), 0 0 1px 1px var(--tocsidebar-shadow,#0000000d);border-radius:2px;margin-top:.6em;padding:.5em .75em;font-family:Helvetica Neue,sans-serif;font-size:small;position:absolute}.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}.dfn-panel:not(.docked)>.caret:before,.dfn-panel:not(.docked)>.caret:after{content:"";border:10px solid #0000;border-top:0;border-bottom-color:#fff;border-bottom-color:var(--indextable-hover-bg,#fff);position:absolute;top:0}.dfn-panel:not(.docked)>.caret:before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}.dfn-panel *{margin:0}.dfn-panel b{color:var(--text,#000);margin-top:.25em;display:block}.dfn-panel ul a[href]{color:var(--text,#333)}.dfn-panel>div{display:flex}.dfn-panel a.self-link{margin-right:auto;font-weight:700}.dfn-panel .marker{text-align:center;white-space:nowrap;color:#040b1c;border-radius:.2em;margin-left:.5em;padding:.1em;font-size:90%}.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}.dfn-panel .marker.idl-block,.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}.dfn-panel a:not(:hover){border-bottom:none!important;text-decoration:none!important}.dfn-panel a[href]:hover{border-bottom-width:1px}.dfn-panel ul{padding:0}.dfn-panel li{margin-left:1em}.dfn-panel.docked{left:.5em;top:unset;max-width:calc(100vw - 2.4em);max-height:30vh;margin:0 auto;position:fixed;bottom:2em;overflow:auto}.dfn-panel .dfn-panel-lt{padding:0;list-style:none}.dfn-panel .dfn-panel-lt code{-webkit-user-select:all;user-select:all}.dfn-panel .dfn-panel-copy-btn{font:inherit;color:inherit;cursor:pointer;text-align:start;background:0 0;border:0;align-items:center;gap:.25em;padding:0;display:inline-flex}.dfn-panel .dfn-panel-copy-btn svg{box-sizing:content-box;border:1px solid color-mix(in srgb, currentColor 30%, transparent);fill:currentColor;opacity:0;border-radius:.2em;width:auto;height:.85em;padding:0 .2em;display:block}.dfn-panel .dfn-panel-lt li:hover .dfn-panel-copy-btn svg,.dfn-panel .dfn-panel-copy-btn:focus svg{opacity:1}.dfn-panel .dfn-panel-copy-btn:hover svg{background:color-mix(in srgb, currentColor 15%, transparent)}.dfn-panel .dfn-panel-copy-btn:active svg{background:color-mix(in srgb, currentColor 30%, transparent);box-shadow:inset 0 1px 2px color-mix(in srgb, currentColor 50%, transparent)}.respec-visually-hidden{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}
+</style>
+  
+  
+<title>SSIMPL Crypto Suites</title>
+
+  
+
+  
+<script src="https://www.w3.org/Tools/respec/respec-w3c" async=""></script>
+  
+<style id="respec-mainstyle">
+@keyframes pop{0%{transform:scale(1)}25%{opacity:.75;transform:scale(1.25)}to{transform:scale(1)}}a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}a.bibref{text-decoration:none}.respec-offending-element:target{animation:.25s ease-in-out pop}.respec-offending-element,a[href].respec-offending-element{-webkit-text-decoration:underline wavy red;text-decoration:underline wavy red}@supports not ((-webkit-text-decoration:red wavy underline) or (text-decoration:red wavy underline)){.respec-offending-element:not(pre){display:inline-block}.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}}#references :target{background:#eaf3ff;animation:.4s ease-in-out pop}@media (prefers-color-scheme:dark){#references :target{background:#eaf3ff26}}body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:#eaf3ff26}cite .bibref{font-style:italic}a[href].orcid{padding-left:4px;padding-right:4px}a[href].orcid>svg{margin-bottom:-2px}ul.tof,ol.tof{list-style:none}.caption{margin-top:.5em;font-style:italic}#issue-summary>ul{column-count:2}#issue-summary li{list-style:none}details.respec-tests-details{vertical-align:top;margin-left:1em;display:inline-block}details.respec-tests-details>*{padding-right:2em}details.respec-tests-details[open]{z-index:999999;background-color:#fff;border:thin solid #cad3e2;border-radius:.3em;padding-bottom:.5em;position:absolute}details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;margin-bottom:1em;padding-left:1em;line-height:2em}details.respec-tests-details>ul{width:100%;margin-top:-.3em}details.respec-tests-details>li{padding-left:1em}.self-link:hover{opacity:1;background-color:#0000;text-decoration:none}aside.example .marker>a.self-link{color:inherit}.header-wrapper{align-items:baseline;display:flex}:is(h2,h3,h4,h5,h6):not(:where(#toc>h2,#abstract>h2,#sotd>h2,.head>h2)):has(+a.self-link){position:relative;left:-.5em}:is(h2,h3,h4,h5,h6):not(:where(#toc h2))+a.self-link{color:inherit;opacity:.8;order:-1;font-size:1rem;text-decoration:none;position:relative;left:-1.1em}:is(h2,h3,h4,h5,h6)+a.self-link:before{content:"§"}:is(h2,h3)+a.self-link{top:-.2em}:is(h2,h3)+a.self-link:before{color:var(--heading-text)}@media (max-width:767px){dd{margin-left:0}}#back-to-top{text-align:end}#back-to-top a{box-sizing:border-box;text-align:center;padding-block:.5em;padding-inline:1em;min-width:44px;min-height:44px;padding-block:max(.5em,22px - .5lh);text-decoration:none;display:inline-block}@media print{.removeOnSave,#back-to-top{display:none}}head:not(:has(meta[name=color-scheme][content~=dark]))+body{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=light]:checked){--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=dark]:checked){--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}
+</style>
+<style>
+.hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}head:not(:has(meta[name=color-scheme][content~=dark]))+body .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}body:has(input[name=color-scheme][value=light]:checked) .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}@media (prefers-color-scheme:dark){.hljs{--base:#282c34;--mono-1:#abb2bf;--mono-2:#818896;--mono-3:#5c6370;--hue-1:#56b6c2;--hue-2:#61aeee;--hue-3:#c678dd;--hue-4:#98c379;--hue-5:#e06c75;--hue-5-2:#be5046;--hue-6:#d19a66;--hue-6-2:#e6c07b}}body:has(input[name=color-scheme][value=dark]:checked) .hljs{--base:#282c34;--mono-1:#abb2bf;--mono-2:#818896;--mono-3:#5c6370;--hue-1:#56b6c2;--hue-2:#61aeee;--hue-3:#c678dd;--hue-4:#98c379;--hue-5:#e06c75;--hue-5-2:#be5046;--hue-6:#d19a66;--hue-6-2:#e6c07b}.hljs{color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa);padding:.5em;display:block;overflow-x:auto}.hljs-comment,.hljs-quote{color:var(--mono-3,#717277);font-style:italic}.hljs-doctag,.hljs-keyword,.hljs-formula{color:var(--hue-3,#a626a4)}.hljs-section,.hljs-name,.hljs-selector-tag,.hljs-deletion,.hljs-subst{color:var(--hue-5,#ca4706);font-weight:700}.hljs-literal{color:var(--hue-1,#0b76c5)}.hljs-string,.hljs-regexp,.hljs-addition,.hljs-attribute,.hljs-meta-string{color:var(--hue-4,#42803c)}.hljs-built_in,.hljs-class .hljs-title{color:var(--hue-6-2,#9a6a01)}.hljs-attr,.hljs-variable,.hljs-template-variable,.hljs-type,.hljs-selector-class,.hljs-selector-attr,.hljs-selector-pseudo,.hljs-number{color:var(--hue-6,#986801)}.hljs-symbol,.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-title{color:var(--hue-2,#336ae3)}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.hljs-link{text-decoration:underline}
+</style>
+<style>
+var:hover{cursor:pointer;text-decoration:underline}var.respec-hl{color:var(--color,#000);background-color:var(--bg-color);box-shadow:0 0 0px 2px var(--bg-color)}@media (prefers-color-scheme:dark){var.respec-hl{filter:saturate(.9)brightness(.9)}}var.respec-hl-c1{--bg-color:#f4d200}var.respec-hl-c2{--bg-color:#ff87a2}var.respec-hl-c3{--bg-color:#96e885}var.respec-hl-c4{--bg-color:#3eeed2}var.respec-hl-c5{--bg-color:#eacfb6}var.respec-hl-c6{--bg-color:#82ddff}var.respec-hl-c7{--bg-color:#ffbcf2}@media print{var.respec-hl{color:#000;box-shadow:unset;background:0 0}}
+</style>
+<style>
+var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opacity:0;pointer-events:none;transition:opacity .4s;position:absolute;top:-6px;left:50%}var[data-type]:before{content:"";border:6px solid #0000;border-top:4px solid #222;border-bottom-width:0;transform:translate(-50%)}var[data-type]:after{content:attr(data-type);text-align:center;color:#daca88;text-indent:0;background:#222;border-radius:3px;padding:6px;font-family:Dank Mono,Fira Code,monospace;font-style:normal;font-weight:400;transform:translate(-50%)translateY(-100%)}var[data-type]:hover:after,var[data-type]:hover:before{opacity:1}
+</style>
+<style>
+
+    pre.vector {
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      padding: 0.8em 1em;
+      overflow-x: auto;
+      font-size: 0.85em;
+    }
+  
+</style>
+
+<meta name="color-scheme" content="light">
+<meta name="description" content="This document defines the cryptographic suites of SSIMPL: the registry of suite identifiers, the mandatory
+    post-quantum suite that every implementation supports, the rules for adding and retiring suites, and test
+    vectors. The SSIMPL core specification [SSIMPL] is algorithm-neutral and refers to this document for every
+    concrete algorithm.">
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "unofficial",
+  "shortName": "ssimpl-suites",
+  "editors": [
+    {
+      "name": "Bastiën G.A. Bonsel",
+      "url": "https://compilit.com"
+    }
+  ],
+  "github": "https://github.com/compilit/ssimpl",
+  "edDraftURI": "https://github.com/compilit/ssimpl/",
+  "additionalCopyrightHolders": "Bastiën G.A. Bonsel",
+  "latestVersion": null,
+  "localBiblio": {
+    "SSIMPL": {
+      "title": "SSIMPL Specification",
+      "href": "./index.html",
+      "id": "ssimpl"
+    },
+    "BIP39": {
+      "title": "BIP39: Mnemonic code for generating deterministic keys",
+      "href": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
+      "id": "bip39"
+    },
+    "FIPS180-4": {
+      "title": "FIPS 180-4: Secure Hash Standard (SHS)",
+      "href": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "id": "fips180-4"
+    },
+    "FIPS203": {
+      "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "href": "https://csrc.nist.gov/pubs/fips/203/final",
+      "id": "fips203"
+    },
+    "FIPS204": {
+      "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+      "href": "https://csrc.nist.gov/pubs/fips/204/final",
+      "id": "fips204"
+    },
+    "RFC2104": {
+      "title": "HMAC: Keyed-Hashing for Message Authentication",
+      "href": "https://www.rfc-editor.org/rfc/rfc2104",
+      "id": "rfc2104"
+    },
+    "RFC5869": {
+      "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "href": "https://www.rfc-editor.org/rfc/rfc5869",
+      "id": "rfc5869"
+    },
+    "RFC7696": {
+      "title": "Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms",
+      "href": "https://www.rfc-editor.org/rfc/rfc7696",
+      "id": "rfc7696"
+    },
+    "RFC9162": {
+      "title": "Certificate Transparency Version 2.0",
+      "href": "https://www.rfc-editor.org/rfc/rfc9162",
+      "id": "rfc9162"
+    },
+    "Multibase": {
+      "title": "The Multibase Data Format",
+      "href": "https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html",
+      "id": "multibase"
+    }
+  },
+  "publishISODate": "2026-12-24T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 24 December 2026"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD">
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
+
+<body class="h-entry darkmode"><div class="head">
+    
+    <h1 id="title" class="title">SSIMPL Crypto Suites</h1> 
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-24">24 December 2026</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        
+        <dt>Latest published version:</dt><dd>
+                  none
+                </dd>
+        <dt>Latest editor's draft:</dt><dd><a href="https://github.com/compilit/ssimpl/">https://github.com/compilit/ssimpl/</a></dd>
+        <dt>History:</dt><dd>
+                        <a href="https://github.com/compilit/ssimpl/commits/">Commit history</a>
+                      </dd>
+        
+        
+        
+        
+        
+        <dt>
+                  Editor:
+                </dt><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://compilit.com">Bastiën G.A. Bonsel</a>
+  </dd>
+        
+        
+        <dt>Feedback:</dt><dd>
+        <a href="https://github.com/compilit/ssimpl/">GitHub compilit/ssimpl</a>
+        (<a href="https://github.com/compilit/ssimpl/pulls/">pull requests</a>,
+        <a href="https://github.com/compilit/ssimpl/issues/new/choose">new issue</a>,
+        <a href="https://github.com/compilit/ssimpl/issues/">open issues</a>)
+      </dd>
+        
+        
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">
+      Copyright ©
+      2026
+      the document editors/authors.
+      Text is available under the
+              <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International Public License</a>; additional terms may apply.
+    </p>
+    <hr title="Separator for header">
+  </div>
+<section id="abstract" class="introductory"><h2>Abstract</h2>
+  <p>
+    This document defines the cryptographic suites of SSIMPL: the registry of suite identifiers, the mandatory
+    post-quantum suite that every implementation supports, the rules for adding and retiring suites, and test
+    vectors. The SSIMPL core specification [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl" title="SSIMPL Specification">SSIMPL</a></cite>] is algorithm-neutral and refers to this document for every
+    concrete algorithm.
+  </p>
+</section>
+
+<section id="sotd" class="introductory"><h2>Status of This Document</h2><p>
+      This document is a draft of a potential specification. It has no official
+      standing of any kind and does not represent the support or consensus of
+      any standards organization.
+    </p>
+  <p>This document is an independent Editor’s Draft published by the SSIMPL project, as a companion to the SSIMPL
+    specification. It is not affiliated with, endorsed by, or produced by the W3C or any standards organization.</p>
+  <p>This draft may change at any time. No implementations exist yet. Test vectors that require an ML-DSA or ML-KEM
+    implementation are not yet included and are marked as such.</p>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#introduction"><bdi class="secno">2. </bdi>Introduction</a></li><li class="tocline"><a class="tocxref" href="#registry"><bdi class="secno">3. </bdi>Suite Registry</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#statuses"><bdi class="secno">3.1 </bdi>Statuses</a></li></ol></li><li class="tocline"><a class="tocxref" href="#mandatory-suite"><bdi class="secno">4. </bdi>Mandatory Suite <code>SSIMPL-PQ-1</code> (<code>0x01</code>)</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#encoding"><bdi class="secno">4.1 </bdi>Encoding</a></li><li class="tocline"><a class="tocxref" href="#hash"><bdi class="secno">4.2 </bdi>Hash and Derived Values</a></li><li class="tocline"><a class="tocxref" href="#signatures"><bdi class="secno">4.3 </bdi>Signatures</a></li><li class="tocline"><a class="tocxref" href="#derivation"><bdi class="secno">4.4 </bdi>Mnemonic and Derivation</a></li><li class="tocline"><a class="tocxref" href="#merkle"><bdi class="secno">4.5 </bdi>Merkle Trees and Roots</a></li><li class="tocline"><a class="tocxref" href="#kem"><bdi class="secno">4.6 </bdi>Key Exchange</a></li><li class="tocline"><a class="tocxref" href="#presentation"><bdi class="secno">4.7 </bdi>Presentations</a></li><li class="tocline"><a class="tocxref" href="#parameters"><bdi class="secno">4.8 </bdi>Parameters and Sizes</a></li></ol></li><li class="tocline"><a class="tocxref" href="#adding-and-retiring"><bdi class="secno">5. </bdi>Rules for Adding and Retiring Suites</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#adding"><bdi class="secno">5.1 </bdi>Adding a Suite</a></li><li class="tocline"><a class="tocxref" href="#retiring"><bdi class="secno">5.2 </bdi>Deprecating and Retiring a Suite</a></li></ol></li><li class="tocline"><a class="tocxref" href="#test-vectors"><bdi class="secno">6. </bdi>Test Vectors for <code>SSIMPL-PQ-1</code></a><ol class="toc"><li class="tocline"><a class="tocxref" href="#tv-derivation"><bdi class="secno">6.1 </bdi>Mnemonic and Derivation</a></li><li class="tocline"><a class="tocxref" href="#tv-revocation"><bdi class="secno">6.2 </bdi>Revocation Secret and Commitment</a></li><li class="tocline"><a class="tocxref" href="#tv-claims"><bdi class="secno">6.3 </bdi>Claim Digest</a></li><li class="tocline"><a class="tocxref" href="#tv-merkle"><bdi class="secno">6.4 </bdi>Merkle Tree and Subnetwork Roots</a></li><li class="tocline"><a class="tocxref" href="#tv-pending"><bdi class="secno">6.5 </bdi>Pending</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li></ol></li></ol></nav>
+
+<section id="conformance"><div class="header-wrapper"><h2 id="x1-conformance"><bdi class="secno">1. </bdi>Conformance</h2><a class="self-link" href="#conformance" aria-label="Permalink for Section 1."></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
+        The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, <em class="rfc2119">MUST NOT</em>, and <em class="rfc2119">SHOULD</em> in this document
+        are to be interpreted as described in
+        <a href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">RFC8174</a></cite>]
+        when, and only when, they appear in all
+        capitals, as shown here.
+      </p></section>
+
+<section id="introduction"><div class="header-wrapper"><h2 id="x2-introduction"><bdi class="secno">2. </bdi>Introduction</h2><a class="self-link" href="#introduction" aria-label="Permalink for Section 2."></a></div>
+  
+  <p>A <dfn id="dfn-suite" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">suite</dfn> is a complete, named set of algorithms that implements the operations listed in the suite
+    interface of [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl" title="SSIMPL Specification">SSIMPL</a></cite>]. Separating suites from the core lets the core stay unchanged when algorithms change, in
+    line with the guidance of [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7696" title="Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms">RFC7696</a></cite>]: algorithms are replaceable, and exactly one suite is mandatory to
+    implement, so that every pair of conforming implementations can interoperate.</p>
+  <p>SSIMPL is post-quantum only. This document defines no pre-quantum suite and will not register one.</p>
+</section>
+
+<section id="registry"><div class="header-wrapper"><h2 id="x3-suite-registry"><bdi class="secno">3. </bdi>Suite Registry</h2><a class="self-link" href="#registry" aria-label="Permalink for Section 3."></a></div>
+  
+  <table class="simple">
+    <thead>
+    <tr><th>Identifier</th><th>Name</th><th>Status</th><th>Definition</th></tr>
+    </thead>
+    <tbody>
+    <tr><td><code>0x00</code></td><td>–</td><td>Reserved</td><td>–</td></tr>
+    <tr><td><code>0x01</code></td><td><code>SSIMPL-PQ-1</code></td><td>Mandatory</td><td><a href="#mandatory-suite" class="sec-ref"><bdi class="secno">4. </bdi>Mandatory Suite <code>SSIMPL-PQ-1</code> (<code>0x01</code>)</a></td></tr>
+    <tr><td><code>0x02</code>–<code>0xFE</code></td><td>–</td><td>Unassigned</td><td>–</td></tr>
+    <tr><td><code>0xFF</code></td><td>–</td><td>Reserved for a future extension of the identifier space</td><td>–</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <section id="statuses"><div class="header-wrapper"><h3 id="x3-1-statuses"><bdi class="secno">3.1 </bdi>Statuses</h3><a class="self-link" href="#statuses" aria-label="Permalink for Section 3.1"></a></div>
+    
+    <dl>
+      <dt><dfn id="dfn-mandatory" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Mandatory</dfn></dt>
+      <dd>Every conforming implementation <em class="rfc2119">MUST</em> support the suite. Exactly one suite has this status.</dd>
+      <dt><dfn id="dfn-active" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Active</dfn></dt>
+      <dd>The suite <em class="rfc2119">MAY</em> be used for new credentials. Implementations <em class="rfc2119">MAY</em> support it.</dd>
+      <dt><dfn id="dfn-deprecated" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Deprecated</dfn></dt>
+      <dd>The suite <em class="rfc2119">MUST NOT</em> be used for new credentials or new ledger entries. Existing credentials and entries remain
+        verifiable until they expire.
+      </dd>
+      <dt><dfn id="dfn-broken" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Broken</dfn></dt>
+      <dd>A practical attack is known. Verifiers <em class="rfc2119">MUST</em> reject everything under the suite immediately, regardless of
+        expiry.
+      </dd>
+      <dt><dfn id="dfn-retired" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Retired</dfn></dt>
+      <dd>No unexpired credential or entry under the suite can exist any longer. Implementations <em class="rfc2119">MAY</em> remove support.
+      </dd>
+    </dl>
+    <p>A suite moves only forward through these statuses, and the identifier of a retired suite is never reused. The
+      statuses are <a data-link-type="dfn|abstract-op|event" href="#dfn-mandatory" class="internalDFN" id="ref-for-dfn-mandatory-1">mandatory</a>, <a data-link-type="dfn|abstract-op|event" href="#dfn-active" class="internalDFN" id="ref-for-dfn-active-1">active</a>, <a data-link-type="dfn|abstract-op|event" href="#dfn-deprecated" class="internalDFN" id="ref-for-dfn-deprecated-1">deprecated</a>, <a data-link-type="dfn|abstract-op|event" href="#dfn-broken" class="internalDFN" id="ref-for-dfn-broken-1">broken</a> and <a data-link-type="dfn|abstract-op|event" href="#dfn-retired" class="internalDFN" id="ref-for-dfn-retired-1">retired</a>.</p>
+  </section>
+</section>
+
+<section id="mandatory-suite"><div class="header-wrapper"><h2 id="x4-mandatory-suite-ssimpl-pq-1-0x01"><bdi class="secno">4. </bdi>Mandatory Suite <code>SSIMPL-PQ-1</code> (<code>0x01</code>)</h2><a class="self-link" href="#mandatory-suite" aria-label="Permalink for Section 4."></a></div>
+  
+  <p>This <a data-link-type="dfn|abstract-op|event" href="#dfn-suite" class="internalDFN" id="ref-for-dfn-suite-1">suite</a> provides NIST security category 5 throughout.</p>
+  <table class="simple">
+    <thead>
+    <tr><th>Interface operation</th><th>Algorithm</th></tr>
+    </thead>
+    <tbody>
+    <tr><td><code>hash</code></td><td>SHA-256 [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips180-4" title="FIPS 180-4: Secure Hash Standard (SHS)">FIPS180-4</a></cite>]</td></tr>
+    <tr><td><code>sign</code>, <code>verify</code></td><td>ML-DSA-87 [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips204" title="FIPS 204: Module-Lattice-Based Digital Signature Standard">FIPS204</a></cite>], pure (not pre-hash) variant, with
+      context strings
+    </td></tr>
+    <tr><td><code>mnemonicToSeed</code></td><td>[<cite><a class="bibref" data-link-type="biblio" href="#bib-bip39" title="BIP39: Mnemonic code for generating deterministic keys">BIP39</a></cite>], 256 bits of entropy (24 words)</td></tr>
+    <tr><td><code>deriveKeypair</code>, <code>deriveSecret</code></td><td>Hardened HMAC-SHA512 derivation
+      [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2104" title="HMAC: Keyed-Hashing for Message Authentication">RFC2104</a></cite>]
+    </td></tr>
+    <tr><td><code>encapsulate</code>, <code>decapsulate</code></td><td>ML-KEM-1024 [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips203" title="FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard">FIPS203</a></cite>], with HKDF-SHA-256
+      [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc5869" title="HMAC-based Extract-and-Expand Key Derivation Function (HKDF)">RFC5869</a></cite>]
+    </td></tr>
+    <tr><td><code>createPresentation</code>, <code>verifyPresentation</code></td><td>Holder signature over the
+      challenge (see <a href="#presentation" class="sec-ref"><bdi class="secno">4.7 </bdi>Presentations</a>)
+    </td></tr>
+    <tr><td><code>blindIssue</code></td><td>Not supported</td></tr>
+    </tbody>
+  </table>
+
+  <section id="encoding"><div class="header-wrapper"><h3 id="x4-1-encoding"><bdi class="secno">4.1 </bdi>Encoding</h3><a class="self-link" href="#encoding" aria-label="Permalink for Section 4.1"></a></div>
+    
+    <ul>
+      <li>All binary values in canonical serializations are Multibase-encoded [<cite><a class="bibref" data-link-type="biblio" href="#bib-multibase" title="The Multibase Data Format">Multibase</a></cite>] in <code>base58btc</code>
+        (prefix <code>z</code>).
+      </li>
+      <li>Integers inside hash inputs are encoded as unsigned big-endian integers of the stated width.</li>
+      <li>Public keys, signatures, encapsulation keys and ciphertexts use the byte encodings of [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips204" title="FIPS 204: Module-Lattice-Based Digital Signature Standard">FIPS204</a></cite>] and
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips203" title="FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard">FIPS203</a></cite>].
+      </li>
+    </ul>
+  </section>
+
+  <section id="hash"><div class="header-wrapper"><h3 id="x4-2-hash-and-derived-values"><bdi class="secno">4.2 </bdi>Hash and Derived Values</h3><a class="self-link" href="#hash" aria-label="Permalink for Section 4.2"></a></div>
+    
+    <table class="simple">
+      <thead>
+      <tr><th>Value</th><th>Definition</th><th>Length</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>Key-hash</td><td><code>SHA-256( publicKey )</code></td><td>32 bytes</td></tr>
+      <tr><td>Revocation commitment</td><td><code>SHA-256( r )</code></td><td>32 bytes</td></tr>
+      <tr><td>Claim digest</td><td><code>SHA-256( canonical JSON array [ salt, claimName, claimValue ] )</code>, with
+        <code>salt</code> Multibase-encoded and at least 16 random bytes
+      </td><td>32 bytes</td></tr>
+      <tr><td>Signature-envelope <code>message</code></td><td><code>SHA-256( canonical serialization of the signed data
+        )</code></td><td>32 bytes</td></tr>
+      </tbody>
+    </table>
+    <p>The key-hash length <code>L</code> of this suite is 32, so a <code>did:ssimpl</code> payload is 38 bytes.</p>
+  </section>
+
+  <section id="signatures"><div class="header-wrapper"><h3 id="x4-3-signatures"><bdi class="secno">4.3 </bdi>Signatures</h3><a class="self-link" href="#signatures" aria-label="Permalink for Section 4.3"></a></div>
+    
+    <p>Signatures use ML-DSA-87 as specified in [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips204" title="FIPS 204: Module-Lattice-Based Digital Signature Standard">FIPS204</a></cite>], in its pure form, signing the 32-byte envelope
+      <code>message</code>. Signers <em class="rfc2119">SHOULD</em> use the hedged (randomized) signing mode; verification does not depend on
+      the mode. Every signature uses a context string that names the kind of object signed, so that a signature for
+      one kind of object can never be valid for another:</p>
+    <table class="simple">
+      <thead>
+      <tr><th>Signed object</th><th>Context string (ASCII)</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>Credential</td><td><code>ssimpl-v1:credential</code></td></tr>
+      <tr><td>Attestation Signer Certificate</td><td><code>ssimpl-v1:asc</code></td></tr>
+      <tr><td>CSCA entry and CSCA link entry</td><td><code>ssimpl-v1:csca</code></td></tr>
+      <tr><td>Domain declaration</td><td><code>ssimpl-v1:domain</code></td></tr>
+      <tr><td>Master list</td><td><code>ssimpl-v1:masterlist</code></td></tr>
+      <tr><td>AS revocation</td><td><code>ssimpl-v1:as-revocation</code></td></tr>
+      <tr><td>Presentation</td><td><code>ssimpl-v1:presentation</code></td></tr>
+      <tr><td>Succession statement</td><td><code>ssimpl-v1:succession</code></td></tr>
+      <tr><td>Proof of possession at issuance</td><td><code>ssimpl-v1:possession</code></td></tr>
+      </tbody>
+    </table>
+    <p>Public keys are 2,592 bytes and signatures 4,627 bytes.</p>
+  </section>
+
+  <section id="derivation"><div class="header-wrapper"><h3 id="x4-4-mnemonic-and-derivation"><bdi class="secno">4.4 </bdi>Mnemonic and Derivation</h3><a class="self-link" href="#derivation" aria-label="Permalink for Section 4.4"></a></div>
+    
+    <ol>
+      <li><strong>Mnemonic:</strong> a [<cite><a class="bibref" data-link-type="biblio" href="#bib-bip39" title="BIP39: Mnemonic code for generating deterministic keys">BIP39</a></cite>] mnemonic of 24 words from the English word list, encoding 256 bits of
+        entropy.
+      </li>
+      <li><strong>Seed:</strong> <code>seed = PBKDF2-HMAC-SHA512( mnemonic, "mnemonic" || passphrase, 2048 iterations,
+        64 bytes )</code>, as in [<cite><a class="bibref" data-link-type="biblio" href="#bib-bip39" title="BIP39: Mnemonic code for generating deterministic keys">BIP39</a></cite>]. The passphrase is optional and empty by default.
+      </li>
+      <li><strong>Master node:</strong> <code>I = HMAC-SHA512( key = "SSIMPL seed", data = seed )</code>;
+        <code>k<sub>m</sub> = I[0..31]</code>, <code>c<sub>m</sub> = I[32..63]</code>.
+      </li>
+      <li><strong>Hardened child:</strong> for index <code>i</code>,
+        <code>I = HMAC-SHA512( key = c, data = 0x00 || k || uint32( i + 2<sup>31</sup> ) )</code>; the child is
+        <code>( I[0..31], I[32..63] )</code>. Only hardened children exist in SSIMPL.
+      </li>
+      <li><strong>Path:</strong> <code>[purpose, index]</code> as defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl" title="SSIMPL Specification">SSIMPL</a></cite>], applied from the master node.
+      </li>
+      <li><strong><code>deriveKeypair</code>:</strong> the 32-byte key <code>k</code> of the path is the seed
+        <code>ξ</code> of <code>ML-DSA.KeyGen_internal</code> [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips204" title="FIPS 204: Module-Lattice-Based Digital Signature Standard">FIPS204</a></cite>].
+      </li>
+      <li><strong><code>deriveSecret</code>:</strong> <code>r = SHA-256( "ssimpl-v1:revocation-secret" || k )</code>.
+      </li>
+    </ol>
+    <p>Revocation secrets of delegates are not derived. A delegate generates 32 bytes with a cryptographically secure
+      random generator.</p>
+  </section>
+
+  <section id="merkle"><div class="header-wrapper"><h3 id="x4-5-merkle-trees-and-roots"><bdi class="secno">4.5 </bdi>Merkle Trees and Roots</h3><a class="self-link" href="#merkle" aria-label="Permalink for Section 4.5"></a></div>
+    
+    <p>Merkle trees use the Merkle Tree Hash of [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc9162" title="Certificate Transparency Version 2.0">RFC9162</a></cite>], with SHA-256 and domain separation between leaves and
+      nodes:</p>
+    <pre class="nohighlight">leafHash(entry)  = SHA-256( 0x00 || canonical serialization of entry )
+nodeHash(l, r)   = SHA-256( 0x01 || l || r )
+MTH({})          = SHA-256( "" )
+MTH({d0})        = leafHash(d0)
+MTH(D[n]), n &gt; 1 = nodeHash( MTH(D[0:k]), MTH(D[k:n]) ), k = largest power of two smaller than n</pre>
+    <p>Leaves are sorted by lookup key before the tree is built. Roots commit to their position and size:</p>
+    <pre class="nohighlight">subnetworkRoot = SHA-256( 0x02 || uint16(subnetwork) || uint64(entryCount) || MTH )
+trustRoot      = SHA-256( 0x03 || uint64(entryCount) || MTH )</pre>
+    <p>Roots commit to the subnetwork number and the entry count, so that every peer can verify both.</p>
+  </section>
+
+  <section id="kem"><div class="header-wrapper"><h3 id="x4-6-key-exchange"><bdi class="secno">4.6 </bdi>Key Exchange</h3><a class="self-link" href="#kem" aria-label="Permalink for Section 4.6"></a></div>
+    
+    <p>Key exchange between peers uses ML-KEM-1024 [<cite><a class="bibref" data-link-type="biblio" href="#bib-fips203" title="FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard">FIPS203</a></cite>]. The 32-byte shared secret is never used directly:
+      keys are derived with HKDF-SHA-256 [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc5869" title="HMAC-based Extract-and-Expand Key Derivation Function (HKDF)">RFC5869</a></cite>], with an empty salt and an <code>info</code> string starting with
+      <code>ssimpl-v1:kem:</code> followed by the application's purpose. Encapsulation keys and ciphertexts are each
+      1,568 bytes.</p>
+  </section>
+
+  <section id="presentation"><div class="header-wrapper"><h3 id="x4-7-presentations"><bdi class="secno">4.7 </bdi>Presentations</h3><a class="self-link" href="#presentation" aria-label="Permalink for Section 4.7"></a></div>
+    
+    <p>A presentation under this suite is the object:</p>
+    <pre class="nohighlight">{
+  "challenge":   { "nonce": …, "audience": …, "country": …, "time": … },   // chosen by the verifier
+  "credentials": [ … ],                                      // complete credentials
+  "disclosures": [ [ salt, claimName, claimValue ], … ],     // only the revealed claims
+  "trust": {                                                // optional trust bundle
+    "csca":      …,                                          // the holder's CSCA entry
+    "domain":    …,                                          // the current domain declaration
+    "ascs":      [ … ],                                      // ASCs of the credentials
+    "staples":   [ … ]                                       // non-membership proofs: commitments and AS revocations
+  },
+  "holder":      signature envelope over all fields above
+}</pre>
+    <p>The holder signs with the key named by the credentials' subject, using the context string
+      <code>ssimpl-v1:presentation</code>, and includes its public key in the envelope. For a DID-bound credential, the
+      verifier checks that <code>SHA-256(publicKey)</code> equals the DID's key-hash; for an anonymous credential, that
+      it equals the credential's subject. The verifier <em class="rfc2119">MUST</em> reject a presentation whose challenge it did not issue, or
+      whose time lies outside its accepted window.</p>
+    <p>Presentations under this suite are linkable to the presented credentials.</p>
+  </section>
+
+  <section id="parameters"><div class="header-wrapper"><h3 id="x4-8-parameters-and-sizes"><bdi class="secno">4.8 </bdi>Parameters and Sizes</h3><a class="self-link" href="#parameters" aria-label="Permalink for Section 4.8"></a></div>
+    
+    <table class="simple">
+      <thead>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><code>SUBNETWORK_CAPACITY</code></td><td>262,144 revocations (2<sup>18</sup>), about 1.25 GB: a guideline
+        for choosing <code>SUBNETWORK_SIZE</code>, not a protocol threshold
+      </td></tr>
+      <tr><td>Revocation (Revocable credential and secret)</td><td>about 4.8 KB</td></tr>
+      <tr><td>Anonymous credential</td><td>about 4.8 KB</td></tr>
+      <tr><td>Identity credential, excluding claims</td><td>about 4.8 KB</td></tr>
+      <tr><td>Attestation Signer Certificate</td><td>about 7.3 KB</td></tr>
+      <tr><td>JWT algorithm identifier</td><td><code>ML-DSA-87</code></td></tr>
+      </tbody>
+    </table>
+    <div class="note" role="note" id="issue-container-generatedID"><div class="note-title marker" id="h-note"><span>Note</span></div><p class="">Sizes are approximate and include canonical serialization and base58btc overhead.</p></div>
+  </section>
+</section>
+
+<section id="adding-and-retiring"><div class="header-wrapper"><h2 id="x5-rules-for-adding-and-retiring-suites"><bdi class="secno">5. </bdi>Rules for Adding and Retiring Suites</h2><a class="self-link" href="#adding-and-retiring" aria-label="Permalink for Section 5."></a></div>
+  
+
+  <section id="adding"><div class="header-wrapper"><h3 id="x5-1-adding-a-suite"><bdi class="secno">5.1 </bdi>Adding a Suite</h3><a class="self-link" href="#adding" aria-label="Permalink for Section 5.1"></a></div>
+    
+    <p>A new suite <em class="rfc2119">MUST</em>:</p>
+    <ul>
+      <li>be post-quantum in every operation;</li>
+      <li>use only algorithms standardized by a recognized standards body;</li>
+      <li>implement every mandatory operation of the suite interface of [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl" title="SSIMPL Specification">SSIMPL</a></cite>];</li>
+      <li>define its encodings, key-hash length, context strings, <code>SUBNETWORK_CAPACITY</code> and sizes;</li>
+      <li>include complete test vectors for every operation;</li>
+      <li>receive the lowest unassigned identifier.</li>
+    </ul>
+    <p>A new suite enters the registry as <a data-link-type="dfn|abstract-op|event" href="#dfn-active" class="internalDFN" id="ref-for-dfn-active-2">active</a>. Changing the <a data-link-type="dfn|abstract-op|event" href="#dfn-mandatory" class="internalDFN" id="ref-for-dfn-mandatory-2">mandatory</a> suite requires a new version of this
+      document, and the previous mandatory suite remains supported until it is <a data-link-type="dfn|abstract-op|event" href="#dfn-retired" class="internalDFN" id="ref-for-dfn-retired-2">retired</a>.</p>
+  </section>
+
+  <section id="retiring"><div class="header-wrapper"><h3 id="x5-2-deprecating-and-retiring-a-suite"><bdi class="secno">5.2 </bdi>Deprecating and Retiring a Suite</h3><a class="self-link" href="#retiring" aria-label="Permalink for Section 5.2"></a></div>
+    
+    <ul>
+      <li>A suite is <a data-link-type="dfn|abstract-op|event" href="#dfn-deprecated" class="internalDFN" id="ref-for-dfn-deprecated-2">deprecated</a> from a stated date. From then on, issuers <em class="rfc2119">MUST NOT</em> issue credentials under it.</li>
+      <li>A deprecated suite becomes <a data-link-type="dfn|abstract-op|event" href="#dfn-retired" class="internalDFN" id="ref-for-dfn-retired-3">retired</a> once the longest <code>hardLimit</code> of any credential issued
+        under it before deprecation has passed. Because every credential expires, no conversion is ever needed.
+      </li>
+      <li>If a practical attack becomes known, the suite is declared <a data-link-type="dfn|abstract-op|event" href="#dfn-broken" class="internalDFN" id="ref-for-dfn-broken-2">broken</a> with immediate effect.</li>
+    </ul>
+  </section>
+</section>
+
+<section id="test-vectors"><div class="header-wrapper"><h2 id="x6-test-vectors-for-ssimpl-pq-1"><bdi class="secno">6. </bdi>Test Vectors for <code>SSIMPL-PQ-1</code></h2><a class="self-link" href="#test-vectors" aria-label="Permalink for Section 6."></a></div>
+  
+  <p>All values are hexadecimal unless stated otherwise. Vectors that depend on ML-DSA-87 or ML-KEM-1024 output are
+    not yet included; they will be generated with a reference implementation.</p>
+
+  <section id="tv-derivation"><div class="header-wrapper"><h3 id="x6-1-mnemonic-and-derivation"><bdi class="secno">6.1 </bdi>Mnemonic and Derivation</h3><a class="self-link" href="#tv-derivation" aria-label="Permalink for Section 6.1"></a></div>
+    
+    <pre class="vector" aria-busy="false"><code class="hljs">mnemonic        abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon
+                abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art
+passphrase      (empty)
+seed            408b285c123836004f4b8842c89324c1f01382450c0d439af345ba7fc49acf70
+                5489c6fc77dbd4e3dc1dd8cc6bc9f043db8ada1e243c4a0eafb290d399480840
+k_m             e1ed64af48f0f9422a20139241848f3b4a1e800ab711f38c7006abc9f0166779
+c_m             c289fbb79c1973cb22182e135677e5cf4a34e0ed4bb5312948ddd87642fe2c30
+ξ  [0, 0]       c1437f9a8fff84393a87f12e5bf937c034079f81ff79a88d9d877d0bf5dde8aa   (first DID key)
+ξ  [1, 0]       ead2cd4c3c4ee902154ce44ae665421c127f96e185a89dce902b1c2ddd4ba83b   (first anonymous key)
+k  [2, 0]       8d842768a11d3cf658d6653243a17da2c1a0db2ed25e3a90aaf079d72beb11f0</code></pre>
+    <div class="issue" id="issue-container-number-1"><div class="issue-title marker" id="h-issue"><span>Issue 1</span></div><p class="">To add: ML-DSA-87 public keys for <code>ξ [0, 0]</code> and <code>ξ [1, 0]</code>, their
+      key-hashes, and the resulting <code>did:ssimpl</code> for country <code>NLD</code>, subnetwork 2.</p></div>
+  </section>
+
+  <section id="tv-revocation"><div class="header-wrapper"><h3 id="x6-2-revocation-secret-and-commitment"><bdi class="secno">6.2 </bdi>Revocation Secret and Commitment</h3><a class="self-link" href="#tv-revocation" aria-label="Permalink for Section 6.2"></a></div>
+    
+    <pre class="vector" aria-busy="false"><code class="hljs">r                    7b851cedd81445df396968573a5402d8a06aecf867f9c3e2a7be61cea3aea288
+r (Multibase)        z9KAscZc8roVCzrUc1vo2bUurYjX2vM8nEGSC4e8F1Lpw
+commitment           616041d9d6f25b8a2340863192217640b7bb4cdec29241475a45e47b65f393d3
+commitment (Multibase) z7Z7gGeYko866iHWrEkttmKhwTqTwjouqJEizRVp3Qo6a</code></pre>
+  </section>
+
+  <section id="tv-claims"><div class="header-wrapper"><h3 id="x6-3-claim-digest"><bdi class="secno">6.3 </bdi>Claim Digest</h3><a class="self-link" href="#tv-claims" aria-label="Permalink for Section 6.3"></a></div>
+    
+    <pre class="vector" aria-busy="false"><code class="hljs">salt             000102030405060708090a0b0c0d0e0f
+salt (Multibase) z12drXXUifSrRnXLGbXg8E
+claimName        fullName
+claimValue       Jan Jansen
+hash input       ["z12drXXUifSrRnXLGbXg8E","fullName","Jan Jansen"]
+claimDigest      8af6231e0c6455d845eae82dc68d61815624f3290d9ef930fd0e4201b04851fe</code></pre>
+  </section>
+
+  <section id="tv-merkle"><div class="header-wrapper"><h3 id="x6-4-merkle-tree-and-subnetwork-roots"><bdi class="secno">6.4 </bdi>Merkle Tree and Subnetwork Roots</h3><a class="self-link" href="#tv-merkle" aria-label="Permalink for Section 6.4"></a></div>
+    
+    <p>Leaves are the ASCII byte strings <code>entry-a</code>, <code>entry-b</code> and <code>entry-c</code>, already
+      in sorted order, standing in for canonical serializations.</p>
+    <pre class="vector" aria-busy="false"><code class="hljs">MTH (empty)                      e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+MTH (3 leaves)                   4961b456f1c20f3582d47523c8c37011eb63e02f9c8cf9af44f4a5e80ad4ddc3
+subnetworkRoot subnetwork 2, count 3   64b6b73c60ebca79efeed88c43016e9070354f1fc16c3d12b2ee81fb4ad2cbb9</code></pre>
+  </section>
+
+  <section id="tv-pending"><div class="header-wrapper"><h3 id="x6-5-pending"><bdi class="secno">6.5 </bdi>Pending</h3><a class="self-link" href="#tv-pending" aria-label="Permalink for Section 6.5"></a></div>
+    
+    <div class="issue" id="issue-container-number-2"><div class="issue-title marker" id="h-issue-0"><span>Issue 2</span></div><p class="">To add once a reference implementation exists: ML-DSA-87 signatures for each context string,
+      an ML-KEM-1024 encapsulation and HKDF output, a complete identity credential, a Revocable credential and
+      revocation, an anonymous credential, a presentation, and a membership and non-membership proof.</p></div>
+  </section>
+</section>
+
+
+<section id="references" class="appendix"><div class="header-wrapper"><h2 id="a-references"><bdi class="secno">A. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix A."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="a-1-normative-references"><bdi class="secno">A.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix A.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-bip39">[BIP39]</dt><dd>
+      <a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"><cite>BIP39: Mnemonic code for generating deterministic keys</cite></a>. URL: <a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki">https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki</a>
+    </dd><dt id="bib-fips180-4">[FIPS180-4]</dt><dd>
+      <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final"><cite>FIPS 180-4: Secure Hash Standard (SHS)</cite></a>. URL: <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">https://csrc.nist.gov/pubs/fips/180-4/upd1/final</a>
+    </dd><dt id="bib-fips203">[FIPS203]</dt><dd>
+      <a href="https://csrc.nist.gov/pubs/fips/203/final"><cite>FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard</cite></a>. URL: <a href="https://csrc.nist.gov/pubs/fips/203/final">https://csrc.nist.gov/pubs/fips/203/final</a>
+    </dd><dt id="bib-fips204">[FIPS204]</dt><dd>
+      <a href="https://csrc.nist.gov/pubs/fips/204/final"><cite>FIPS 204: Module-Lattice-Based Digital Signature Standard</cite></a>. URL: <a href="https://csrc.nist.gov/pubs/fips/204/final">https://csrc.nist.gov/pubs/fips/204/final</a>
+    </dd><dt id="bib-multibase">[Multibase]</dt><dd>
+      <a href="https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html"><cite>The Multibase Data Format</cite></a>. URL: <a href="https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html">https://www.ietf.org/archive/id/draft-multiformats-Multibase-07.html</a>
+    </dd><dt id="bib-rfc2104">[RFC2104]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc2104"><cite>HMAC: Keyed-Hashing for Message Authentication</cite></a>. URL: <a href="https://www.rfc-editor.org/rfc/rfc2104">https://www.rfc-editor.org/rfc/rfc2104</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
+    </dd><dt id="bib-rfc5869">[RFC5869]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc5869"><cite>HMAC-based Extract-and-Expand Key Derivation Function (HKDF)</cite></a>. URL: <a href="https://www.rfc-editor.org/rfc/rfc5869">https://www.rfc-editor.org/rfc/rfc5869</a>
+    </dd><dt id="bib-rfc7696">[RFC7696]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc7696"><cite>Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms</cite></a>. URL: <a href="https://www.rfc-editor.org/rfc/rfc7696">https://www.rfc-editor.org/rfc/rfc7696</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
+    </dd><dt id="bib-rfc9162">[RFC9162]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc9162"><cite>Certificate Transparency Version 2.0</cite></a>. URL: <a href="https://www.rfc-editor.org/rfc/rfc9162">https://www.rfc-editor.org/rfc/rfc9162</a>
+    </dd><dt id="bib-ssimpl">[SSIMPL]</dt><dd>
+      <a href="./index.html"><cite>SSIMPL Specification</cite></a>. URL: <a href="./index.html">./index.html</a>
+    </dd></dl>
+  </section></section><p id="back-to-top">
+    <a href="#title"><span aria-hidden="true">↑</span> Back to Top</a>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-suite" aria-label="Details for definition: suite">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-suite" aria-label="Permalink for definition: suite. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-suite-1" title="§ 4. Mandatory Suite SSIMPL-PQ-1 (0x01)">§ 4. Mandatory Suite SSIMPL-PQ-1 (0x01)</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-mandatory" aria-label="Details for definition: Mandatory">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-mandatory" aria-label="Permalink for definition: Mandatory. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-mandatory-1" title="§ 3.1 Statuses">§ 3.1 Statuses</a> 
+    </li><li>
+      <a href="#ref-for-dfn-mandatory-2" title="§ 5.1 Adding a Suite">§ 5.1 Adding a Suite</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-active" aria-label="Details for definition: Active">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-active" aria-label="Permalink for definition: Active. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-active-1" title="§ 3.1 Statuses">§ 3.1 Statuses</a> 
+    </li><li>
+      <a href="#ref-for-dfn-active-2" title="§ 5.1 Adding a Suite">§ 5.1 Adding a Suite</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-deprecated" aria-label="Details for definition: Deprecated">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-deprecated" aria-label="Permalink for definition: Deprecated. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-deprecated-1" title="§ 3.1 Statuses">§ 3.1 Statuses</a> 
+    </li><li>
+      <a href="#ref-for-dfn-deprecated-2" title="§ 5.2 Deprecating and Retiring a Suite">§ 5.2 Deprecating and Retiring a Suite</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-broken" aria-label="Details for definition: Broken">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-broken" aria-label="Permalink for definition: Broken. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-broken-1" title="§ 3.1 Statuses">§ 3.1 Statuses</a> 
+    </li><li>
+      <a href="#ref-for-dfn-broken-2" title="§ 5.2 Deprecating and Retiring a Suite">§ 5.2 Deprecating and Retiring a Suite</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-retired" aria-label="Details for definition: Retired">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-retired" aria-label="Permalink for definition: Retired. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-retired-1" title="§ 3.1 Statuses">§ 3.1 Statuses</a> 
+    </li><li>
+      <a href="#ref-for-dfn-retired-2" title="§ 5.1 Adding a Suite">§ 5.1 Adding a Suite</a> 
+    </li><li>
+      <a href="#ref-for-dfn-retired-3" title="§ 5.2 Deprecating and Retiring a Suite">§ 5.2 Deprecating and Retiring a Suite</a> 
+    </li>
+  </ul> 
+    </div><script id="respec-highlight-vars">(()=>{document.respec?document.respec.ready.then(e):e();function e(){document.querySelectorAll(`var`).forEach(e=>e.addEventListener(`click`,t))}function t(e){e.stopPropagation();let t=e.target,o=i(t);o.length&&document.body.addEventListener(`click`,()=>{let e=r(t);o.forEach(t=>a(t,e)),[...n.keys()].forEach(e=>n.set(e,!0))},{once:!0})}let n=new Map([[`respec-hl-c1`,!0],[`respec-hl-c2`,!0],[`respec-hl-c3`,!0],[`respec-hl-c4`,!0],[`respec-hl-c5`,!0],[`respec-hl-c6`,!0],[`respec-hl-c7`,!0]]);function r(e){let{value:t}=e.classList,r=/respec-hl-\w+/,i=r.test(t)&&t.match(r);return i?i[0]:n.get(`respec-hl-c1`)===!0?`respec-hl-c1`:[...n.keys()].find(e=>n.get(e))||`respec-hl-c1`}function i(e){let t=s(e.textContent),i=e.closest(`.algorithm, section`);if(!i)return[];let c=r(e),l=[...i.querySelectorAll(`var`)].filter(e=>s(e.textContent)===t&&e.closest(`.algorithm, section`)===i),u=l[0].classList.contains(`respec-hl`);return n.set(c,u),u?(l.forEach(e=>a(e,c)),[]):(l.forEach(e=>o(e,c)),l)}function a(e,t){e.classList.remove(`respec-hl`,t),e.classList.length||e.removeAttribute(`class`)}function o(e,t){e.classList.add(`respec-hl`,t)}function s(e){return e.trim().replace(/\s+/g,` `)}})();</script><script id="respec-dfn-panel">(()=>{document.respec?document.respec.ready.then(e):e();function e(){let e=t();document.body.addEventListener(`keydown`,e),document.body.addEventListener(`click`,e),c()}function t(){let e=null;return t=>{let{target:a,type:o}=t;if(!(!(a instanceof HTMLElement)||o===`keydown`&&t.key!==`Enter`))switch(r(t)){case`show`:{s(e);let r=a.closest(`dfn, .index-term`);if(!r?.id||(e=document.getElementById(`dfn-panel-for-${r.id}`),!e))break;let o=n(t);i(r,e,o);break}case`dock`:e&&(e.style.left=``,e.style.top=``,e.classList.add(`docked`));break;case`hide`:s(e),e=null}}}function n(e){let t=e.target.getBoundingClientRect();return e instanceof MouseEvent&&e.clientX>=t.left&&e.clientY>=t.top?{x:e.clientX,y:e.clientY}:{x:t.x+t.width/2,y:t.y+t.height}}function r(e){let t=e.target,n=!!t.closest(`a`);return t.closest(`dfn:not([data-cite]), .index-term`)?n?`none`:`show`:t.closest(`.dfn-panel`)?t.closest(`.dfn-panel-copy-btn`)?`none`:n?t.classList.contains(`self-link`)?`hide`:`dock`:t.closest(`.dfn-panel`).classList.contains(`docked`)?`hide`:`none`:document.querySelector(`.dfn-panel:not([hidden])`)?`hide`:`none`}function i(e,t,{x:n,y:r}){t.hidden=!1;let i=e.getClientRects(),o=0,s=1/0;for(let e of i){let{top:t,bottom:n}=e,i=Math.abs((t+n)/2-r);i<s&&(s=i,o=t)}let c=window.scrollY+o+i[0].height,l=n-20;t.style.left=`${l}px`,t.style.top=`${c}px`;let u=t.getBoundingClientRect(),d=Math.min(window.innerWidth,window.screen.width);if(u.right>d){let e=Math.max(20,n+20-u.width),r=l-e;t.style.left=`${e}px`;let i=t.querySelector(`.caret`);i&&(i.style.left=`${r}px`)}a(t,e)}function a(e,t){let n=e.querySelectorAll(`a[href], button:not([disabled])`);if(!n.length)return;n.item(0).focus();let r=o(n,e,t);e.addEventListener(`keydown`,r);let i=new MutationObserver(t=>{let[n]=t;n.target.hidden&&(e.removeEventListener(`keydown`,r),i.disconnect())});i.observe(e,{attributes:!0,attributeFilter:[`hidden`]})}function o(e,t,n){let r=e.length-1;return i=>{switch(i.key){case`Tab`:{i.preventDefault();let t=[...e].indexOf(document.activeElement);t+=i.shiftKey?-1:1,t<0?t=r:t>r&&(t=0),e.item(t).focus();break}case`Enter`:i.target instanceof HTMLElement&&i.target.closest(`a[href]`)&&s(t);break;case`Escape`:s(t),n.focus();return}}}function s(e){e&&(e.hidden=!0,e.classList.remove(`docked`))}function c(){document.body.addEventListener(`click`,e=>{let t=e.target,n=t instanceof Element&&t.closest(`.dfn-panel-copy-btn`);if(!n)return;let r=n.querySelector(`code`)?.textContent;r&&navigator.clipboard?.writeText(r).then(()=>n.ariaNotify?.(`Copied`),()=>{})})}})();</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
