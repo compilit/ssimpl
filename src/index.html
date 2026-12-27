@@ -124,26 +124,131 @@
 
 <section id="terminology">
   <h2>Terminology</h2>
-  <dl>
-    <dt><dfn>Holder</dfn></dt>
-    <dd>A person who owns a DID and the credentials issued for it.</dd>
-    <dt><dfn>Wallet</dfn></dt>
-    <dd>The software of a [=holder=]. A Wallet is a [=peer=].</dd>
-    <dt><dfn>Peer</dfn></dt>
-    <dd>A participant that stores its part of a [=country ledger=], validates entries and synchronizes.</dd>
-    <dt><dfn>Relay Peer</dfn></dt>
-    <dd>A [=peer=] reachable on a fixed hostname, with the additional duties of <a href="#relay-peers"></a>.</dd>
-    <dt><dfn>Issuer</dfn></dt>
-    <dd>A government, or a party licensed by one, that authenticates persons and signs [=credentials=] through
-      [=Attestation Signers=].
-    </dd>
-    <dt><dfn>Verifier</dfn></dt>
-    <dd>A party that verifies a [=presentation=].</dd>
-    <dt><dfn>Suite</dfn></dt>
-    <dd>A named set of algorithms implementing the interface of <a href="#crypto-suites"></a>, defined in
-      [[SSIMPL-SUITES]].
-    </dd>
-  </dl>
+
+  <section id="terms">
+    <h3>Terms</h3>
+    <dl>
+      <dt><dfn data-lt="anonymous credentials">Anonymous credential</dfn></dt>
+      <dd>A [=credential=] for a fresh key that is not linked to any DID, such as Humanhood or Adulthood. See
+        <a href="#credential-types"></a>.
+      </dd>
+      <dt><dfn data-lt="Attestation Signers|AS">Attestation Signer</dfn> (AS)</dt>
+      <dd>A delegated signing key of an [=issuer=], certified by an [=ASC=], that signs credentials.</dd>
+      <dt><dfn data-lt="ASC|ASCs">Attestation Signer Certificate</dfn> (ASC)</dt>
+      <dd>A certificate, signed by the [=CSCA=], containing an Attestation Signer's public key, suite, validity period
+        and permitted credential types. See <a href="#csca-and-as"></a>.
+      </dd>
+      <dt><dfn data-lt="country ledgers">Country ledger</dfn></dt>
+      <dd>The shared, peer-replicated set of [=trust entries=] and revocations of one country. See
+        <a href="#ledger"></a>.
+      </dd>
+      <dt><dfn data-lt="credentials">Credential</dfn></dt>
+      <dd>A set of claims about a subject key, signed by an [=Attestation Signer=]. Credentials are held by their
+        [=holder=] and never stored on a ledger.
+      </dd>
+      <dt><dfn data-lt="CSCAs">CSCA</dfn> (Country Signing Certification Authority)</dt>
+      <dd>A country's root key, from which all of its [=Attestation Signers=] and trust entries derive.</dd>
+      <dt><dfn data-lt="DIDs">DID</dfn></dt>
+      <dd>A <code>did:ssimpl</code> identifier: a country, a [=subnetwork=], a [=suite=] and the [=key-hash=] of a
+        holder key. See <a href="#did-method"></a>.
+      </dd>
+      <dt><dfn data-lt="domain declarations">Domain declaration</dfn></dt>
+      <dd>A trust entry, signed by the CSCA, stating the DNS domain under which a country's [=Relay Peers=] are found.
+      </dd>
+      <dt><dfn>Holder</dfn></dt>
+      <dd>A person who owns a [=DID=] and the credentials issued for it.</dd>
+      <dt><dfn data-lt="identity credentials">Identity credential</dfn></dt>
+      <dd>The DID-bound [=credential=] obtained in person, carrying the holder's identity claims and revocation
+        commitments.
+      </dd>
+      <dt><dfn data-lt="issuers">Issuer</dfn></dt>
+      <dd>A government, or a [=licensed issuer=], that authenticates persons and signs [=credentials=] through
+        [=Attestation Signers=].
+      </dd>
+      <dt><dfn data-lt="key-hashes">Key-hash</dfn></dt>
+      <dd>The hash of a holder's public key, under the DID's [=suite=]. The DID contains the key-hash, not the key.
+      </dd>
+      <dt><dfn data-lt="licensed issuers">Licensed issuer</dfn></dt>
+      <dd>A party, such as a notary or bank, licensed by a government to issue specific credential types.</dd>
+      <dt><dfn data-lt="master lists">Master list</dfn></dt>
+      <dd>A list of foreign CSCAs, signed by the own country's CSCA, that determines which foreign countries a peer
+        trusts.
+      </dd>
+      <dt><dfn data-lt="peers">Peer</dfn></dt>
+      <dd>A participant that stores its part of a [=country ledger=], validates entries and synchronizes.</dd>
+      <dt><dfn data-lt="presentations">Presentation</dfn></dt>
+      <dd>A proof of possession of one or more credentials, revealing only the claims the holder chooses. See
+        <a href="#presentations"></a>.
+      </dd>
+      <dt><dfn data-lt="Relay Peers">Relay Peer</dfn></dt>
+      <dd>A [=peer=] reachable on a fixed hostname, with the additional duties of <a href="#relay-peers"></a>.</dd>
+      <dt><dfn data-lt="relay rings">Relay ring</dfn></dt>
+      <dd>The [=Relay Peers=] of one subnetwork, addressed by consecutive node indices.</dd>
+      <dt><dfn data-lt="Revocable credentials">Revocable credential</dfn></dt>
+      <dd>A DID-bound credential carrying exactly one revocation commitment, used only to revoke the DID.</dd>
+      <dt><dfn data-lt="revocation commitments|commitment|commitments">Revocation commitment</dfn></dt>
+      <dd>The hash of a [=revocation secret=], carried in credentials.</dd>
+      <dt><dfn data-lt="revocation secrets">Revocation secret</dfn></dt>
+      <dd>A secret <code>r</code>, known only to the holder or one delegate, whose disclosure revokes every DID carrying
+        its commitment. See <a href="#revocation"></a>.
+      </dd>
+      <dt><dfn data-lt="subnetworks">Subnetwork</dfn></dt>
+      <dd>A numbered part of a country ledger holding the revocations of the DIDs assigned to it. See
+        <a href="#subnetworks"></a>.
+      </dd>
+      <dt><dfn data-lt="suites">Suite</dfn></dt>
+      <dd>A named set of algorithms implementing the interface of <a href="#crypto-suites"></a>, defined in
+        [[SSIMPL-SUITES]].
+      </dd>
+      <dt><dfn data-lt="trust bundles">Trust bundle</dfn></dt>
+      <dd>The self-proving data a holder attaches to a presentation so that a verifier in another country can check it.
+        See <a href="#trust-bundles"></a>.
+      </dd>
+      <dt><dfn data-lt="trust entries">Trust entry</dfn></dt>
+      <dd>A CSCA entry, CSCA link entry, domain declaration, master list, ASC or AS revocation.</dd>
+      <dt><dfn data-lt="trust lists">Trust list</dfn></dt>
+      <dd>The set of CSCAs whose credentials a peer accepts. See <a href="#trust-list"></a>.</dd>
+      <dt><dfn data-lt="verifiers">Verifier</dfn></dt>
+      <dd>A party that verifies a [=presentation=].</dd>
+      <dt><dfn data-lt="Wallets">Wallet</dfn></dt>
+      <dd>The software of a [=holder=]. A Wallet is a [=peer=].</dd>
+    </dl>
+  </section>
+
+  <section id="abbreviations">
+    <h3>Abbreviations</h3>
+    <table class="simple">
+      <tbody>
+      <tr><td>AS</td><td>Attestation Signer</td></tr>
+      <tr><td>ASC</td><td>Attestation Signer Certificate</td></tr>
+      <tr><td>CSCA</td><td>Country Signing Certification Authority</td></tr>
+      <tr><td>DID</td><td>Decentralized Identifier [[DIDCORE]]</td></tr>
+      <tr><td>DNSSEC</td><td>Domain Name System Security Extensions</td></tr>
+      <tr><td>HSM</td><td>Hardware security module</td></tr>
+      <tr><td>SRV</td><td>DNS service record [[RFC2782]]</td></tr>
+      <tr><td>TLS</td><td>Transport Layer Security</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="constants">
+    <h3>Constants</h3>
+    <table class="simple">
+      <thead>
+      <tr><th>Name</th><th>Value</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><code>MAX_DELEGATES</code></td><td>3</td><td>Maximum number of delegates per DID</td></tr>
+      <tr><td><code>SUBNETWORK_SIZE</code></td><td>National policy</td><td>Number of DIDs assigned to a subnetwork before
+        the next one opens
+      </td></tr>
+      <tr><td><code>N</code></td><td>3</td><td>Number of Relay Peers a new entry is propagated to</td></tr>
+      <tr><td><code>MAX_MISSES</code></td><td>3 (default)</td><td>Consecutive misses after which ring traversal assumes
+        the end of the ring
+      </td></tr>
+      </tbody>
+    </table>
+  </section>
 </section>
 
 <section id="overview" class="informative">
@@ -315,7 +420,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
 
 <section id="credentials">
   <h2>Credentials</h2>
-  <p>A <dfn>credential</dfn> is a set of claims about a subject key, signed by an [=Attestation Signer=]. Credentials
+  <p>A credential is a set of claims about a subject key, signed by an [=Attestation Signer=]. Credentials
     are never stored on a ledger. A [=holder=] obtains an [=identity credential=] in person.</p>
 
   <section id="credential-structure">
@@ -353,15 +458,15 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
   <section id="credential-types">
     <h3>Credential Types</h3>
     <dl>
-      <dt><dfn>Identity credential</dfn></dt>
+      <dt>Identity credential</dt>
       <dd>Subject: a DID. Claims: at least Full Name, Date of Birth and Country of Birth. Carries the commitments of
         the holder and of at most <code>MAX_DELEGATES</code> (3) delegates; issuers MUST NOT sign more.
       </dd>
-      <dt><dfn data-lt="anonymous credentials">Anonymous credential</dfn></dt>
+      <dt>Anonymous credential</dt>
       <dd>Subject: a purpose-1 key. Types include <code>Humanhood</code> (no claims) and <code>Adulthood</code>. Not
         revocable. MUST be signed by a single country-level Attestation Signer and MUST carry only coarse claims.
       </dd>
-      <dt><dfn data-lt="Revocable credentials">Revocable credential</dfn></dt>
+      <dt>Revocable credential</dt>
       <dd>Subject: a DID. Carries exactly one commitment. One is issued for the holder and one for each delegate. Its
         <code>exp</code> MUST equal <code>hardLimit</code>. It is used only in a revocation.
       </dd>
@@ -377,7 +482,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
 
   <section id="presentations">
     <h3>Presentations</h3>
-    <p>A <dfn>presentation</dfn> proves possession of a credential, revealing only chosen claims. It is created and
+    <p>A presentation proves possession of a credential, revealing only chosen claims. It is created and
       verified by the suite: <code>suite.createPresentation( credentials, disclosedClaims, holderKey, challenge
       )</code> and <code>suite.verifyPresentation( presentation, challenge )</code>. The challenge is chosen by the
       verifier and MUST include a nonce, the verifier's identity, the verifier's country and a time. When a presentation
@@ -450,13 +555,13 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
   <section id="csca-and-as">
     <h3>Key Hierarchy</h3>
     <dl>
-      <dt><dfn>CSCA</dfn></dt>
+      <dt>CSCA</dt>
       <dd>The country's root key. It MUST be a post-quantum suite key. CSCA rollover MUST use a link entry signed by
         the previous CSCA.
       </dd>
-      <dt><dfn data-lt="Attestation Signers">Attestation Signer</dfn></dt>
+      <dt>Attestation Signer</dt>
       <dd>A delegated signing key.</dd>
-      <dt><dfn>Attestation Signer Certificate</dfn> (ASC)</dt>
+      <dt>Attestation Signer Certificate (ASC)</dt>
       <dd>Signed by the CSCA; contains the Attestation Signer's public key, suite, validity period and permitted
         credential types. Its certificate profile MUST differ from that of travel-document signers.
       </dd>
@@ -508,12 +613,12 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
 
 <section id="trust-list">
   <h2>Trust List</h2>
-  <p>The <dfn>trust list</dfn> of a peer is the set of CSCAs it accepts:</p>
+  <p>The trust list of a peer is the set of CSCAs it accepts:</p>
   <ul>
     <li><strong>Own country:</strong> a Wallet receives its country's CSCA and domain declaration at in-person
       issuance. A Relay Peer MUST be configured with the CSCA out of band. Rollovers are followed through link entries.
     </li>
-    <li><strong>Foreign countries:</strong> a CSCA listed in the current <dfn>master list</dfn> of the own country,
+    <li><strong>Foreign countries:</strong> a CSCA listed in the current master list of the own country,
       signed by the own country's CSCA.
     </li>
   </ul>
@@ -524,7 +629,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
 
   <section id="country-ledgers">
     <h3>Country Ledgers</h3>
-    <p>Each country has one <dfn>country ledger</dfn>. Its entries are self-proving; anyone MAY submit them. It holds:
+    <p>Each country has one country ledger. Its entries are self-proving; anyone MAY submit them. It holds:
     </p>
     <table class="simple">
       <thead>
@@ -542,9 +647,9 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
       <tr><td>Revocation</td><td>Self-proving</td><td>Commitment</td><td>Subnetwork</td></tr>
       </tbody>
     </table>
-    <p>A <dfn>domain declaration</dfn> states the DNS domain of the country's Relay Peers. CSCA entries, CSCA link
-      entries, domain declarations, master lists, ASCs and AS revocations are together called <dfn>trust
-      entries</dfn>. They are never trusted on receipt: every trust entry MUST be verified against its signature, up
+    <p>A domain declaration states the DNS domain of the country's Relay Peers. CSCA entries, CSCA link
+      entries, domain declarations, master lists, ASCs and AS revocations are together called trust
+      entries. They are never trusted on receipt: every trust entry MUST be verified against its signature, up
       to the peer's configured own-country CSCA or, for a foreign country, a CSCA in the own country's master list.</p>
   </section>
 
@@ -582,8 +687,8 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
 
 <section id="revocation">
   <h2>Revocation</h2>
-  <p>A <dfn>revocation secret</dfn> <code>r</code> is known only to the holder or one delegate. Its hash is a
-    <dfn data-lt="revocation commitments">revocation commitment</dfn>. A revocation is:</p>
+  <p>A revocation secret <code>r</code> is known only to the holder or one delegate. Its hash is a
+    revocation commitment. A revocation is:</p>
   <pre class="nohighlight">
 Revocation = { "revocable": RevocableCredential, "secret": r }
   </pre>
@@ -597,7 +702,7 @@ Revocation = { "revocable": RevocableCredential, "secret": r }
 
   <section id="subnetwork-assignment">
     <h3>Assignment</h3>
-    <p>A <dfn>subnetwork</dfn> is a numbered part of a country ledger. The issuer assigns each new DID to the
+    <p>A subnetwork is a numbered part of a country ledger. The issuer assigns each new DID to the
       country's open subnetwork; once <code>SUBNETWORK_SIZE</code> DIDs (national policy) have been assigned, the next
       number opens. Numbers start at 0, are sequential and MUST NOT be reused. A revocation belongs to the subnetwork
       in its Revocable credential; a peer MUST reject a revocation stored under any other subnetwork.</p>
@@ -614,7 +719,7 @@ Revocation = { "revocable": RevocableCredential, "secret": r }
 
   <section id="trust-bundles">
     <h3>Trust Bundles</h3>
-    <p>A <dfn>trust bundle</dfn> consists of the holder's CSCA entry, current domain declaration,
+    <p>A trust bundle consists of the holder's CSCA entry, current domain declaration,
       the ASCs of its credentials, and non-membership proofs for its commitments (against its subnetwork root) and
       for AS revocations of its Attestation Signers (against the trust root). A presentation to a verifier whose
       country, as stated in the challenge, differs from the country of the presented credentials MUST carry a trust
@@ -627,7 +732,7 @@ Revocation = { "revocable": RevocableCredential, "secret": r }
 
 <section id="relay-peers">
   <h2>Relay Peers</h2>
-  <p>The Relay Peers of a subnetwork form a <dfn>relay ring</dfn>. A [=Relay Peer=] MUST:</p>
+  <p>The Relay Peers of a subnetwork form a relay ring. A [=Relay Peer=] MUST:</p>
   <ul>
     <li>validate before storing every revocation for the subnetworks it serves and every [=trust entry=] of its
       country, rejecting anything that fails validation;

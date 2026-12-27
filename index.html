@@ -129,8 +129,8 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
       "id": "ssimpl-guide"
     }
   },
-  "publishISODate": "2026-12-24T00:00:00.000Z",
-  "generatedSubtitle": "Unofficial Draft 24 December 2026"
+  "publishISODate": "2026-12-27T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 27 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -138,7 +138,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 <body class="h-entry"><div class="head">
     
     <h1 id="title" class="title">SSIMPL Specification</h1> 
-    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-24">24 December 2026</time></p>
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-27">27 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -201,7 +201,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     endorsed by the W3C or any standards organization. It contains the normative requirements of SSIMPL. Rationale,
     optional mechanisms, recommendations and the full threat and privacy analysis are in the informative
     [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-guide" title="SSIMPL Guide">SSIMPL-GUIDE</a></cite>]; algorithms are in [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>]. This draft may change at any time.</p>
-</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#terminology"><bdi class="secno">2. </bdi>Terminology</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">3. </bdi>Overview</a></li><li class="tocline"><a class="tocxref" href="#did-method"><bdi class="secno">4. </bdi>The <code>did:ssimpl</code> Method</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#did-syntax"><bdi class="secno">4.1 </bdi>Syntax</a></li><li class="tocline"><a class="tocxref" href="#did-encoding"><bdi class="secno">4.2 </bdi>Byte Layout</a></li><li class="tocline"><a class="tocxref" href="#did-decoding"><bdi class="secno">4.3 </bdi>Decoding</a></li><li class="tocline"><a class="tocxref" href="#did-key-derivation"><bdi class="secno">4.4 </bdi>Key Derivation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#credentials"><bdi class="secno">5. </bdi>Credentials</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#credential-structure"><bdi class="secno">5.1 </bdi>Structure</a></li><li class="tocline"><a class="tocxref" href="#credential-types"><bdi class="secno">5.2 </bdi>Credential Types</a></li><li class="tocline"><a class="tocxref" href="#selective-disclosure"><bdi class="secno">5.3 </bdi>Selective Disclosure</a></li><li class="tocline"><a class="tocxref" href="#presentations"><bdi class="secno">5.4 </bdi>Presentations</a></li><li class="tocline"><a class="tocxref" href="#verification-procedure"><bdi class="secno">5.5 </bdi>Verification Procedure</a></li></ol></li><li class="tocline"><a class="tocxref" href="#canonicalization"><bdi class="secno">6. </bdi>Canonicalization and Signatures</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-serialization"><bdi class="secno">6.1 </bdi>Serialization</a></li><li class="tocline"><a class="tocxref" href="#signature-envelope"><bdi class="secno">6.2 </bdi>Signature Envelope</a></li></ol></li><li class="tocline"><a class="tocxref" href="#issuers"><bdi class="secno">7. </bdi>Issuers</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#csca-and-as"><bdi class="secno">7.1 </bdi>Key Hierarchy</a></li><li class="tocline"><a class="tocxref" href="#in-person-issuance"><bdi class="secno">7.2 </bdi>In-Person Issuance</a></li><li class="tocline"><a class="tocxref" href="#online-issuance"><bdi class="secno">7.3 </bdi>Online Issuance</a></li><li class="tocline"><a class="tocxref" href="#issuer-compliance"><bdi class="secno">7.4 </bdi>Issuer Obligations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#trust-list"><bdi class="secno">8. </bdi>Trust List</a></li><li class="tocline"><a class="tocxref" href="#ledger"><bdi class="secno">9. </bdi>Ledger</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#country-ledgers"><bdi class="secno">9.1 </bdi>Country Ledgers</a></li><li class="tocline"><a class="tocxref" href="#canonical-construction"><bdi class="secno">9.2 </bdi>Canonical Construction</a></li><li class="tocline"><a class="tocxref" href="#validation-and-pruning"><bdi class="secno">9.3 </bdi>Validation and Pruning</a></li><li class="tocline"><a class="tocxref" href="#reconciliation"><bdi class="secno">9.4 </bdi>Reconciliation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#revocation"><bdi class="secno">10. </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#subnetworks"><bdi class="secno">11. </bdi>Subnetworks</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subnetwork-assignment"><bdi class="secno">11.1 </bdi>Assignment</a></li><li class="tocline"><a class="tocxref" href="#subnetwork-proofs"><bdi class="secno">11.2 </bdi>Proofs</a></li><li class="tocline"><a class="tocxref" href="#trust-bundles"><bdi class="secno">11.3 </bdi>Trust Bundles</a></li></ol></li><li class="tocline"><a class="tocxref" href="#relay-peers"><bdi class="secno">12. </bdi>Relay Peers</a></li><li class="tocline"><a class="tocxref" href="#addressing"><bdi class="secno">13. </bdi>Addressing and Discovery</a></li><li class="tocline"><a class="tocxref" href="#traversal-algorithm"><bdi class="secno">14. </bdi>Ring Traversal</a></li><li class="tocline"><a class="tocxref" href="#api"><bdi class="secno">15. </bdi>API</a></li><li class="tocline"><a class="tocxref" href="#security-privacy"><bdi class="secno">16. </bdi>Security and Privacy Considerations</a></li><li class="tocline"><a class="tocxref" href="#crypto-suites"><bdi class="secno">17. </bdi>Crypto Suites</a></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#terminology"><bdi class="secno">2. </bdi>Terminology</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#terms"><bdi class="secno">2.1 </bdi>Terms</a></li><li class="tocline"><a class="tocxref" href="#abbreviations"><bdi class="secno">2.2 </bdi>Abbreviations</a></li><li class="tocline"><a class="tocxref" href="#constants"><bdi class="secno">2.3 </bdi>Constants</a></li></ol></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">3. </bdi>Overview</a></li><li class="tocline"><a class="tocxref" href="#did-method"><bdi class="secno">4. </bdi>The <code>did:ssimpl</code> Method</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#did-syntax"><bdi class="secno">4.1 </bdi>Syntax</a></li><li class="tocline"><a class="tocxref" href="#did-encoding"><bdi class="secno">4.2 </bdi>Byte Layout</a></li><li class="tocline"><a class="tocxref" href="#did-decoding"><bdi class="secno">4.3 </bdi>Decoding</a></li><li class="tocline"><a class="tocxref" href="#did-key-derivation"><bdi class="secno">4.4 </bdi>Key Derivation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#credentials"><bdi class="secno">5. </bdi>Credentials</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#credential-structure"><bdi class="secno">5.1 </bdi>Structure</a></li><li class="tocline"><a class="tocxref" href="#credential-types"><bdi class="secno">5.2 </bdi>Credential Types</a></li><li class="tocline"><a class="tocxref" href="#selective-disclosure"><bdi class="secno">5.3 </bdi>Selective Disclosure</a></li><li class="tocline"><a class="tocxref" href="#presentations"><bdi class="secno">5.4 </bdi>Presentations</a></li><li class="tocline"><a class="tocxref" href="#verification-procedure"><bdi class="secno">5.5 </bdi>Verification Procedure</a></li></ol></li><li class="tocline"><a class="tocxref" href="#canonicalization"><bdi class="secno">6. </bdi>Canonicalization and Signatures</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-serialization"><bdi class="secno">6.1 </bdi>Serialization</a></li><li class="tocline"><a class="tocxref" href="#signature-envelope"><bdi class="secno">6.2 </bdi>Signature Envelope</a></li></ol></li><li class="tocline"><a class="tocxref" href="#issuers"><bdi class="secno">7. </bdi>Issuers</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#csca-and-as"><bdi class="secno">7.1 </bdi>Key Hierarchy</a></li><li class="tocline"><a class="tocxref" href="#in-person-issuance"><bdi class="secno">7.2 </bdi>In-Person Issuance</a></li><li class="tocline"><a class="tocxref" href="#online-issuance"><bdi class="secno">7.3 </bdi>Online Issuance</a></li><li class="tocline"><a class="tocxref" href="#issuer-compliance"><bdi class="secno">7.4 </bdi>Issuer Obligations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#trust-list"><bdi class="secno">8. </bdi>Trust List</a></li><li class="tocline"><a class="tocxref" href="#ledger"><bdi class="secno">9. </bdi>Ledger</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#country-ledgers"><bdi class="secno">9.1 </bdi>Country Ledgers</a></li><li class="tocline"><a class="tocxref" href="#canonical-construction"><bdi class="secno">9.2 </bdi>Canonical Construction</a></li><li class="tocline"><a class="tocxref" href="#validation-and-pruning"><bdi class="secno">9.3 </bdi>Validation and Pruning</a></li><li class="tocline"><a class="tocxref" href="#reconciliation"><bdi class="secno">9.4 </bdi>Reconciliation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#revocation"><bdi class="secno">10. </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#subnetworks"><bdi class="secno">11. </bdi>Subnetworks</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subnetwork-assignment"><bdi class="secno">11.1 </bdi>Assignment</a></li><li class="tocline"><a class="tocxref" href="#subnetwork-proofs"><bdi class="secno">11.2 </bdi>Proofs</a></li><li class="tocline"><a class="tocxref" href="#trust-bundles"><bdi class="secno">11.3 </bdi>Trust Bundles</a></li></ol></li><li class="tocline"><a class="tocxref" href="#relay-peers"><bdi class="secno">12. </bdi>Relay Peers</a></li><li class="tocline"><a class="tocxref" href="#addressing"><bdi class="secno">13. </bdi>Addressing and Discovery</a></li><li class="tocline"><a class="tocxref" href="#traversal-algorithm"><bdi class="secno">14. </bdi>Ring Traversal</a></li><li class="tocline"><a class="tocxref" href="#api"><bdi class="secno">15. </bdi>API</a></li><li class="tocline"><a class="tocxref" href="#security-privacy"><bdi class="secno">16. </bdi>Security and Privacy Considerations</a></li><li class="tocline"><a class="tocxref" href="#crypto-suites"><bdi class="secno">17. </bdi>Crypto Suites</a></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
 
 <section id="conformance"><div class="header-wrapper"><h2 id="x1-conformance"><bdi class="secno">1. </bdi>Conformance</h2><a class="self-link" href="#conformance" aria-label="Permalink for Section 1."></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
         The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, and <em class="rfc2119">MUST NOT</em> in this document
@@ -214,26 +214,131 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 
 <section id="terminology"><div class="header-wrapper"><h2 id="x2-terminology"><bdi class="secno">2. </bdi>Terminology</h2><a class="self-link" href="#terminology" aria-label="Permalink for Section 2."></a></div>
   
-  <dl>
-    <dt><dfn id="dfn-holder" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Holder</dfn></dt>
-    <dd>A person who owns a DID and the credentials issued for it.</dd>
-    <dt><dfn id="dfn-wallet" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Wallet</dfn></dt>
-    <dd>The software of a <a data-link-type="dfn|abstract-op|event" href="#dfn-holder" class="internalDFN" id="ref-for-dfn-holder-1">holder</a>. A Wallet is a <a data-link-type="dfn|abstract-op|event" href="#dfn-peer" class="internalDFN" id="ref-for-dfn-peer-1">peer</a>.</dd>
-    <dt><dfn id="dfn-peer" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Peer</dfn></dt>
-    <dd>A participant that stores its part of a <a data-link-type="dfn|abstract-op|event" href="#dfn-country-ledger" class="internalDFN" id="ref-for-dfn-country-ledger-1">country ledger</a>, validates entries and synchronizes.</dd>
-    <dt><dfn id="dfn-relay-peer" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Relay Peer</dfn></dt>
-    <dd>A <a data-link-type="dfn|abstract-op|event" href="#dfn-peer" class="internalDFN" id="ref-for-dfn-peer-2">peer</a> reachable on a fixed hostname, with the additional duties of <a href="#relay-peers" class="sec-ref"><bdi class="secno">12. </bdi>Relay Peers</a>.</dd>
-    <dt><dfn id="dfn-issuer" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Issuer</dfn></dt>
-    <dd>A government, or a party licensed by one, that authenticates persons and signs <a data-link-type="dfn|abstract-op|event" href="#dfn-credential" class="internalDFN" id="ref-for-dfn-credential-1">credentials</a> through
-      <a data-link-type="dfn|abstract-op|event" href="#dfn-attestation-signers" class="internalDFN" id="ref-for-dfn-attestation-signers-1">Attestation Signers</a>.
-    </dd>
-    <dt><dfn id="dfn-verifier" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Verifier</dfn></dt>
-    <dd>A party that verifies a <a data-link-type="dfn|abstract-op|event" href="#dfn-presentation" class="internalDFN" id="ref-for-dfn-presentation-1">presentation</a>.</dd>
-    <dt><dfn data-plurals="suites" id="dfn-suite" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Suite</dfn></dt>
-    <dd>A named set of algorithms implementing the interface of <a href="#crypto-suites" class="sec-ref"><bdi class="secno">17. </bdi>Crypto Suites</a>, defined in
-      [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>].
-    </dd>
-  </dl>
+
+  <section id="terms"><div class="header-wrapper"><h3 id="x2-1-terms"><bdi class="secno">2.1 </bdi>Terms</h3><a class="self-link" href="#terms" aria-label="Permalink for Section 2.1"></a></div>
+    
+    <dl>
+      <dt><dfn data-lt="anonymous credentials|Anonymous credential" id="dfn-anonymous-credentials" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Anonymous credential</dfn></dt>
+      <dd>A <a data-link-type="dfn|abstract-op|event" href="#dfn-credentials" class="internalDFN" id="ref-for-dfn-credentials-1">credential</a> for a fresh key that is not linked to any DID, such as Humanhood or Adulthood. See
+        <a href="#credential-types" class="sec-ref"><bdi class="secno">5.2 </bdi>Credential Types</a>.
+      </dd>
+      <dt><dfn data-lt="Attestation Signers|AS|Attestation Signer" data-plurals="attestation signers" id="dfn-attestation-signers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Attestation Signer</dfn> (AS)</dt>
+      <dd>A delegated signing key of an <a data-link-type="dfn|abstract-op|event" href="#dfn-issuers" class="internalDFN" id="ref-for-dfn-issuers-1">issuer</a>, certified by an <a data-link-type="dfn|abstract-op|event" href="#dfn-asc" class="internalDFN" id="ref-for-dfn-asc-1">ASC</a>, that signs credentials.</dd>
+      <dt><dfn data-lt="ASC|ASCs|Attestation Signer Certificate" data-plurals="asc" id="dfn-asc" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Attestation Signer Certificate</dfn> (ASC)</dt>
+      <dd>A certificate, signed by the <a data-link-type="dfn|abstract-op|event" href="#dfn-cscas" class="internalDFN" id="ref-for-dfn-cscas-1">CSCA</a>, containing an Attestation Signer's public key, suite, validity period
+        and permitted credential types. See <a href="#csca-and-as" class="sec-ref"><bdi class="secno">7.1 </bdi>Key Hierarchy</a>.
+      </dd>
+      <dt><dfn data-lt="country ledgers|Country ledger" id="dfn-country-ledgers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Country ledger</dfn></dt>
+      <dd>The shared, peer-replicated set of <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-entries" class="internalDFN" id="ref-for-dfn-trust-entries-1">trust entries</a> and revocations of one country. See
+        <a href="#ledger" class="sec-ref"><bdi class="secno">9. </bdi>Ledger</a>.
+      </dd>
+      <dt><dfn data-lt="credentials|Credential" id="dfn-credentials" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Credential</dfn></dt>
+      <dd>A set of claims about a subject key, signed by an <a data-link-type="dfn|abstract-op|event" href="#dfn-attestation-signers" class="internalDFN" id="ref-for-dfn-attestation-signers-1">Attestation Signer</a>. Credentials are held by their
+        <a data-link-type="dfn|abstract-op|event" href="#dfn-holder" class="internalDFN" id="ref-for-dfn-holder-1">holder</a> and never stored on a ledger.
+      </dd>
+      <dt><dfn data-lt="CSCAs|CSCA" id="dfn-cscas" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">CSCA</dfn> (Country Signing Certification Authority)</dt>
+      <dd>A country's root key, from which all of its <a data-link-type="dfn|abstract-op|event" href="#dfn-attestation-signers" class="internalDFN" id="ref-for-dfn-attestation-signers-2">Attestation Signers</a> and trust entries derive.</dd>
+      <dt><dfn data-lt="DIDs|DID" id="dfn-dids" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">DID</dfn></dt>
+      <dd>A <code>did:ssimpl</code> identifier: a country, a <a data-link-type="dfn|abstract-op|event" href="#dfn-subnetworks" class="internalDFN" id="ref-for-dfn-subnetworks-1">subnetwork</a>, a <a data-link-type="dfn|abstract-op|event" href="#dfn-suites" class="internalDFN" id="ref-for-dfn-suites-1">suite</a> and the <a data-link-type="dfn|abstract-op|event" href="#dfn-key-hashes" class="internalDFN" id="ref-for-dfn-key-hashes-1">key-hash</a> of a
+        holder key. See <a href="#did-method" class="sec-ref"><bdi class="secno">4. </bdi>The <code>did:ssimpl</code> Method</a>.
+      </dd>
+      <dt><dfn data-lt="domain declarations|Domain declaration" id="dfn-domain-declarations" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Domain declaration</dfn></dt>
+      <dd>A trust entry, signed by the CSCA, stating the DNS domain under which a country's <a data-link-type="dfn|abstract-op|event" href="#dfn-relay-peers" class="internalDFN" id="ref-for-dfn-relay-peers-1">Relay Peers</a> are found.
+      </dd>
+      <dt><dfn id="dfn-holder" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Holder</dfn></dt>
+      <dd>A person who owns a <a data-link-type="dfn|abstract-op|event" href="#dfn-dids" class="internalDFN" id="ref-for-dfn-dids-1">DID</a> and the credentials issued for it.</dd>
+      <dt><dfn data-lt="identity credentials|Identity credential" id="dfn-identity-credentials" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Identity credential</dfn></dt>
+      <dd>The DID-bound <a data-link-type="dfn|abstract-op|event" href="#dfn-credentials" class="internalDFN" id="ref-for-dfn-credentials-2">credential</a> obtained in person, carrying the holder's identity claims and revocation
+        commitments.
+      </dd>
+      <dt><dfn data-lt="issuers|Issuer" id="dfn-issuers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Issuer</dfn></dt>
+      <dd>A government, or a <a data-link-type="dfn|abstract-op|event" href="#dfn-licensed-issuers" class="internalDFN" id="ref-for-dfn-licensed-issuers-1">licensed issuer</a>, that authenticates persons and signs <a data-link-type="dfn|abstract-op|event" href="#dfn-credentials" class="internalDFN" id="ref-for-dfn-credentials-3">credentials</a> through
+        <a data-link-type="dfn|abstract-op|event" href="#dfn-attestation-signers" class="internalDFN" id="ref-for-dfn-attestation-signers-3">Attestation Signers</a>.
+      </dd>
+      <dt><dfn data-lt="key-hashes|Key-hash" id="dfn-key-hashes" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Key-hash</dfn></dt>
+      <dd>The hash of a holder's public key, under the DID's <a data-link-type="dfn|abstract-op|event" href="#dfn-suites" class="internalDFN" id="ref-for-dfn-suites-2">suite</a>. The DID contains the key-hash, not the key.
+      </dd>
+      <dt><dfn data-lt="licensed issuers|Licensed issuer" id="dfn-licensed-issuers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Licensed issuer</dfn></dt>
+      <dd>A party, such as a notary or bank, licensed by a government to issue specific credential types.</dd>
+      <dt><dfn data-lt="master lists|Master list" id="dfn-master-lists" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Master list</dfn></dt>
+      <dd>A list of foreign CSCAs, signed by the own country's CSCA, that determines which foreign countries a peer
+        trusts.
+      </dd>
+      <dt><dfn data-lt="peers|Peer" id="dfn-peers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Peer</dfn></dt>
+      <dd>A participant that stores its part of a <a data-link-type="dfn|abstract-op|event" href="#dfn-country-ledgers" class="internalDFN" id="ref-for-dfn-country-ledgers-1">country ledger</a>, validates entries and synchronizes.</dd>
+      <dt><dfn data-lt="presentations|Presentation" id="dfn-presentations" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Presentation</dfn></dt>
+      <dd>A proof of possession of one or more credentials, revealing only the claims the holder chooses. See
+        <a href="#presentations" class="sec-ref"><bdi class="secno">5.4 </bdi>Presentations</a>.
+      </dd>
+      <dt><dfn data-lt="Relay Peers|Relay Peer" data-plurals="relay peers" id="dfn-relay-peers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Relay Peer</dfn></dt>
+      <dd>A <a data-link-type="dfn|abstract-op|event" href="#dfn-peers" class="internalDFN" id="ref-for-dfn-peers-1">peer</a> reachable on a fixed hostname, with the additional duties of <a href="#relay-peers" class="sec-ref"><bdi class="secno">12. </bdi>Relay Peers</a>.</dd>
+      <dt><dfn data-lt="relay rings|Relay ring" id="dfn-relay-rings" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Relay ring</dfn></dt>
+      <dd>The <a data-link-type="dfn|abstract-op|event" href="#dfn-relay-peers" class="internalDFN" id="ref-for-dfn-relay-peers-2">Relay Peers</a> of one subnetwork, addressed by consecutive node indices.</dd>
+      <dt><dfn data-lt="Revocable credentials|Revocable credential" id="dfn-revocable-credentials" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocable credential</dfn></dt>
+      <dd>A DID-bound credential carrying exactly one revocation commitment, used only to revoke the DID.</dd>
+      <dt><dfn data-lt="revocation commitments|commitment|commitments|Revocation commitment" id="dfn-revocation-commitments" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocation commitment</dfn></dt>
+      <dd>The hash of a <a data-link-type="dfn|abstract-op|event" href="#dfn-revocation-secrets" class="internalDFN" id="ref-for-dfn-revocation-secrets-1">revocation secret</a>, carried in credentials.</dd>
+      <dt><dfn data-lt="revocation secrets|Revocation secret" id="dfn-revocation-secrets" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocation secret</dfn></dt>
+      <dd>A secret <code>r</code>, known only to the holder or one delegate, whose disclosure revokes every DID carrying
+        its commitment. See <a href="#revocation" class="sec-ref"><bdi class="secno">10. </bdi>Revocation</a>.
+      </dd>
+      <dt><dfn data-lt="subnetworks|Subnetwork" id="dfn-subnetworks" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Subnetwork</dfn></dt>
+      <dd>A numbered part of a country ledger holding the revocations of the DIDs assigned to it. See
+        <a href="#subnetworks" class="sec-ref"><bdi class="secno">11. </bdi>Subnetworks</a>.
+      </dd>
+      <dt><dfn data-lt="suites|Suite" id="dfn-suites" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Suite</dfn></dt>
+      <dd>A named set of algorithms implementing the interface of <a href="#crypto-suites" class="sec-ref"><bdi class="secno">17. </bdi>Crypto Suites</a>, defined in
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>].
+      </dd>
+      <dt><dfn data-lt="trust bundles|Trust bundle" id="dfn-trust-bundles" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Trust bundle</dfn></dt>
+      <dd>The self-proving data a holder attaches to a presentation so that a verifier in another country can check it.
+        See <a href="#trust-bundles" class="sec-ref"><bdi class="secno">11.3 </bdi>Trust Bundles</a>.
+      </dd>
+      <dt><dfn data-lt="trust entries|Trust entry" id="dfn-trust-entries" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Trust entry</dfn></dt>
+      <dd>A CSCA entry, CSCA link entry, domain declaration, master list, ASC or AS revocation.</dd>
+      <dt><dfn data-lt="trust lists|Trust list" id="dfn-trust-lists" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Trust list</dfn></dt>
+      <dd>The set of CSCAs whose credentials a peer accepts. See <a href="#trust-list" class="sec-ref"><bdi class="secno">8. </bdi>Trust List</a>.</dd>
+      <dt><dfn data-lt="verifiers|Verifier" id="dfn-verifiers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Verifier</dfn></dt>
+      <dd>A party that verifies a <a data-link-type="dfn|abstract-op|event" href="#dfn-presentations" class="internalDFN" id="ref-for-dfn-presentations-1">presentation</a>.</dd>
+      <dt><dfn data-lt="Wallets|Wallet" id="dfn-wallets" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Wallet</dfn></dt>
+      <dd>The software of a <a data-link-type="dfn|abstract-op|event" href="#dfn-holder" class="internalDFN" id="ref-for-dfn-holder-2">holder</a>. A Wallet is a <a data-link-type="dfn|abstract-op|event" href="#dfn-peers" class="internalDFN" id="ref-for-dfn-peers-2">peer</a>.</dd>
+    </dl>
+  </section>
+
+  <section id="abbreviations"><div class="header-wrapper"><h3 id="x2-2-abbreviations"><bdi class="secno">2.2 </bdi>Abbreviations</h3><a class="self-link" href="#abbreviations" aria-label="Permalink for Section 2.2"></a></div>
+    
+    <table class="simple">
+      <tbody>
+      <tr><td>AS</td><td>Attestation Signer</td></tr>
+      <tr><td>ASC</td><td>Attestation Signer Certificate</td></tr>
+      <tr><td>CSCA</td><td>Country Signing Certification Authority</td></tr>
+      <tr><td>DID</td><td>Decentralized Identifier [<cite><a class="bibref" data-link-type="biblio" href="#bib-didcore" title="Decentralized Identifiers (DIDs) v1.0">DIDCORE</a></cite>]</td></tr>
+      <tr><td>DNSSEC</td><td>Domain Name System Security Extensions</td></tr>
+      <tr><td>HSM</td><td>Hardware security module</td></tr>
+      <tr><td>SRV</td><td>DNS service record [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2782" title="A DNS RR for specifying the location of services (DNS SRV)">RFC2782</a></cite>]</td></tr>
+      <tr><td>TLS</td><td>Transport Layer Security</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="constants"><div class="header-wrapper"><h3 id="x2-3-constants"><bdi class="secno">2.3 </bdi>Constants</h3><a class="self-link" href="#constants" aria-label="Permalink for Section 2.3"></a></div>
+    
+    <table class="simple">
+      <thead>
+      <tr><th>Name</th><th>Value</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><code>MAX_DELEGATES</code></td><td>3</td><td>Maximum number of delegates per DID</td></tr>
+      <tr><td><code>SUBNETWORK_SIZE</code></td><td>National policy</td><td>Number of DIDs assigned to a subnetwork before
+        the next one opens
+      </td></tr>
+      <tr><td><code>N</code></td><td>3</td><td>Number of Relay Peers a new entry is propagated to</td></tr>
+      <tr><td><code>MAX_MISSES</code></td><td>3 (default)</td><td>Consecutive misses after which ring traversal assumes
+        the end of the ring
+      </td></tr>
+      </tbody>
+    </table>
+  </section>
 </section>
 
 <section id="overview" class="informative"><div class="header-wrapper"><h2 id="x3-overview"><bdi class="secno">3. </bdi>Overview</h2><a class="self-link" href="#overview" aria-label="Permalink for Section 3."></a></div><p><em>This section is non-normative.</em></p>
@@ -367,7 +472,7 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
     <ol>
       <li>Strip <code>did:ssimpl:</code> and Multibase-decode [<cite><a class="bibref" data-link-type="biblio" href="#bib-multibase" title="The Multibase Data Format">Multibase</a></cite>] the remainder.</li>
       <li>Bytes 0–2 <em class="rfc2119">MUST</em> be a valid ISO 3166-1 alpha-3 country code [<cite><a class="bibref" data-link-type="biblio" href="#bib-iso3166" title="ISO 3166-1: Codes for the representation of names of countries — Part 1: Country codes">ISO3166</a></cite>].</li>
-      <li>Bytes 3–4 are the <a data-link-type="dfn|abstract-op|event" href="#dfn-subnetwork" class="internalDFN" id="ref-for-dfn-subnetwork-1">subnetwork</a> number.</li>
+      <li>Bytes 3–4 are the <a data-link-type="dfn|abstract-op|event" href="#dfn-subnetworks" class="internalDFN" id="ref-for-dfn-subnetworks-2">subnetwork</a> number.</li>
       <li>Byte 5 is the suite. It <em class="rfc2119">MUST</em> be registered and not broken; otherwise the DID is unsupported. Every holder
         signature for the DID <em class="rfc2119">MUST</em> use this suite, and a DID <em class="rfc2119">MUST NOT</em> be created under a deprecated suite.
       </li>
@@ -391,7 +496,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       <tbody>
       <tr><td>0</td><td>DID keypairs</td><td>DID generation, starting at 0</td></tr>
       <tr><td>1</td><td>Keys of <a data-link-type="dfn|abstract-op|event" href="#dfn-anonymous-credentials" class="internalDFN" id="ref-for-dfn-anonymous-credentials-1">anonymous credentials</a></td><td>Counter</td></tr>
-      <tr><td>2</td><td>The holder's <a data-link-type="dfn|abstract-op|event" href="#dfn-revocation-secret" class="internalDFN" id="ref-for-dfn-revocation-secret-1">revocation secret</a></td><td>In-person identification counter</td></tr>
+      <tr><td>2</td><td>The holder's <a data-link-type="dfn|abstract-op|event" href="#dfn-revocation-secrets" class="internalDFN" id="ref-for-dfn-revocation-secrets-2">revocation secret</a></td><td>In-person identification counter</td></tr>
       </tbody>
     </table>
   </section>
@@ -399,8 +504,8 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
 <section id="credentials"><div class="header-wrapper"><h2 id="x5-credentials"><bdi class="secno">5. </bdi>Credentials</h2><a class="self-link" href="#credentials" aria-label="Permalink for Section 5."></a></div>
   
-  <p>A <dfn data-plurals="credentials" id="dfn-credential" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">credential</dfn> is a set of claims about a subject key, signed by an <a data-link-type="dfn|abstract-op|event" href="#dfn-attestation-signers" class="internalDFN" id="ref-for-dfn-attestation-signers-2">Attestation Signer</a>. Credentials
-    are never stored on a ledger. A <a data-link-type="dfn|abstract-op|event" href="#dfn-holder" class="internalDFN" id="ref-for-dfn-holder-2">holder</a> obtains an <a data-link-type="dfn|abstract-op|event" href="#dfn-identity-credential" class="internalDFN" id="ref-for-dfn-identity-credential-1">identity credential</a> in person.</p>
+  <p>A credential is a set of claims about a subject key, signed by an <a data-link-type="dfn|abstract-op|event" href="#dfn-attestation-signers" class="internalDFN" id="ref-for-dfn-attestation-signers-4">Attestation Signer</a>. Credentials
+    are never stored on a ledger. A <a data-link-type="dfn|abstract-op|event" href="#dfn-holder" class="internalDFN" id="ref-for-dfn-holder-3">holder</a> obtains an <a data-link-type="dfn|abstract-op|event" href="#dfn-identity-credentials" class="internalDFN" id="ref-for-dfn-identity-credentials-1">identity credential</a> in person.</p>
 
   <section id="credential-structure"><div class="header-wrapper"><h3 id="x5-1-structure"><bdi class="secno">5.1 </bdi>Structure</h3><a class="self-link" href="#credential-structure" aria-label="Permalink for Section 5.1"></a></div>
     
@@ -428,7 +533,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
         be absent from anonymous credentials.
       </td></tr>
       <tr><td><code>signature</code></td><td>Signature envelope of an Attestation Signer, referencing its
-        <a data-link-type="dfn|abstract-op|event" href="#dfn-attestation-signer-certificate" class="internalDFN" id="ref-for-dfn-attestation-signer-certificate-1">Attestation Signer Certificate</a> by hash.
+        <a data-link-type="dfn|abstract-op|event" href="#dfn-asc" class="internalDFN" id="ref-for-dfn-asc-2">Attestation Signer Certificate</a> by hash.
       </td></tr>
       </tbody>
     </table>
@@ -437,15 +542,15 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
   <section id="credential-types"><div class="header-wrapper"><h3 id="x5-2-credential-types"><bdi class="secno">5.2 </bdi>Credential Types</h3><a class="self-link" href="#credential-types" aria-label="Permalink for Section 5.2"></a></div>
     
     <dl>
-      <dt><dfn id="dfn-identity-credential" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Identity credential</dfn></dt>
+      <dt>Identity credential</dt>
       <dd>Subject: a DID. Claims: at least Full Name, Date of Birth and Country of Birth. Carries the commitments of
         the holder and of at most <code>MAX_DELEGATES</code> (3) delegates; issuers <em class="rfc2119">MUST NOT</em> sign more.
       </dd>
-      <dt><dfn data-lt="anonymous credentials|Anonymous credential" id="dfn-anonymous-credentials" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Anonymous credential</dfn></dt>
+      <dt>Anonymous credential</dt>
       <dd>Subject: a purpose-1 key. Types include <code>Humanhood</code> (no claims) and <code>Adulthood</code>. Not
         revocable. <em class="rfc2119">MUST</em> be signed by a single country-level Attestation Signer and <em class="rfc2119">MUST</em> carry only coarse claims.
       </dd>
-      <dt><dfn data-lt="Revocable credentials|Revocable credential" id="dfn-revocable-credentials" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocable credential</dfn></dt>
+      <dt>Revocable credential</dt>
       <dd>Subject: a DID. Carries exactly one commitment. One is issued for the holder and one for each delegate. Its
         <code>exp</code> <em class="rfc2119">MUST</em> equal <code>hardLimit</code>. It is used only in a revocation.
       </dd>
@@ -461,20 +566,20 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
   <section id="presentations"><div class="header-wrapper"><h3 id="x5-4-presentations"><bdi class="secno">5.4 </bdi>Presentations</h3><a class="self-link" href="#presentations" aria-label="Permalink for Section 5.4"></a></div>
     
-    <p>A <dfn id="dfn-presentation" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">presentation</dfn> proves possession of a credential, revealing only chosen claims. It is created and
+    <p>A presentation proves possession of a credential, revealing only chosen claims. It is created and
       verified by the suite: <code>suite.createPresentation( credentials, disclosedClaims, holderKey, challenge
       )</code> and <code>suite.verifyPresentation( presentation, challenge )</code>. The challenge is chosen by the
       verifier and <em class="rfc2119">MUST</em> include a nonce, the verifier's identity, the verifier's country and a time. When a presentation
-      carries a <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-bundle" class="internalDFN" id="ref-for-dfn-trust-bundle-1">trust bundle</a> is defined in <a href="#trust-bundles" class="sec-ref"><bdi class="secno">11.3 </bdi>Trust Bundles</a>.</p>
+      carries a <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-bundles" class="internalDFN" id="ref-for-dfn-trust-bundles-1">trust bundle</a> is defined in <a href="#trust-bundles" class="sec-ref"><bdi class="secno">11.3 </bdi>Trust Bundles</a>.</p>
   </section>
 
   <section id="verification-procedure"><div class="header-wrapper"><h3 id="x5-5-verification-procedure"><bdi class="secno">5.5 </bdi>Verification Procedure</h3><a class="self-link" href="#verification-procedure" aria-label="Permalink for Section 5.5"></a></div>
     
-    <p>A <a data-link-type="dfn|abstract-op|event" href="#dfn-verifier" class="internalDFN" id="ref-for-dfn-verifier-1">verifier</a> <em class="rfc2119">MUST</em> perform all steps; a presentation is valid only if every step succeeds.</p>
+    <p>A <a data-link-type="dfn|abstract-op|event" href="#dfn-verifiers" class="internalDFN" id="ref-for-dfn-verifiers-1">verifier</a> <em class="rfc2119">MUST</em> perform all steps; a presentation is valid only if every step succeeds.</p>
     <ol>
       <li>The suite is registered and supported.</li>
-      <li>Every credential signature verifies under its ASC; the ASC verifies under a <a data-link-type="dfn|abstract-op|event" href="#dfn-csca" class="internalDFN" id="ref-for-dfn-csca-1">CSCA</a> in the verifier's
-        <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-list" class="internalDFN" id="ref-for-dfn-trust-list-1">trust list</a> and permits the credential type; <code>issuedAt</code> lies within the ASC's validity and
+      <li>Every credential signature verifies under its ASC; the ASC verifies under a <a data-link-type="dfn|abstract-op|event" href="#dfn-cscas" class="internalDFN" id="ref-for-dfn-cscas-2">CSCA</a> in the verifier's
+        <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-lists" class="internalDFN" id="ref-for-dfn-trust-lists-1">trust list</a> and permits the credential type; <code>issuedAt</code> lies within the ASC's validity and
         before any revocation of its Attestation Signer, checked locally or with a proof.
       </li>
       <li>The current time is before <code>exp</code> and, where present, <code>hardLimit</code>.</li>
@@ -528,19 +633,19 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
 <section id="issuers"><div class="header-wrapper"><h2 id="x7-issuers"><bdi class="secno">7. </bdi>Issuers</h2><a class="self-link" href="#issuers" aria-label="Permalink for Section 7."></a></div>
   
-  <p>An <a data-link-type="dfn|abstract-op|event" href="#dfn-issuer" class="internalDFN" id="ref-for-dfn-issuer-1">issuer</a> authenticates persons and signs credentials. It has no other role in the protocol, and in
+  <p>An <a data-link-type="dfn|abstract-op|event" href="#dfn-issuers" class="internalDFN" id="ref-for-dfn-issuers-2">issuer</a> authenticates persons and signs credentials. It has no other role in the protocol, and in
     particular cannot revoke holders.</p>
 
   <section id="csca-and-as"><div class="header-wrapper"><h3 id="x7-1-key-hierarchy"><bdi class="secno">7.1 </bdi>Key Hierarchy</h3><a class="self-link" href="#csca-and-as" aria-label="Permalink for Section 7.1"></a></div>
     
     <dl>
-      <dt><dfn id="dfn-csca" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">CSCA</dfn></dt>
+      <dt>CSCA</dt>
       <dd>The country's root key. It <em class="rfc2119">MUST</em> be a post-quantum suite key. CSCA rollover <em class="rfc2119">MUST</em> use a link entry signed by
         the previous CSCA.
       </dd>
-      <dt><dfn data-lt="Attestation Signers|Attestation Signer" data-plurals="attestation signers" id="dfn-attestation-signers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Attestation Signer</dfn></dt>
+      <dt>Attestation Signer</dt>
       <dd>A delegated signing key.</dd>
-      <dt><dfn id="dfn-attestation-signer-certificate" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Attestation Signer Certificate</dfn> (ASC)</dt>
+      <dt>Attestation Signer Certificate (ASC)</dt>
       <dd>Signed by the CSCA; contains the Attestation Signer's public key, suite, validity period and permitted
         credential types. Its certificate profile <em class="rfc2119">MUST</em> differ from that of travel-document signers.
       </dd>
@@ -557,14 +662,14 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
         Wallet forms a new DID; the issuer <em class="rfc2119">MUST NOT</em> issue an identity credential for a DID issued before, except by
         renewal.
       </li>
-      <li>The <a data-link-type="dfn|abstract-op|event" href="#dfn-wallet" class="internalDFN" id="ref-for-dfn-wallet-1">Wallet</a> derives the DID keypair and its revocation secret. Each delegate supplies only the commitment of
+      <li>The <a data-link-type="dfn|abstract-op|event" href="#dfn-wallets" class="internalDFN" id="ref-for-dfn-wallets-1">Wallet</a> derives the DID keypair and its revocation secret. Each delegate supplies only the commitment of
         its own secret.
       </li>
       <li>The Wallet sends the DID, public key, proof of possession and all commitments. The private key, mnemonic and
         secret <em class="rfc2119">MUST NOT</em> leave the Wallet.
       </li>
       <li>An Attestation Signer signs the identity credential and one Revocable credential per commitment.</li>
-      <li>The issuer hands the Wallet the country's CSCA and current <a data-link-type="dfn|abstract-op|event" href="#dfn-domain-declaration" class="internalDFN" id="ref-for-dfn-domain-declaration-1">domain declaration</a>.</li>
+      <li>The issuer hands the Wallet the country's CSCA and current <a data-link-type="dfn|abstract-op|event" href="#dfn-domain-declarations" class="internalDFN" id="ref-for-dfn-domain-declarations-1">domain declaration</a>.</li>
       <li>The Wallet shows the mnemonic and the secret to the holder for offline storage.</li>
     </ol>
   </section>
@@ -592,12 +697,12 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
 <section id="trust-list"><div class="header-wrapper"><h2 id="x8-trust-list"><bdi class="secno">8. </bdi>Trust List</h2><a class="self-link" href="#trust-list" aria-label="Permalink for Section 8."></a></div>
   
-  <p>The <dfn id="dfn-trust-list" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">trust list</dfn> of a peer is the set of CSCAs it accepts:</p>
+  <p>The trust list of a peer is the set of CSCAs it accepts:</p>
   <ul>
     <li><strong>Own country:</strong> a Wallet receives its country's CSCA and domain declaration at in-person
       issuance. A Relay Peer <em class="rfc2119">MUST</em> be configured with the CSCA out of band. Rollovers are followed through link entries.
     </li>
-    <li><strong>Foreign countries:</strong> a CSCA listed in the current <dfn id="dfn-master-list" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">master list</dfn> of the own country,
+    <li><strong>Foreign countries:</strong> a CSCA listed in the current master list of the own country,
       signed by the own country's CSCA.
     </li>
   </ul>
@@ -608,7 +713,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
   <section id="country-ledgers"><div class="header-wrapper"><h3 id="x9-1-country-ledgers"><bdi class="secno">9.1 </bdi>Country Ledgers</h3><a class="self-link" href="#country-ledgers" aria-label="Permalink for Section 9.1"></a></div>
     
-    <p>Each country has one <dfn id="dfn-country-ledger" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">country ledger</dfn>. Its entries are self-proving; anyone <em class="rfc2119">MAY</em> submit them. It holds:
+    <p>Each country has one country ledger. Its entries are self-proving; anyone <em class="rfc2119">MAY</em> submit them. It holds:
     </p>
     <table class="simple">
       <thead>
@@ -617,7 +722,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       <tbody>
       <tr><td>CSCA entry, CSCA link entry</td><td>CSCA (link: previous CSCA)</td><td><code>hash(CSCA public key)</code>
       </td><td>Country</td></tr>
-      <tr><td><a data-link-type="dfn|abstract-op|event" href="#dfn-master-list" class="internalDFN" id="ref-for-dfn-master-list-1">Master list</a></td><td>CSCA</td><td><code>hash(CSCA public key) || "masterlist"</code></td>
+      <tr><td><a data-link-type="dfn|abstract-op|event" href="#dfn-master-lists" class="internalDFN" id="ref-for-dfn-master-lists-1">Master list</a></td><td>CSCA</td><td><code>hash(CSCA public key) || "masterlist"</code></td>
         <td>Country</td></tr>
       <tr><td>Domain declaration</td><td>CSCA</td><td><code>hash(CSCA public key) || "domain"</code></td>
         <td>Country</td></tr>
@@ -626,9 +731,9 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       <tr><td>Revocation</td><td>Self-proving</td><td>Commitment</td><td>Subnetwork</td></tr>
       </tbody>
     </table>
-    <p>A <dfn id="dfn-domain-declaration" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">domain declaration</dfn> states the DNS domain of the country's Relay Peers. CSCA entries, CSCA link
-      entries, domain declarations, master lists, ASCs and AS revocations are together called <dfn data-plurals="trust entry" id="dfn-trust-entries" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">trust
-      entries</dfn>. They are never trusted on receipt: every trust entry <em class="rfc2119">MUST</em> be verified against its signature, up
+    <p>A domain declaration states the DNS domain of the country's Relay Peers. CSCA entries, CSCA link
+      entries, domain declarations, master lists, ASCs and AS revocations are together called trust
+      entries. They are never trusted on receipt: every trust entry <em class="rfc2119">MUST</em> be verified against its signature, up
       to the peer's configured own-country CSCA or, for a foreign country, a CSCA in the own country's master list.</p>
   </section>
 
@@ -659,15 +764,15 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
     
     <p>The authoritative state of a subnetwork is the union of all valid entries held by its peers, after pruning.
       A peer <em class="rfc2119">MUST</em>, when at least two Relay Peers of a subnetwork are reachable, obtain deltas from at least two and
-      compare roots. On a mismatch it <em class="rfc2119">MUST</em> traverse the <a data-link-type="dfn|abstract-op|event" href="#dfn-relay-ring" class="internalDFN" id="ref-for-dfn-relay-ring-1">relay ring</a>, request full deltas, validate all entries,
+      compare roots. On a mismatch it <em class="rfc2119">MUST</em> traverse the <a data-link-type="dfn|abstract-op|event" href="#dfn-relay-rings" class="internalDFN" id="ref-for-dfn-relay-rings-1">relay ring</a>, request full deltas, validate all entries,
       merge the valid ones and recompute the root.</p>
   </section>
 </section>
 
 <section id="revocation"><div class="header-wrapper"><h2 id="x10-revocation"><bdi class="secno">10. </bdi>Revocation</h2><a class="self-link" href="#revocation" aria-label="Permalink for Section 10."></a></div>
   
-  <p>A <dfn id="dfn-revocation-secret" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">revocation secret</dfn> <code>r</code> is known only to the holder or one delegate. Its hash is a
-    <dfn data-lt="revocation commitments|revocation commitment" id="dfn-revocation-commitments" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">revocation commitment</dfn>. A revocation is:</p>
+  <p>A revocation secret <code>r</code> is known only to the holder or one delegate. Its hash is a
+    revocation commitment. A revocation is:</p>
   <pre class="nohighlight">Revocation = { "revocable": RevocableCredential, "secret": r }</pre>
   <p>A peer <em class="rfc2119">MUST</em> accept a revocation if and only if its <a data-link-type="dfn|abstract-op|event" href="#dfn-revocable-credentials" class="internalDFN" id="ref-for-dfn-revocable-credentials-1">Revocable credential</a> passes the verification procedure
     apart from key possession and revocation status, and <code>suite.hash(secret)</code> equals its commitment. Every
@@ -679,7 +784,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
   <section id="subnetwork-assignment"><div class="header-wrapper"><h3 id="x11-1-assignment"><bdi class="secno">11.1 </bdi>Assignment</h3><a class="self-link" href="#subnetwork-assignment" aria-label="Permalink for Section 11.1"></a></div>
     
-    <p>A <dfn id="dfn-subnetwork" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">subnetwork</dfn> is a numbered part of a country ledger. The issuer assigns each new DID to the
+    <p>A subnetwork is a numbered part of a country ledger. The issuer assigns each new DID to the
       country's open subnetwork; once <code>SUBNETWORK_SIZE</code> DIDs (national policy) have been assigned, the next
       number opens. Numbers start at 0, are sequential and <em class="rfc2119">MUST NOT</em> be reused. A revocation belongs to the subnetwork
       in its Revocable credential; a peer <em class="rfc2119">MUST</em> reject a revocation stored under any other subnetwork.</p>
@@ -696,12 +801,12 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
   <section id="trust-bundles"><div class="header-wrapper"><h3 id="x11-3-trust-bundles"><bdi class="secno">11.3 </bdi>Trust Bundles</h3><a class="self-link" href="#trust-bundles" aria-label="Permalink for Section 11.3"></a></div>
     
-    <p>A <dfn id="dfn-trust-bundle" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">trust bundle</dfn> consists of the holder's CSCA entry, current domain declaration,
+    <p>A trust bundle consists of the holder's CSCA entry, current domain declaration,
       the ASCs of its credentials, and non-membership proofs for its commitments (against its subnetwork root) and
       for AS revocations of its Attestation Signers (against the trust root). A presentation to a verifier whose
       country, as stated in the challenge, differs from the country of the presented credentials <em class="rfc2119">MUST</em> carry a trust
       bundle; towards a verifier of the same country it <em class="rfc2119">MAY</em>. A verifier <em class="rfc2119">MUST</em> verify every element as
-      it would from a ledger, <em class="rfc2119">MUST</em> accept the presented CSCA only if it is in its own <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-list" class="internalDFN" id="ref-for-dfn-trust-list-2">trust list</a>, and <em class="rfc2119">MUST</em> check
+      it would from a ledger, <em class="rfc2119">MUST</em> accept the presented CSCA only if it is in its own <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-lists" class="internalDFN" id="ref-for-dfn-trust-lists-2">trust list</a>, and <em class="rfc2119">MUST</em> check
       that the roots are current; for a foreign country, by obtaining them from at least two Relay Peers of the
       presented domain.</p>
   </section>
@@ -709,9 +814,9 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
 
 <section id="relay-peers"><div class="header-wrapper"><h2 id="x12-relay-peers"><bdi class="secno">12. </bdi>Relay Peers</h2><a class="self-link" href="#relay-peers" aria-label="Permalink for Section 12."></a></div>
   
-  <p>The Relay Peers of a subnetwork form a <dfn id="dfn-relay-ring" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">relay ring</dfn>. A <a data-link-type="dfn|abstract-op|event" href="#dfn-relay-peer" class="internalDFN" id="ref-for-dfn-relay-peer-1">Relay Peer</a> <em class="rfc2119">MUST</em>:</p>
+  <p>The Relay Peers of a subnetwork form a relay ring. A <a data-link-type="dfn|abstract-op|event" href="#dfn-relay-peers" class="internalDFN" id="ref-for-dfn-relay-peers-3">Relay Peer</a> <em class="rfc2119">MUST</em>:</p>
   <ul>
-    <li>validate before storing every revocation for the subnetworks it serves and every <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-entries" class="internalDFN" id="ref-for-dfn-trust-entries-1">trust entry</a> of its
+    <li>validate before storing every revocation for the subnetworks it serves and every <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-entries" class="internalDFN" id="ref-for-dfn-trust-entries-2">trust entry</a> of its
       country, rejecting anything that fails validation;
     </li>
     <li>reject revocations for other subnetworks with <code>421 Misdirected Request</code>;</li>
@@ -826,7 +931,7 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
     and test vectors. Every DID, credential, envelope and entry names its suite.
     Credentials <em class="rfc2119">MUST NOT</em> be issued under a deprecated suite.</p>
   <p>Every implementation <em class="rfc2119">MUST</em> support the mandatory suite <code>0x01</code> of [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>]. Only post-quantum
-    <a data-link-type="dfn|abstract-op|event" href="#dfn-suite" class="internalDFN" id="ref-for-dfn-suite-1">suites</a> are permitted.</p>
+    <a data-link-type="dfn|abstract-op|event" href="#dfn-suites" class="internalDFN" id="ref-for-dfn-suites-3">suites</a> are permitted.</p>
 </section>
 
 
@@ -854,126 +959,7 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
     </dd></dl>
   </section></section><p id="back-to-top">
     <a href="#title"><span aria-hidden="true">↑</span> Back to Top</a>
-  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-holder" aria-label="Details for definition: Holder">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-holder" aria-label="Permalink for definition: Holder. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-holder-1" title="§ 2. Terminology">§ 2. Terminology</a> 
-    </li><li>
-      <a href="#ref-for-dfn-holder-2" title="§ 5. Credentials">§ 5. Credentials</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-wallet" aria-label="Details for definition: Wallet">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-wallet" aria-label="Permalink for definition: Wallet. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-wallet-1" title="§ 7.2 In-Person Issuance">§ 7.2 In-Person Issuance</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-peer" aria-label="Details for definition: Peer">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-peer" aria-label="Permalink for definition: Peer. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-peer-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-peer-2" title="Reference 2">(2)</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-relay-peer" aria-label="Details for definition: Relay Peer">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-relay-peer" aria-label="Permalink for definition: Relay Peer. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-relay-peer-1" title="§ 12. Relay Peers">§ 12. Relay Peers</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-issuer" aria-label="Details for definition: Issuer">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-issuer" aria-label="Permalink for definition: Issuer. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-issuer-1" title="§ 7. Issuers">§ 7. Issuers</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-verifier" aria-label="Details for definition: Verifier">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-verifier" aria-label="Permalink for definition: Verifier. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-verifier-1" title="§ 5.5 Verification Procedure">§ 5.5 Verification Procedure</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-suite" aria-label="Details for definition: Suite">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-suite" aria-label="Permalink for definition: Suite. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-suite-1" title="§ 17. Crypto Suites">§ 17. Crypto Suites</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-credential" aria-label="Details for definition: credential">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-credential" aria-label="Permalink for definition: credential. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-credential-1" title="§ 2. Terminology">§ 2. Terminology</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-identity-credential" aria-label="Details for definition: Identity credential">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-identity-credential" aria-label="Permalink for definition: Identity credential. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-identity-credential-1" title="§ 5. Credentials">§ 5. Credentials</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-anonymous-credentials" aria-label="Details for definition: Anonymous credential">
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-anonymous-credentials" aria-label="Details for definition: Anonymous credential">
       <span class="caret"></span>
       <div>
         <a class="self-link" href="#dfn-anonymous-credentials" aria-label="Permalink for definition: Anonymous credential. Activate to close this dialog.">Permalink</a>
@@ -984,6 +970,239 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
       <ul class="dfn-panel-refs">
     <li>
       <a href="#ref-for-dfn-anonymous-credentials-1" title="§ 4.4 Key Derivation">§ 4.4 Key Derivation</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-attestation-signers" aria-label="Details for definition: Attestation Signer">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-attestation-signers" aria-label="Permalink for definition: Attestation Signer. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-attestation-signers-1" title="§ 2.1 Terms">§ 2.1 Terms</a> <a href="#ref-for-dfn-attestation-signers-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-attestation-signers-3" title="Reference 3">(3)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-attestation-signers-4" title="§ 5. Credentials">§ 5. Credentials</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-asc" aria-label="Details for definition: Attestation Signer Certificate">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-asc" aria-label="Permalink for definition: Attestation Signer Certificate. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-asc-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li><li>
+      <a href="#ref-for-dfn-asc-2" title="§ 5.1 Structure">§ 5.1 Structure</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-country-ledgers" aria-label="Details for definition: Country ledger">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-country-ledgers" aria-label="Permalink for definition: Country ledger. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-country-ledgers-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-credentials" aria-label="Details for definition: Credential">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-credentials" aria-label="Permalink for definition: Credential. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-credentials-1" title="§ 2.1 Terms">§ 2.1 Terms</a> <a href="#ref-for-dfn-credentials-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-credentials-3" title="Reference 3">(3)</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-cscas" aria-label="Details for definition: CSCA">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-cscas" aria-label="Permalink for definition: CSCA. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-cscas-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li><li>
+      <a href="#ref-for-dfn-cscas-2" title="§ 5.5 Verification Procedure">§ 5.5 Verification Procedure</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-dids" aria-label="Details for definition: DID">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-dids" aria-label="Permalink for definition: DID. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-dids-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-domain-declarations" aria-label="Details for definition: Domain declaration">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-domain-declarations" aria-label="Permalink for definition: Domain declaration. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-domain-declarations-1" title="§ 7.2 In-Person Issuance">§ 7.2 In-Person Issuance</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-holder" aria-label="Details for definition: Holder">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-holder" aria-label="Permalink for definition: Holder. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-holder-1" title="§ 2.1 Terms">§ 2.1 Terms</a> <a href="#ref-for-dfn-holder-2" title="Reference 2">(2)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-holder-3" title="§ 5. Credentials">§ 5. Credentials</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-identity-credentials" aria-label="Details for definition: Identity credential">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-identity-credentials" aria-label="Permalink for definition: Identity credential. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-identity-credentials-1" title="§ 5. Credentials">§ 5. Credentials</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-issuers" aria-label="Details for definition: Issuer">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-issuers" aria-label="Permalink for definition: Issuer. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-issuers-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li><li>
+      <a href="#ref-for-dfn-issuers-2" title="§ 7. Issuers">§ 7. Issuers</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-key-hashes" aria-label="Details for definition: Key-hash">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-key-hashes" aria-label="Permalink for definition: Key-hash. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-key-hashes-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-licensed-issuers" aria-label="Details for definition: Licensed issuer">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-licensed-issuers" aria-label="Permalink for definition: Licensed issuer. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-licensed-issuers-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-master-lists" aria-label="Details for definition: Master list">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-master-lists" aria-label="Permalink for definition: Master list. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-master-lists-1" title="§ 9.1 Country Ledgers">§ 9.1 Country Ledgers</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-peers" aria-label="Details for definition: Peer">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-peers" aria-label="Permalink for definition: Peer. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-peers-1" title="§ 2.1 Terms">§ 2.1 Terms</a> <a href="#ref-for-dfn-peers-2" title="Reference 2">(2)</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-presentations" aria-label="Details for definition: Presentation">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-presentations" aria-label="Permalink for definition: Presentation. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-presentations-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-relay-peers" aria-label="Details for definition: Relay Peer">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-relay-peers" aria-label="Permalink for definition: Relay Peer. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-relay-peers-1" title="§ 2.1 Terms">§ 2.1 Terms</a> <a href="#ref-for-dfn-relay-peers-2" title="Reference 2">(2)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-relay-peers-3" title="§ 12. Relay Peers">§ 12. Relay Peers</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-relay-rings" aria-label="Details for definition: Relay ring">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-relay-rings" aria-label="Permalink for definition: Relay ring. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-relay-rings-1" title="§ 9.4 Reconciliation">§ 9.4 Reconciliation</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocable-credentials" aria-label="Details for definition: Revocable credential">
@@ -999,144 +1218,10 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
       <a href="#ref-for-dfn-revocable-credentials-1" title="§ 10. Revocation">§ 10. Revocation</a> 
     </li>
   </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-presentation" aria-label="Details for definition: presentation">
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocation-commitments" aria-label="Details for definition: Revocation commitment">
       <span class="caret"></span>
       <div>
-        <a class="self-link" href="#dfn-presentation" aria-label="Permalink for definition: presentation. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-presentation-1" title="§ 2. Terminology">§ 2. Terminology</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-csca" aria-label="Details for definition: CSCA">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-csca" aria-label="Permalink for definition: CSCA. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-csca-1" title="§ 5.5 Verification Procedure">§ 5.5 Verification Procedure</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-attestation-signers" aria-label="Details for definition: Attestation Signer">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-attestation-signers" aria-label="Permalink for definition: Attestation Signer. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-attestation-signers-1" title="§ 2. Terminology">§ 2. Terminology</a> 
-    </li><li>
-      <a href="#ref-for-dfn-attestation-signers-2" title="§ 5. Credentials">§ 5. Credentials</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-attestation-signer-certificate" aria-label="Details for definition: Attestation Signer Certificate">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-attestation-signer-certificate" aria-label="Permalink for definition: Attestation Signer Certificate. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-attestation-signer-certificate-1" title="§ 5.1 Structure">§ 5.1 Structure</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-trust-list" aria-label="Details for definition: trust list">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-trust-list" aria-label="Permalink for definition: trust list. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-trust-list-1" title="§ 5.5 Verification Procedure">§ 5.5 Verification Procedure</a> 
-    </li><li>
-      <a href="#ref-for-dfn-trust-list-2" title="§ 11.3 Trust Bundles">§ 11.3 Trust Bundles</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-master-list" aria-label="Details for definition: master list">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-master-list" aria-label="Permalink for definition: master list. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-master-list-1" title="§ 9.1 Country Ledgers">§ 9.1 Country Ledgers</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-country-ledger" aria-label="Details for definition: country ledger">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-country-ledger" aria-label="Permalink for definition: country ledger. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-country-ledger-1" title="§ 2. Terminology">§ 2. Terminology</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-domain-declaration" aria-label="Details for definition: domain declaration">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-domain-declaration" aria-label="Permalink for definition: domain declaration. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-domain-declaration-1" title="§ 7.2 In-Person Issuance">§ 7.2 In-Person Issuance</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-trust-entries" aria-label="Details for definition: trust entries">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-trust-entries" aria-label="Permalink for definition: trust entries. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-trust-entries-1" title="§ 12. Relay Peers">§ 12. Relay Peers</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocation-secret" aria-label="Details for definition: revocation secret">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-revocation-secret" aria-label="Permalink for definition: revocation secret. Activate to close this dialog.">Permalink</a>
-         
-        
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul class="dfn-panel-refs">
-    <li>
-      <a href="#ref-for-dfn-revocation-secret-1" title="§ 4.4 Key Derivation">§ 4.4 Key Derivation</a> 
-    </li>
-  </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocation-commitments" aria-label="Details for definition: revocation commitment">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-revocation-commitments" aria-label="Permalink for definition: revocation commitment. Activate to close this dialog.">Permalink</a>
+        <a class="self-link" href="#dfn-revocation-commitments" aria-label="Permalink for definition: Revocation commitment. Activate to close this dialog.">Permalink</a>
          
         
       </div>
@@ -1146,43 +1231,118 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
       <a href="#ref-for-dfn-revocation-commitments-1" title="§ 5.1 Structure">§ 5.1 Structure</a> 
     </li>
   </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-subnetwork" aria-label="Details for definition: subnetwork">
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocation-secrets" aria-label="Details for definition: Revocation secret">
       <span class="caret"></span>
       <div>
-        <a class="self-link" href="#dfn-subnetwork" aria-label="Permalink for definition: subnetwork. Activate to close this dialog.">Permalink</a>
+        <a class="self-link" href="#dfn-revocation-secrets" aria-label="Permalink for definition: Revocation secret. Activate to close this dialog.">Permalink</a>
          
         
       </div>
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-subnetwork-1" title="§ 4.3 Decoding">§ 4.3 Decoding</a> 
+      <a href="#ref-for-dfn-revocation-secrets-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li><li>
+      <a href="#ref-for-dfn-revocation-secrets-2" title="§ 4.4 Key Derivation">§ 4.4 Key Derivation</a> 
     </li>
   </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-trust-bundle" aria-label="Details for definition: trust bundle">
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-subnetworks" aria-label="Details for definition: Subnetwork">
       <span class="caret"></span>
       <div>
-        <a class="self-link" href="#dfn-trust-bundle" aria-label="Permalink for definition: trust bundle. Activate to close this dialog.">Permalink</a>
+        <a class="self-link" href="#dfn-subnetworks" aria-label="Permalink for definition: Subnetwork. Activate to close this dialog.">Permalink</a>
          
         
       </div>
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-trust-bundle-1" title="§ 5.4 Presentations">§ 5.4 Presentations</a> 
+      <a href="#ref-for-dfn-subnetworks-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li><li>
+      <a href="#ref-for-dfn-subnetworks-2" title="§ 4.3 Decoding">§ 4.3 Decoding</a> 
     </li>
   </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-relay-ring" aria-label="Details for definition: relay ring">
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-suites" aria-label="Details for definition: Suite">
       <span class="caret"></span>
       <div>
-        <a class="self-link" href="#dfn-relay-ring" aria-label="Permalink for definition: relay ring. Activate to close this dialog.">Permalink</a>
+        <a class="self-link" href="#dfn-suites" aria-label="Permalink for definition: Suite. Activate to close this dialog.">Permalink</a>
          
         
       </div>
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-relay-ring-1" title="§ 9.4 Reconciliation">§ 9.4 Reconciliation</a> 
+      <a href="#ref-for-dfn-suites-1" title="§ 2.1 Terms">§ 2.1 Terms</a> <a href="#ref-for-dfn-suites-2" title="Reference 2">(2)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-suites-3" title="§ 17. Crypto Suites">§ 17. Crypto Suites</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-trust-bundles" aria-label="Details for definition: Trust bundle">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-trust-bundles" aria-label="Permalink for definition: Trust bundle. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-trust-bundles-1" title="§ 5.4 Presentations">§ 5.4 Presentations</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-trust-entries" aria-label="Details for definition: Trust entry">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-trust-entries" aria-label="Permalink for definition: Trust entry. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-trust-entries-1" title="§ 2.1 Terms">§ 2.1 Terms</a> 
+    </li><li>
+      <a href="#ref-for-dfn-trust-entries-2" title="§ 12. Relay Peers">§ 12. Relay Peers</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-trust-lists" aria-label="Details for definition: Trust list">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-trust-lists" aria-label="Permalink for definition: Trust list. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-trust-lists-1" title="§ 5.5 Verification Procedure">§ 5.5 Verification Procedure</a> 
+    </li><li>
+      <a href="#ref-for-dfn-trust-lists-2" title="§ 11.3 Trust Bundles">§ 11.3 Trust Bundles</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-verifiers" aria-label="Details for definition: Verifier">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-verifiers" aria-label="Permalink for definition: Verifier. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-verifiers-1" title="§ 5.5 Verification Procedure">§ 5.5 Verification Procedure</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-wallets" aria-label="Details for definition: Wallet">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-wallets" aria-label="Permalink for definition: Wallet. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-wallets-1" title="§ 7.2 In-Person Issuance">§ 7.2 In-Person Issuance</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-miss" aria-label="Details for definition: miss">
