@@ -71,8 +71,8 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
       "id": "rfc7696"
     }
   },
-  "publishISODate": "2026-12-24T00:00:00.000Z",
-  "generatedSubtitle": "Unofficial Draft 24 December 2026"
+  "publishISODate": "2026-12-27T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 27 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -80,7 +80,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 <body class="h-entry informative darkmode"><div class="head">
     
     <h1 id="title" class="title">SSIMPL Guide</h1> 
-    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-24">24 December 2026</time></p>
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-27">27 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -377,7 +377,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     
     <ul>
       <li><strong>Write down the secret.</strong> Besides the mnemonic, have the holder write down the revocation secret
-        and keep the Revocable credential, so that revocation remains possible if the mnemonic is lost.
+        and keep the Revocation Authorization, so that revocation remains possible if the mnemonic is lost.
       </li>
       <li><strong>Delegates generate their own secret.</strong> A delegate then hands over only its commitment, and
         nobody else ever knows its secret.
@@ -522,7 +522,7 @@ storage     ≈ revocations × size of one revocation</pre>
     
     <dl>
       <dt>Corrupt or coerced officials</dt>
-      <dd>Issuers keep audit logs and are advised to apply dual control. An official signing Revocable credentials for
+      <dd>Issuers keep audit logs and are advised to apply dual control. An official signing Revocation Authorizations for
         non-existent DIDs gains nothing: those can only revoke DIDs nobody uses. Residual risk: an official, or
         colluding officials, can issue a credential in someone else's name. The impersonated person cannot revoke it;
         it remains valid until it expires.
@@ -578,7 +578,7 @@ storage     ≈ revocations × size of one revocation</pre>
       </dd>
       <dt>Overfilling a subnetwork</dt>
       <dd>A subnetwork can hold at most <code>SUBNETWORK_SIZE × (1 + MAX_DELEGATES)</code> revocations, because each
-        commitment can be revealed only once and revocations require valid Revocable credentials. An oversized
+        commitment can be revealed only once and revocations require valid Revocation Authorizations. An oversized
         subnetwork is held by Relay Peers, while Wallets fall back to proofs.
       </dd>
       <dt>Algorithm downgrade</dt>

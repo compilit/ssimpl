@@ -111,8 +111,8 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
       "id": "multibase"
     }
   },
-  "publishISODate": "2026-12-24T00:00:00.000Z",
-  "generatedSubtitle": "Unofficial Draft 24 December 2026"
+  "publishISODate": "2026-12-27T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 27 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -120,7 +120,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 <body class="h-entry"><div class="head">
     
     <h1 id="title" class="title">SSIMPL Crypto Suites</h1> 
-    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-24">24 December 2026</time></p>
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-27">27 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -409,7 +409,7 @@ trustRoot      = SHA-256( 0x03 || uint64(entryCount) || MTH )</pre>
       <tr><td><code>SUBNETWORK_CAPACITY</code></td><td>262,144 revocations (2<sup>18</sup>), about 1.25 GB: a guideline
         for choosing <code>SUBNETWORK_SIZE</code>, not a protocol threshold
       </td></tr>
-      <tr><td>Revocation (Revocable credential and secret)</td><td>about 4.8 KB</td></tr>
+      <tr><td>Revocation (Revocation Authorization and secret)</td><td>about 4.8 KB</td></tr>
       <tr><td>Anonymous credential</td><td>about 4.8 KB</td></tr>
       <tr><td>Identity credential, excluding claims</td><td>about 4.8 KB</td></tr>
       <tr><td>Attestation Signer Certificate</td><td>about 7.3 KB</td></tr>
@@ -501,7 +501,7 @@ subnetworkRoot subnetwork 2, count 3   64b6b73c60ebca79efeed88c43016e9070354f1fc
   <section id="tv-pending"><div class="header-wrapper"><h3 id="x6-5-pending"><bdi class="secno">6.5 </bdi>Pending</h3><a class="self-link" href="#tv-pending" aria-label="Permalink for Section 6.5"></a></div>
     
     <div class="issue" id="issue-container-number-2"><div class="issue-title marker" id="h-issue-0"><span>Issue 2</span></div><p class="">To add once a reference implementation exists: ML-DSA-87 signatures for each context string,
-      an ML-KEM-1024 encapsulation and HKDF output, a complete identity credential, a Revocable credential and
+      an ML-KEM-1024 encapsulation and HKDF output, a complete identity credential, a Revocation Authorization and
       revocation, an anonymous credential, a presentation, and a membership and non-membership proof.</p></div>
   </section>
 </section>

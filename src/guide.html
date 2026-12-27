@@ -299,7 +299,7 @@ SuccessionStatement = Signed_byOldDID( { "predecessor": oldDID, "successor": new
     <h3>Wallets</h3>
     <ul>
       <li><strong>Write down the secret.</strong> Besides the mnemonic, have the holder write down the revocation secret
-        and keep the Revocable credential, so that revocation remains possible if the mnemonic is lost.
+        and keep the Revocation Authorization, so that revocation remains possible if the mnemonic is lost.
       </li>
       <li><strong>Delegates generate their own secret.</strong> A delegate then hands over only its commitment, and
         nobody else ever knows its secret.
@@ -444,7 +444,7 @@ storage     ≈ revocations × size of one revocation
     <h3>Threats and Mitigations</h3>
     <dl>
       <dt>Corrupt or coerced officials</dt>
-      <dd>Issuers keep audit logs and are advised to apply dual control. An official signing Revocable credentials for
+      <dd>Issuers keep audit logs and are advised to apply dual control. An official signing Revocation Authorizations for
         non-existent DIDs gains nothing: those can only revoke DIDs nobody uses. Residual risk: an official, or
         colluding officials, can issue a credential in someone else's name. The impersonated person cannot revoke it;
         it remains valid until it expires.
@@ -500,7 +500,7 @@ storage     ≈ revocations × size of one revocation
       </dd>
       <dt>Overfilling a subnetwork</dt>
       <dd>A subnetwork can hold at most <code>SUBNETWORK_SIZE × (1 + MAX_DELEGATES)</code> revocations, because each
-        commitment can be revealed only once and revocations require valid Revocable credentials. An oversized
+        commitment can be revealed only once and revocations require valid Revocation Authorizations. An oversized
         subnetwork is held by Relay Peers, while Wallets fall back to proofs.
       </dd>
       <dt>Algorithm downgrade</dt>

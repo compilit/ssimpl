@@ -316,7 +316,7 @@ trustRoot      = SHA-256( 0x03 || uint64(entryCount) || MTH )
       <tr><td><code>SUBNETWORK_CAPACITY</code></td><td>262,144 revocations (2<sup>18</sup>), about 1.25 GB: a guideline
         for choosing <code>SUBNETWORK_SIZE</code>, not a protocol threshold
       </td></tr>
-      <tr><td>Revocation (Revocable credential and secret)</td><td>about 4.8 KB</td></tr>
+      <tr><td>Revocation (Revocation Authorization and secret)</td><td>about 4.8 KB</td></tr>
       <tr><td>Anonymous credential</td><td>about 4.8 KB</td></tr>
       <tr><td>Identity credential, excluding claims</td><td>about 4.8 KB</td></tr>
       <tr><td>Attestation Signer Certificate</td><td>about 7.3 KB</td></tr>
@@ -416,7 +416,7 @@ subnetworkRoot subnetwork 2, count 3   64b6b73c60ebca79efeed88c43016e9070354f1fc
   <section id="tv-pending">
     <h3>Pending</h3>
     <p class="issue">To add once a reference implementation exists: ML-DSA-87 signatures for each context string,
-      an ML-KEM-1024 encapsulation and HKDF output, a complete identity credential, a Revocable credential and
+      an ML-KEM-1024 encapsulation and HKDF output, a complete identity credential, a Revocation Authorization and
       revocation, an anonymous credential, a presentation, and a membership and non-membership proof.</p>
   </section>
 </section>

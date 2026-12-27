@@ -274,8 +274,11 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
       <dd>A <a data-link-type="dfn|abstract-op|event" href="#dfn-peers" class="internalDFN" id="ref-for-dfn-peers-1">peer</a> reachable on a fixed hostname, with the additional duties of <a href="#relay-peers" class="sec-ref"><bdi class="secno">12. </bdi>Relay Peers</a>.</dd>
       <dt><dfn data-lt="relay rings|Relay ring" id="dfn-relay-rings" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Relay ring</dfn></dt>
       <dd>The <a data-link-type="dfn|abstract-op|event" href="#dfn-relay-peers" class="internalDFN" id="ref-for-dfn-relay-peers-2">Relay Peers</a> of one subnetwork, addressed by consecutive node indices.</dd>
-      <dt><dfn data-lt="Revocable credentials|Revocable credential" id="dfn-revocable-credentials" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocable credential</dfn></dt>
-      <dd>A DID-bound credential carrying exactly one revocation commitment, used only to revoke the DID.</dd>
+      <dt><dfn data-lt="Revocation Authorizations|Revocation Authorization" id="dfn-revocation-authorizations" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocation Authorization</dfn></dt>
+      <dd>A DID-bound credential, signed by an Attestation Signer, that authorizes whoever reveals the matching
+        revocation secret to revoke the DID. It carries exactly one revocation commitment and revokes nothing on its
+        own.
+      </dd>
       <dt><dfn data-lt="revocation commitments|commitment|commitments|Revocation commitment" id="dfn-revocation-commitments" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocation commitment</dfn></dt>
       <dd>The hash of a <a data-link-type="dfn|abstract-op|event" href="#dfn-revocation-secrets" class="internalDFN" id="ref-for-dfn-revocation-secrets-1">revocation secret</a>, carried in credentials.</dd>
       <dt><dfn data-lt="revocation secrets|Revocation secret" id="dfn-revocation-secrets" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revocation secret</dfn></dt>
@@ -354,7 +357,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 │    └──▶ AS revocations                                           │
 │                                                                  │
 │  Desk (in person)            Online service                      │
-│  identity + Revocable        Humanhood / Adulthood, renewal      │
+│  identity + Rev. Auth.       Humanhood / Adulthood, renewal      │
 └─────────┬──────────────────────────┬─────────────────┬───────────┘
           │ (1) authenticate,        │ (2) refresh     │ (6) publish
           │     sign, hand over      │     credentials │     trust entries
@@ -369,14 +372,14 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 │   │  key-hash               │             │  AS revocations              │
 │   ├─ anonymous keys         │             │  ──────────────────────────  │
 │   └─ revocation secret r    │  (5) sync   │  Subnetwork 0 │ 1 │ 2 │ …    │
-│                             │◀───────────▶│  revocations (Revocable + r) │
+│                             │◀───────────▶│  revocations (Rev. Auth. + r)│
 │  credentials:               │  own subnet │                              │
 │   identity (claims, H(r))   │  + trust    │  held by RELAY PEERS:        │
 │   Humanhood / Adulthood     │  entries    │  one relay ring per          │
-│   Revocable (DID ‖ H(r))    │             │  subnetwork, found via DNS:  │
+│   Rev. Auth. (DID ‖ H(r))   │             │  subnetwork, found via DNS:  │
 └──────┬─────────────┬────────┘             │  &lt;node&gt;.&lt;subnet&gt;.&lt;domain&gt;    │
        │             │ (4) revoke:          │  _ssimpl._tcp.&lt;subnet&gt;.…     │
-       │             │   Revocable + r ────▶│                              │
+       │             │   Rev. Auth. + r ───▶│                              │
        │             │   (holder/delegate)  └───────────────▲──────────────┘
        │ (3) presentation                                   │
        │     + trust bundle                                 │ (3c) current roots
@@ -391,12 +394,13 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
 │  (3c) roots current? proofs valid?        │    Y's master list (lists X)
 │  (3d) not revoked, not expired, key ok    │
 └───────────────────────────────────────────┘</pre>
-    <figcaption><a class="self-link" href="#fig-overview">Figure <bdi class="figno">1</bdi></a> <span class="fig-title">How issuers, holders, ledgers, Relay Peers and verifiers relate.</span></figcaption>
+    <figcaption><a class="self-link" href="#fig-overview">Figure <bdi class="figno">1</bdi></a> <span class="fig-title">How issuers, holders, ledgers, Relay Peers and verifiers relate. "Rev. Auth." is a Revocation
+      Authorization.</span></figcaption>
   </figure>
   <ol>
     <li><strong>In-person issuance:</strong> the issuer authenticates the holder and assigns the open subnetwork; the
       Wallet generates the DID and <code>r</code> and sends only <code>H(r)</code>; an Attestation Signer signs the
-      identity and Revocable credentials; the Wallet receives the CSCA and domain declaration.
+      identity credential and Revocation Authorizations; the Wallet receives the CSCA and domain declaration.
     </li>
     <li><strong>Online:</strong> anonymous credentials are refreshed and credentials renewed, with commitments and
       subnetwork carried over.
@@ -406,7 +410,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
       from two Relay Peers of the holder's country and checks proofs (c), and checks revocation, expiry and key
       possession (d).
     </li>
-    <li><strong>Revocation:</strong> the holder or a delegate submits the Revocable credential and <code>r</code>
+    <li><strong>Revocation:</strong> the holder or a delegate submits the Revocation Authorization and <code>r</code>
       directly to a Relay Peer of the DID's subnetwork.
     </li>
     <li><strong>Synchronization:</strong> peers keep the trust entries and their own subnetwork current, comparing
@@ -529,7 +533,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       </td></tr>
       <tr><td><code>claims</code></td><td>Salted claim digests (see <a href="#selective-disclosure" class="sec-ref"><bdi class="secno">5.3 </bdi>Selective Disclosure</a>).</td></tr>
       <tr><td><code>commitments</code></td><td><a data-link-type="dfn|abstract-op|event" href="#dfn-revocation-commitments" class="internalDFN" id="ref-for-dfn-revocation-commitments-1">Revocation commitments</a>. Every DID-bound credential <em class="rfc2119">MUST</em> carry all
-        commitments of its DID's identity credential, except a Revocable credential, which carries exactly one. <em class="rfc2119">MUST</em>
+        commitments of its DID's identity credential, except a Revocation Authorization, which carries exactly one. <em class="rfc2119">MUST</em>
         be absent from anonymous credentials.
       </td></tr>
       <tr><td><code>signature</code></td><td>Signature envelope of an Attestation Signer, referencing its
@@ -550,7 +554,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       <dd>Subject: a purpose-1 key. Types include <code>Humanhood</code> (no claims) and <code>Adulthood</code>. Not
         revocable. <em class="rfc2119">MUST</em> be signed by a single country-level Attestation Signer and <em class="rfc2119">MUST</em> carry only coarse claims.
       </dd>
-      <dt>Revocable credential</dt>
+      <dt>Revocation Authorization</dt>
       <dd>Subject: a DID. Carries exactly one commitment. One is issued for the holder and one for each delegate. Its
         <code>exp</code> <em class="rfc2119">MUST</em> equal <code>hardLimit</code>. It is used only in a revocation.
       </dd>
@@ -668,7 +672,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       <li>The Wallet sends the DID, public key, proof of possession and all commitments. The private key, mnemonic and
         secret <em class="rfc2119">MUST NOT</em> leave the Wallet.
       </li>
-      <li>An Attestation Signer signs the identity credential and one Revocable credential per commitment.</li>
+      <li>An Attestation Signer signs the identity credential and one Revocation Authorization per commitment.</li>
       <li>The issuer hands the Wallet the country's CSCA and current <a data-link-type="dfn|abstract-op|event" href="#dfn-domain-declarations" class="internalDFN" id="ref-for-dfn-domain-declarations-1">domain declaration</a>.</li>
       <li>The Wallet shows the mnemonic and the secret to the holder for offline storage.</li>
     </ol>
@@ -755,7 +759,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
     
     <ul>
       <li>A peer <em class="rfc2119">MUST</em> validate every entry before storing it.</li>
-      <li>A revocation <em class="rfc2119">MUST</em> be pruned once the <code>exp</code> of its Revocable credential has passed.</li>
+      <li>A revocation <em class="rfc2119">MUST</em> be pruned once the <code>exp</code> of its Revocation Authorization has passed.</li>
       <li>Peers <em class="rfc2119">MUST NOT</em> remove or modify valid entries.</li>
     </ul>
   </section>
@@ -773,8 +777,8 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
   
   <p>A revocation secret <code>r</code> is known only to the holder or one delegate. Its hash is a
     revocation commitment. A revocation is:</p>
-  <pre class="nohighlight">Revocation = { "revocable": RevocableCredential, "secret": r }</pre>
-  <p>A peer <em class="rfc2119">MUST</em> accept a revocation if and only if its <a data-link-type="dfn|abstract-op|event" href="#dfn-revocable-credentials" class="internalDFN" id="ref-for-dfn-revocable-credentials-1">Revocable credential</a> passes the verification procedure
+  <pre class="nohighlight">Revocation = { "authorization": RevocationAuthorization, "secret": r }</pre>
+  <p>A peer <em class="rfc2119">MUST</em> accept a revocation if and only if its <a data-link-type="dfn|abstract-op|event" href="#dfn-revocation-authorizations" class="internalDFN" id="ref-for-dfn-revocation-authorizations-1">Revocation Authorization</a> passes the verification procedure
     apart from key possession and revocation status, and <code>suite.hash(secret)</code> equals its commitment. Every
     DID whose credentials carry that commitment is then revoked, permanently.</p>
 </section>
@@ -787,7 +791,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
     <p>A subnetwork is a numbered part of a country ledger. The issuer assigns each new DID to the
       country's open subnetwork; once <code>SUBNETWORK_SIZE</code> DIDs (national policy) have been assigned, the next
       number opens. Numbers start at 0, are sequential and <em class="rfc2119">MUST NOT</em> be reused. A revocation belongs to the subnetwork
-      in its Revocable credential; a peer <em class="rfc2119">MUST</em> reject a revocation stored under any other subnetwork.</p>
+      in its Revocation Authorization; a peer <em class="rfc2119">MUST</em> reject a revocation stored under any other subnetwork.</p>
   </section>
 
   <section id="subnetwork-proofs"><div class="header-wrapper"><h3 id="x11-2-proofs"><bdi class="secno">11.2 </bdi>Proofs</h3><a class="self-link" href="#subnetwork-proofs" aria-label="Permalink for Section 11.2"></a></div>
@@ -884,7 +888,7 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
   </table>
   <dl>
     <dt>Revocation</dt>
-    <dd><code>revocable</code>, <code>secret</code>.</dd>
+    <dd><code>authorization</code>, <code>secret</code>.</dd>
     <dt>TrustEntry</dt>
     <dd><code>kind</code> (<code>csca</code>, <code>cscaLink</code>, <code>domain</code>, <code>masterList</code>, <code>asc</code>,
       <code>asRevocation</code>), <code>data</code>, <code>signatures</code>.
@@ -1205,17 +1209,17 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
       <a href="#ref-for-dfn-relay-rings-1" title="§ 9.4 Reconciliation">§ 9.4 Reconciliation</a> 
     </li>
   </ul> 
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocable-credentials" aria-label="Details for definition: Revocable credential">
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocation-authorizations" aria-label="Details for definition: Revocation Authorization">
       <span class="caret"></span>
       <div>
-        <a class="self-link" href="#dfn-revocable-credentials" aria-label="Permalink for definition: Revocable credential. Activate to close this dialog.">Permalink</a>
+        <a class="self-link" href="#dfn-revocation-authorizations" aria-label="Permalink for definition: Revocation Authorization. Activate to close this dialog.">Permalink</a>
          
         
       </div>
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-revocable-credentials-1" title="§ 10. Revocation">§ 10. Revocation</a> 
+      <a href="#ref-for-dfn-revocation-authorizations-1" title="§ 10. Revocation">§ 10. Revocation</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revocation-commitments" aria-label="Details for definition: Revocation commitment">
