@@ -201,7 +201,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     endorsed by the W3C or any standards organization. It contains the normative requirements of SSIMPL. Rationale,
     optional mechanisms, recommendations and the full threat and privacy analysis are in the informative
     [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-guide" title="SSIMPL Guide">SSIMPL-GUIDE</a></cite>]; algorithms are in [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>]. This draft may change at any time.</p>
-</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#terminology"><bdi class="secno">2. </bdi>Terminology</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#terms"><bdi class="secno">2.1 </bdi>Terms</a></li><li class="tocline"><a class="tocxref" href="#abbreviations"><bdi class="secno">2.2 </bdi>Abbreviations</a></li><li class="tocline"><a class="tocxref" href="#constants"><bdi class="secno">2.3 </bdi>Constants</a></li></ol></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">3. </bdi>Overview</a></li><li class="tocline"><a class="tocxref" href="#did-method"><bdi class="secno">4. </bdi>The <code>did:ssimpl</code> Method</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#did-syntax"><bdi class="secno">4.1 </bdi>Syntax</a></li><li class="tocline"><a class="tocxref" href="#did-encoding"><bdi class="secno">4.2 </bdi>Byte Layout</a></li><li class="tocline"><a class="tocxref" href="#did-decoding"><bdi class="secno">4.3 </bdi>Decoding</a></li><li class="tocline"><a class="tocxref" href="#did-key-derivation"><bdi class="secno">4.4 </bdi>Key Derivation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#credentials"><bdi class="secno">5. </bdi>Credentials</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#credential-structure"><bdi class="secno">5.1 </bdi>Structure</a></li><li class="tocline"><a class="tocxref" href="#credential-types"><bdi class="secno">5.2 </bdi>Credential Types</a></li><li class="tocline"><a class="tocxref" href="#selective-disclosure"><bdi class="secno">5.3 </bdi>Selective Disclosure</a></li><li class="tocline"><a class="tocxref" href="#presentations"><bdi class="secno">5.4 </bdi>Presentations</a></li><li class="tocline"><a class="tocxref" href="#verification-procedure"><bdi class="secno">5.5 </bdi>Verification Procedure</a></li></ol></li><li class="tocline"><a class="tocxref" href="#canonicalization"><bdi class="secno">6. </bdi>Canonicalization and Signatures</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-serialization"><bdi class="secno">6.1 </bdi>Serialization</a></li><li class="tocline"><a class="tocxref" href="#signature-envelope"><bdi class="secno">6.2 </bdi>Signature Envelope</a></li></ol></li><li class="tocline"><a class="tocxref" href="#issuers"><bdi class="secno">7. </bdi>Issuers</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#csca-and-as"><bdi class="secno">7.1 </bdi>Key Hierarchy</a></li><li class="tocline"><a class="tocxref" href="#in-person-issuance"><bdi class="secno">7.2 </bdi>In-Person Issuance</a></li><li class="tocline"><a class="tocxref" href="#online-issuance"><bdi class="secno">7.3 </bdi>Online Issuance</a></li><li class="tocline"><a class="tocxref" href="#issuer-compliance"><bdi class="secno">7.4 </bdi>Issuer Obligations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#trust-list"><bdi class="secno">8. </bdi>Trust List</a></li><li class="tocline"><a class="tocxref" href="#ledger"><bdi class="secno">9. </bdi>Ledger</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#country-ledgers"><bdi class="secno">9.1 </bdi>Country Ledgers</a></li><li class="tocline"><a class="tocxref" href="#canonical-construction"><bdi class="secno">9.2 </bdi>Canonical Construction</a></li><li class="tocline"><a class="tocxref" href="#validation-and-pruning"><bdi class="secno">9.3 </bdi>Validation and Pruning</a></li><li class="tocline"><a class="tocxref" href="#reconciliation"><bdi class="secno">9.4 </bdi>Reconciliation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#revocation"><bdi class="secno">10. </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#subnetworks"><bdi class="secno">11. </bdi>Subnetworks</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subnetwork-assignment"><bdi class="secno">11.1 </bdi>Assignment</a></li><li class="tocline"><a class="tocxref" href="#subnetwork-proofs"><bdi class="secno">11.2 </bdi>Proofs</a></li><li class="tocline"><a class="tocxref" href="#trust-bundles"><bdi class="secno">11.3 </bdi>Trust Bundles</a></li></ol></li><li class="tocline"><a class="tocxref" href="#relay-peers"><bdi class="secno">12. </bdi>Relay Peers</a></li><li class="tocline"><a class="tocxref" href="#addressing"><bdi class="secno">13. </bdi>Addressing and Discovery</a></li><li class="tocline"><a class="tocxref" href="#traversal-algorithm"><bdi class="secno">14. </bdi>Ring Traversal</a></li><li class="tocline"><a class="tocxref" href="#api"><bdi class="secno">15. </bdi>API</a></li><li class="tocline"><a class="tocxref" href="#security-privacy"><bdi class="secno">16. </bdi>Security and Privacy Considerations</a></li><li class="tocline"><a class="tocxref" href="#crypto-suites"><bdi class="secno">17. </bdi>Crypto Suites</a></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1. </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#terminology"><bdi class="secno">2. </bdi>Terminology</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#terms"><bdi class="secno">2.1 </bdi>Terms</a></li><li class="tocline"><a class="tocxref" href="#abbreviations"><bdi class="secno">2.2 </bdi>Abbreviations</a></li><li class="tocline"><a class="tocxref" href="#constants"><bdi class="secno">2.3 </bdi>Constants</a></li></ol></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">3. </bdi>Overview</a></li><li class="tocline"><a class="tocxref" href="#did-method"><bdi class="secno">4. </bdi>The <code>did:ssimpl</code> Method</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#did-syntax"><bdi class="secno">4.1 </bdi>Syntax</a></li><li class="tocline"><a class="tocxref" href="#did-encoding"><bdi class="secno">4.2 </bdi>Byte Layout</a></li><li class="tocline"><a class="tocxref" href="#did-decoding"><bdi class="secno">4.3 </bdi>Decoding</a></li><li class="tocline"><a class="tocxref" href="#did-key-derivation"><bdi class="secno">4.4 </bdi>Key Derivation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#credentials"><bdi class="secno">5. </bdi>Credentials</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#credential-structure"><bdi class="secno">5.1 </bdi>Structure</a></li><li class="tocline"><a class="tocxref" href="#credential-types"><bdi class="secno">5.2 </bdi>Credential Types</a></li><li class="tocline"><a class="tocxref" href="#selective-disclosure"><bdi class="secno">5.3 </bdi>Selective Disclosure</a></li><li class="tocline"><a class="tocxref" href="#presentations"><bdi class="secno">5.4 </bdi>Presentations</a></li><li class="tocline"><a class="tocxref" href="#verification-procedure"><bdi class="secno">5.5 </bdi>Verification Procedure</a></li></ol></li><li class="tocline"><a class="tocxref" href="#canonicalization"><bdi class="secno">6. </bdi>Canonicalization and Signatures</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-serialization"><bdi class="secno">6.1 </bdi>Serialization</a></li><li class="tocline"><a class="tocxref" href="#signature-envelope"><bdi class="secno">6.2 </bdi>Signature Envelope</a></li></ol></li><li class="tocline"><a class="tocxref" href="#issuers"><bdi class="secno">7. </bdi>Issuers</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#csca-and-as"><bdi class="secno">7.1 </bdi>Key Hierarchy</a></li><li class="tocline"><a class="tocxref" href="#in-person-issuance"><bdi class="secno">7.2 </bdi>In-Person Issuance</a></li><li class="tocline"><a class="tocxref" href="#online-issuance"><bdi class="secno">7.3 </bdi>Online Issuance</a></li><li class="tocline"><a class="tocxref" href="#issuer-compliance"><bdi class="secno">7.4 </bdi>Issuer Obligations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#trust-list"><bdi class="secno">8. </bdi>Trust List</a></li><li class="tocline"><a class="tocxref" href="#ledger"><bdi class="secno">9. </bdi>Ledger</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#country-ledgers"><bdi class="secno">9.1 </bdi>Country Ledgers</a></li><li class="tocline"><a class="tocxref" href="#canonical-construction"><bdi class="secno">9.2 </bdi>Canonical Construction</a></li><li class="tocline"><a class="tocxref" href="#validation-and-pruning"><bdi class="secno">9.3 </bdi>Validation and Pruning</a></li><li class="tocline"><a class="tocxref" href="#reconciliation"><bdi class="secno">9.4 </bdi>Reconciliation</a></li></ol></li><li class="tocline"><a class="tocxref" href="#revocation"><bdi class="secno">10. </bdi>Revocation</a></li><li class="tocline"><a class="tocxref" href="#subnetworks"><bdi class="secno">11. </bdi>Subnetworks</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#subnetwork-assignment"><bdi class="secno">11.1 </bdi>Assignment</a></li><li class="tocline"><a class="tocxref" href="#verification-data"><bdi class="secno">11.2 </bdi>Verification Data</a></li><li class="tocline"><a class="tocxref" href="#trust-bundles"><bdi class="secno">11.3 </bdi>Trust Bundles</a></li></ol></li><li class="tocline"><a class="tocxref" href="#relay-peers"><bdi class="secno">12. </bdi>Relay Peers</a></li><li class="tocline"><a class="tocxref" href="#addressing"><bdi class="secno">13. </bdi>Addressing and Discovery</a></li><li class="tocline"><a class="tocxref" href="#traversal-algorithm"><bdi class="secno">14. </bdi>Ring Traversal</a></li><li class="tocline"><a class="tocxref" href="#api"><bdi class="secno">15. </bdi>API</a></li><li class="tocline"><a class="tocxref" href="#security-privacy"><bdi class="secno">16. </bdi>Security and Privacy Considerations</a></li><li class="tocline"><a class="tocxref" href="#crypto-suites"><bdi class="secno">17. </bdi>Crypto Suites</a></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
 
 <section id="conformance"><div class="header-wrapper"><h2 id="x1-conformance"><bdi class="secno">1. </bdi>Conformance</h2><a class="self-link" href="#conformance" aria-label="Permalink for Section 1."></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
         The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, and <em class="rfc2119">MUST NOT</em> in this document
@@ -383,15 +383,15 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
        │             │   (holder/delegate)  └───────────────▲──────────────┘
        │ (3) presentation                                   │
        │     + trust bundle                                 │ (3c) current roots
-       │     (CSCA, domain decl., ASCs,                     │      from ≥ 2 Relay
-       │      stapled proofs)                               │      Peers; fresh
-       ▼                                                    │      proofs if needed
+       │     (CSCA, domain decl., ASCs)                     │      + entries from 
+       │                                                    │      ≥ 2 Relay Peers
+       ▼                                                    │
 ┌───────────────────────────────────────────┐               │
 │  VERIFIER (peer, possibly in country Y)   │───────────────┘
 │                                           │
 │  (3a) is X's CSCA in MY master list?      │◀── own country Y's ledger:
 │  (3b) credential → ASC → CSCA signatures  │    Y's CSCA (from Y's desk),
-│  (3c) roots current? proofs valid?        │    Y's master list (lists X)
+│  (3c) entries complete? roots match?      │    Y's master list (lists X)
 │  (3d) not revoked, not expired, key ok    │
 └───────────────────────────────────────────┘</pre>
     <figcaption><a class="self-link" href="#fig-overview">Figure <bdi class="figno">1</bdi></a> <span class="fig-title">How issuers, holders, ledgers, Relay Peers and verifiers relate. "Rev. Auth." is a Revocation
@@ -407,7 +407,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     </li>
     <li><strong>Presentation:</strong> the holder presents credentials, with a trust bundle towards foreign verifiers.
       The verifier decides trust from its own master list (a), checks the signature chain (b), obtains current roots
-      from two Relay Peers of the holder's country and checks proofs (c), and checks revocation, expiry and key
+      by downloading the holder's subnetwork and trust entries from two Relay Peers of the holder's country (c), and checks revocation, expiry and key
       possession (d).
     </li>
     <li><strong>Revocation:</strong> the holder or a delegate submits the Revocation Authorization and <code>r</code>
@@ -429,7 +429,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
     <pre class="nohighlight">ssimpl-did         = "did:ssimpl:" ssimpl-specific-id
 ssimpl-specific-id = Multibase( country-bytes || subnetwork-bytes || suite-byte || key-hash )
 country-bytes      = 3ALPHA      ; ISO 3166-1 alpha-3 country code, ASCII uppercase
-subnetwork-bytes   = 2OCTET      ; unsigned big-endian subnetwork number
+subnetwork-bytes   = 4OCTET      ; unsigned big-endian subnetwork number
 suite-byte         = 1OCTET      ; suite identifier
 key-hash           = *OCTET      ; suite.hash(holder public key); length defined by the suite</pre>
   </section>
@@ -445,13 +445,15 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
           <td class="group-country">2</td>
           <td class="group-subnetwork">3</td>
           <td class="group-subnetwork">4</td>
-          <td class="group-suite">5</td>
-          <td class="group-keyhash">6 … 5+L</td>
+          <td class="group-subnetwork">5</td>
+          <td class="group-subnetwork">6</td>
+          <td class="group-suite">7</td>
+          <td class="group-keyhash">8 … 7+L</td>
         </tr>
         <tr>
           <td class="label">Field</td>
           <td class="group-country" colspan="3">Country (3 bytes)</td>
-          <td class="group-subnetwork" colspan="2">Subnetwork (2 bytes)</td>
+          <td class="group-subnetwork" colspan="4">Subnetwork (4 bytes)</td>
           <td class="group-suite">Suite (1 byte)</td>
           <td class="group-keyhash">Key-hash (L bytes)</td>
         </tr>
@@ -461,6 +463,8 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
           <td class="group-country">L</td>
           <td class="group-country">D</td>
           <td class="group-subnetwork">0x00</td>
+          <td class="group-subnetwork">0x00</td>
+          <td class="group-subnetwork">0x00</td>
           <td class="group-subnetwork">0x02</td>
           <td class="group-suite">0x01</td>
           <td class="group-keyhash">32 bytes</td>
@@ -468,7 +472,7 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
       </tbody></table>
     </div>
     <p><code>L</code> is the key-hash length defined by the suite. Under the mandatory suite of [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>], <code>L</code> is
-      32 and a DID payload is 38 bytes.</p>
+      32 and a DID payload is 40 bytes.</p>
   </section>
 
   <section id="did-decoding"><div class="header-wrapper"><h3 id="x4-3-decoding"><bdi class="secno">4.3 </bdi>Decoding</h3><a class="self-link" href="#did-decoding" aria-label="Permalink for Section 4.3"></a></div>
@@ -476,8 +480,8 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
     <ol>
       <li>Strip <code>did:ssimpl:</code> and Multibase-decode [<cite><a class="bibref" data-link-type="biblio" href="#bib-multibase" title="The Multibase Data Format">Multibase</a></cite>] the remainder.</li>
       <li>Bytes 0–2 <em class="rfc2119">MUST</em> be a valid ISO 3166-1 alpha-3 country code [<cite><a class="bibref" data-link-type="biblio" href="#bib-iso3166" title="ISO 3166-1: Codes for the representation of names of countries — Part 1: Country codes">ISO3166</a></cite>].</li>
-      <li>Bytes 3–4 are the <a data-link-type="dfn|abstract-op|event" href="#dfn-subnetworks" class="internalDFN" id="ref-for-dfn-subnetworks-2">subnetwork</a> number.</li>
-      <li>Byte 5 is the suite. It <em class="rfc2119">MUST</em> be registered and not broken; otherwise the DID is unsupported. Every holder
+      <li>Bytes 3–6 are the <a data-link-type="dfn|abstract-op|event" href="#dfn-subnetworks" class="internalDFN" id="ref-for-dfn-subnetworks-2">subnetwork</a> number.</li>
+      <li>Byte 7 is the suite. It <em class="rfc2119">MUST</em> be registered and not broken; otherwise the DID is unsupported. Every holder
         signature for the DID <em class="rfc2119">MUST</em> use this suite, and a DID <em class="rfc2119">MUST NOT</em> be created under a deprecated suite.
       </li>
       <li>The remaining bytes are the key-hash. Their number <em class="rfc2119">MUST</em> equal the suite's key-hash length; otherwise the DID
@@ -584,7 +588,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       <li>The suite is registered and supported.</li>
       <li>Every credential signature verifies under its ASC; the ASC verifies under a <a data-link-type="dfn|abstract-op|event" href="#dfn-cscas" class="internalDFN" id="ref-for-dfn-cscas-2">CSCA</a> in the verifier's
         <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-lists" class="internalDFN" id="ref-for-dfn-trust-lists-1">trust list</a> and permits the credential type; <code>issuedAt</code> lies within the ASC's validity and
-        before any revocation of its Attestation Signer, checked locally or with a proof.
+        before any revocation of its Attestation Signer, checked against the issuing country's trust entries.
       </li>
       <li>The current time is before <code>exp</code> and, where present, <code>hardLimit</code>.</li>
       <li>For DID-bound credentials, <code>country</code> and <code>subnetwork</code> equal those in the DID, and the
@@ -595,7 +599,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
       </li>
       <li>Every disclosed claim matches a listed digest.</li>
       <li>For DID-bound credentials, no revocation exists for any of their commitments in the DID's subnetwork,
-        checked locally or with a proof against a current subnetwork root (see <a href="#subnetwork-proofs" class="sec-ref"><bdi class="secno">11.2 </bdi>Proofs</a>).
+        checked against that subnetwork's complete revocation set (see <a href="#verification-data" class="sec-ref"><bdi class="secno">11.2 </bdi>Verification Data</a>).
       </li>
     </ol>
   </section>
@@ -790,29 +794,38 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
     
     <p>A subnetwork is a numbered part of a country ledger. The issuer assigns each new DID to the
       country's open subnetwork; once <code>SUBNETWORK_SIZE</code> DIDs (national policy) have been assigned, the next
-      number opens. Numbers start at 0, are sequential and <em class="rfc2119">MUST NOT</em> be reused. A revocation belongs to the subnetwork
+      number opens. <code>SUBNETWORK_SIZE × (1 + MAX_DELEGATES)</code> <em class="rfc2119">MUST NOT</em> exceed the suite's
+      <code>SUBNETWORK_CAPACITY</code>, so that even a subnetwork in which every commitment is revealed can be
+      downloaded and held by any peer. Numbers start at 0, are sequential and <em class="rfc2119">MUST NOT</em> be reused. A revocation belongs to the subnetwork
       in its Revocation Authorization; a peer <em class="rfc2119">MUST</em> reject a revocation stored under any other subnetwork.</p>
   </section>
 
-  <section id="subnetwork-proofs"><div class="header-wrapper"><h3 id="x11-2-proofs"><bdi class="secno">11.2 </bdi>Proofs</h3><a class="self-link" href="#subnetwork-proofs" aria-label="Permalink for Section 11.2"></a></div>
+  <section id="verification-data"><div class="header-wrapper"><h3 id="x11-2-verification-data"><bdi class="secno">11.2 </bdi>Verification Data</h3><a class="self-link" href="#verification-data" aria-label="Permalink for Section 11.2"></a></div>
     
-    <p>A peer <em class="rfc2119">MUST</em> hold the revocations of its own subnetwork (a Wallet: its DID's) and the roots of all non-retired
-      subnetworks of its country. A Wallet <em class="rfc2119">MAY</em> keep only the root of its own subnetwork if that subnetwork exceeds
-      what the device can hold; Relay Peers <em class="rfc2119">MUST</em> hold their subnetworks in full. Revocation status elsewhere is checked with a membership or non-membership proof
-      against such a root, obtained from a peer of that subnetwork or attached by the holder to its presentation. The
-      verifier <em class="rfc2119">MUST</em> check that the root is current.</p>
+    <p>Revocation status is always checked against complete, raw data, never against data derived by another party:</p>
+    <ul>
+      <li>A peer <em class="rfc2119">MUST</em> hold the revocations of its own subnetwork (a Wallet: its DID's) and the trust entries of its own
+        country. Relay Peers <em class="rfc2119">MUST</em> hold the subnetworks they serve in full.
+      </li>
+      <li>To check a DID in another subnetwork, or of another country, a peer <em class="rfc2119">MUST</em> download that subnetwork's complete
+        revocation set, and for another country also that country's trust entries, from at least two Relay Peers. It
+        <em class="rfc2119">MUST</em> validate every entry, compute the roots itself and compare them with the roots those Relay Peers report.
+      </li>
+      <li>Downloaded data <em class="rfc2119">MAY</em> be cached and kept current with deltas, and <em class="rfc2119">MAY</em> be discarded after a period of
+        inactivity.
+      </li>
+    </ul>
   </section>
 
   <section id="trust-bundles"><div class="header-wrapper"><h3 id="x11-3-trust-bundles"><bdi class="secno">11.3 </bdi>Trust Bundles</h3><a class="self-link" href="#trust-bundles" aria-label="Permalink for Section 11.3"></a></div>
     
-    <p>A trust bundle consists of the holder's CSCA entry, current domain declaration,
-      the ASCs of its credentials, and non-membership proofs for its commitments (against its subnetwork root) and
-      for AS revocations of its Attestation Signers (against the trust root). A presentation to a verifier whose
+    <p>A trust bundle consists of the holder's CSCA entry, current domain declaration and the ASCs of its
+      credentials: only signed entries, never derived data such as proofs. A presentation to a verifier whose
       country, as stated in the challenge, differs from the country of the presented credentials <em class="rfc2119">MUST</em> carry a trust
       bundle; towards a verifier of the same country it <em class="rfc2119">MAY</em>. A verifier <em class="rfc2119">MUST</em> verify every element as
-      it would from a ledger, <em class="rfc2119">MUST</em> accept the presented CSCA only if it is in its own <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-lists" class="internalDFN" id="ref-for-dfn-trust-lists-2">trust list</a>, and <em class="rfc2119">MUST</em> check
-      that the roots are current; for a foreign country, by obtaining them from at least two Relay Peers of the
-      presented domain.</p>
+      it would from a ledger, and <em class="rfc2119">MUST</em> accept the presented CSCA only if it is in its own <a data-link-type="dfn|abstract-op|event" href="#dfn-trust-lists" class="internalDFN" id="ref-for-dfn-trust-lists-2">trust list</a>. It then
+      obtains the verification data of <a href="#verification-data" class="sec-ref"><bdi class="secno">11.2 </bdi>Verification Data</a> from Relay Peers of the presented
+      domain.</p>
   </section>
 </section>
 
@@ -827,7 +840,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )</pre>
     <li>propagate every new valid entry to at least <code>N = 3</code> other Relay Peers of the ring (all, if fewer),
       using <a href="#traversal-algorithm" class="sec-ref"><bdi class="secno">14. </bdi>Ring Traversal</a>;
     </li>
-    <li>serve the API of <a href="#api" class="sec-ref"><bdi class="secno">15. </bdi>API</a>, including proofs for the subnetworks it serves.</li>
+    <li>serve the API of <a href="#api" class="sec-ref"><bdi class="secno">15. </bdi>API</a> for the subnetworks it serves.</li>
   </ul>
   <p>The operator of the country's declared domain assigns node indices strictly sequentially per ring. A Relay Peer
     bootstraps by requesting deltas, from epoch 0 or from the last epoch it saw.</p>
@@ -880,10 +893,8 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
     <tr><td><code>GET /metadata</code></td><td>→ Metadata</td></tr>
     <tr><td><code>POST /revocations</code></td><td>Revocation → 202; 400 if invalid; 421 if another subnetwork</td></tr>
     <tr><td><code>GET /revocations/delta?since=</code></td><td>→ DeltaResponse</td></tr>
-    <tr><td><code>GET /revocations/proof/{commitment}</code></td><td>→ Proof</td></tr>
     <tr><td><code>POST /trust</code></td><td>TrustEntry → 202; 400 if invalid</td></tr>
     <tr><td><code>GET /trust/delta?since=</code></td><td>→ DeltaResponse</td></tr>
-    <tr><td><code>GET /trust/proof/{lookupKey}</code></td><td>→ Proof</td></tr>
     </tbody>
   </table>
   <dl>
@@ -899,10 +910,6 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country</pre
     </dd>
     <dt>DeltaResponse</dt>
     <dd><code>currentEpoch</code>, <code>root</code>, <code>entries</code>.</dd>
-    <dt>Proof</dt>
-    <dd><code>commitment</code>, <code>member</code>, <code>leaves</code>, <code>paths</code>, <code>root</code>,
-      <code>entryCount</code>.
-    </dd>
   </dl>
   <p>A Relay Peer whose state lags behind a requester's <em class="rfc2119">MUST</em> respond with <code>503 Service Unavailable</code> and
     start reconciliation.</p>

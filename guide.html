@@ -258,7 +258,7 @@ var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opac
         <td>The protocol</td></tr>
       <tr><td>A country ledger grows</td><td>Issuers open the next subnetwork; Relay Peers for it are provisioned in
         advance
-      </td><td>DIDs, credentials, proofs</td></tr>
+      </td><td>DIDs, credentials, verification</td></tr>
       <tr><td>Governments license notaries or banks</td><td>Additional Attestation Signers with a type restriction</td>
         <td>Verification procedure</td></tr>
       </tbody>
@@ -479,26 +479,29 @@ storage     ≈ revocations × size of one revocation</pre>
       verifiers that see the commitments.
     </li>
     <li><strong>The suite</strong> determines the size of one revocation.</li>
-    <li><strong><code>SUBNETWORK_SIZE</code></strong> determines the storage per peer. A practical rule is
-      <code>SUBNETWORK_SIZE ≈ SUBNETWORK_CAPACITY / (expected fraction of DIDs revoked before hardLimit)</code>, with
-      <code>SUBNETWORK_CAPACITY</code> taken from [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>].
+    <li><strong><code>SUBNETWORK_SIZE</code></strong> determines how much a verifier downloads per subnetwork. It is
+      capped by the rule that even a subnetwork in which every commitment is revealed fits within the suite's
+      <code>SUBNETWORK_CAPACITY</code> [<cite><a class="bibref" data-link-type="biblio" href="#bib-ssimpl-suites" title="SSIMPL Crypto Suites">SSIMPL-SUITES</a></cite>]: under the mandatory suite, at most 65,536 DIDs. Smaller
+      subnetworks mean smaller downloads and more of them; a single Relay Peer can serve many.
     </li>
   </ul>
   <aside class="example" id="example-netherlands-18-million-holders-2-revoked-per-year"><div class="marker">
     <a class="self-link" href="#example-netherlands-18-million-holders-2-revoked-per-year">Example<bdi> 1</bdi></a><span class="example-title">: Netherlands, 18 million holders, 2% revoked per year</span>
   </div>
     <ul>
-      <li>Hard limit 2 years: about 4% of DIDs are revoked before their hard limit, so
-        <code>SUBNETWORK_SIZE</code> ≈ 6.5 million DIDs: about 3 subnetworks, each holding about 1.25 GB in the
-        expected case.
+      <li>With the maximum <code>SUBNETWORK_SIZE</code> of 65,536 DIDs, the population spans about 275 subnetworks
+        per identification cycle.
       </li>
-      <li>Hard limit 10 years: about 20% are revoked, so <code>SUBNETWORK_SIZE</code> ≈ 1.3 million DIDs: about 14
-        subnetworks.
+      <li>Hard limit 2 years: about 4% of DIDs are revoked before their hard limit, so a subnetwork holds about 2,600
+        revocations, roughly 13 MB.
       </li>
+      <li>Hard limit 10 years: about 20% are revoked, so roughly 13,000 revocations, about 63 MB.</li>
+      <li>In the worst case, every commitment revealed, a subnetwork holds 1.25 GB.</li>
     </ul>
   </aside>
-  <p>Verifying holders from a foreign country costs bandwidth for proofs and roots, but no permanent storage. Moderate
-    hard limits are also a courtesy to foreign verifiers.</p>
+  <p>Verifying a holder from another subnetwork or country costs a download of that subnetwork, and for a foreign
+    country its trust entries, which can be cached and kept current with deltas. Moderate hard limits and modest
+    subnetwork sizes are also a courtesy to verifiers.</p>
 </section>
 
 
@@ -545,9 +548,9 @@ storage     ≈ revocations × size of one revocation</pre>
         A government that lists a false foreign CSCA misleads its own peers only.
       </dd>
       <dt>A fake ledger or domain</dt>
-      <dd>An attacker can run a ledger of its own, but its root is not in any verifier's trust list, and a domain
-        declaration must be signed by the country's genuine CSCA. Verifiers obtain roots from Relay Peers of the
-        genuine domain, so proofs against a fake ledger do not match.
+      <dd>An attacker can run a ledger of its own, but nothing signed under its own root is accepted, because that root
+        is not in any verifier's trust list, and a domain declaration must be signed by the country's genuine CSCA.
+        Verifiers download data only from Relay Peers of the genuine domain and compute the roots themselves.
       </dd>
       <dt>Re-credentialing a stolen DID</dt>
       <dd>An attacker holding the key of a revoked DID tries to obtain a fresh credential for it. An issuer of another
@@ -578,8 +581,8 @@ storage     ≈ revocations × size of one revocation</pre>
       </dd>
       <dt>Overfilling a subnetwork</dt>
       <dd>A subnetwork can hold at most <code>SUBNETWORK_SIZE × (1 + MAX_DELEGATES)</code> revocations, because each
-        commitment can be revealed only once and revocations require valid Revocation Authorizations. An oversized
-        subnetwork is held by Relay Peers, while Wallets fall back to proofs.
+        commitment can be revealed only once and revocations require valid Revocation Authorizations. The core caps
+        this at the suite's capacity, so even a fully revoked subnetwork can be downloaded by any peer.
       </dd>
       <dt>Algorithm downgrade</dt>
       <dd>Holder signatures must use the suite in the DID, so a weaker algorithm cannot be substituted.</dd>
@@ -614,8 +617,9 @@ storage     ≈ revocations × size of one revocation</pre>
       are public by design.
     </li>
     <li><strong>Network metadata.</strong> Relay Peers see the IP addresses and request timing of the peers that
-      contact them. Requesting a proof for a commitment, or a foreign country's data, reveals interest in it. Stapled
-      proofs and trust bundles avoid such requests by verifiers.
+      contact them. A verifier downloading a subnetwork reveals that it is interested in one of its DIDs, but not
+      which: the subnetwork is the anonymity set. Downloading a foreign country's data reveals interest in that
+      country.
     </li>
   </ul>
 </section>

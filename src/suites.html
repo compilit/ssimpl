@@ -198,7 +198,7 @@
         )</code></td><td>32 bytes</td></tr>
       </tbody>
     </table>
-    <p>The key-hash length <code>L</code> of this suite is 32, so a <code>did:ssimpl</code> payload is 38 bytes.</p>
+    <p>The key-hash length <code>L</code> of this suite is 32, so a <code>did:ssimpl</code> payload is 40 bytes.</p>
   </section>
 
   <section id="signatures">
@@ -267,7 +267,7 @@ MTH(D[n]), n > 1 = nodeHash( MTH(D[0:k]), MTH(D[k:n]) ), k = largest power of tw
     </pre>
     <p>Leaves are sorted by lookup key before the tree is built. Roots commit to their position and size:</p>
     <pre class="nohighlight">
-subnetworkRoot = SHA-256( 0x02 || uint16(subnetwork) || uint64(entryCount) || MTH )
+subnetworkRoot = SHA-256( 0x02 || uint32(subnetwork) || uint64(entryCount) || MTH )
 trustRoot      = SHA-256( 0x03 || uint64(entryCount) || MTH )
     </pre>
     <p>Roots commit to the subnetwork number and the entry count, so that every peer can verify both.</p>
@@ -292,8 +292,7 @@ trustRoot      = SHA-256( 0x03 || uint64(entryCount) || MTH )
   "trust": {                                                // optional trust bundle
     "csca":      …,                                          // the holder's CSCA entry
     "domain":    …,                                          // the current domain declaration
-    "ascs":      [ … ],                                      // ASCs of the credentials
-    "staples":   [ … ]                                       // non-membership proofs: commitments and AS revocations
+    "ascs":      [ … ]                                       // ASCs of the credentials
   },
   "holder":      signature envelope over all fields above
 }
@@ -313,8 +312,9 @@ trustRoot      = SHA-256( 0x03 || uint64(entryCount) || MTH )
       <tr><th>Parameter</th><th>Value</th></tr>
       </thead>
       <tbody>
-      <tr><td><code>SUBNETWORK_CAPACITY</code></td><td>262,144 revocations (2<sup>18</sup>), about 1.25 GB: a guideline
-        for choosing <code>SUBNETWORK_SIZE</code>, not a protocol threshold
+      <tr><td><code>SUBNETWORK_CAPACITY</code></td><td>262,144 revocations (2<sup>18</sup>), about 1.25 GB: the
+        maximum number of revocations a subnetwork can ever hold. With <code>MAX_DELEGATES</code> = 3, it limits
+        <code>SUBNETWORK_SIZE</code> to 65,536 DIDs.
       </td></tr>
       <tr><td>Revocation (Revocation Authorization and secret)</td><td>about 4.8 KB</td></tr>
       <tr><td>Anonymous credential</td><td>about 4.8 KB</td></tr>
@@ -409,7 +409,7 @@ claimDigest      8af6231e0c6455d845eae82dc68d61815624f3290d9ef930fd0e4201b04851f
     <pre class="vector">
 MTH (empty)                      e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 MTH (3 leaves)                   4961b456f1c20f3582d47523c8c37011eb63e02f9c8cf9af44f4a5e80ad4ddc3
-subnetworkRoot subnetwork 2, count 3   64b6b73c60ebca79efeed88c43016e9070354f1fc16c3d12b2ee81fb4ad2cbb9
+subnetworkRoot subnetwork 2, count 3   f40e23930349dece1022f23a2b7dda4deef51c8feaf857b6bf90392fc69787b3
     </pre>
   </section>
 
@@ -417,7 +417,7 @@ subnetworkRoot subnetwork 2, count 3   64b6b73c60ebca79efeed88c43016e9070354f1fc
     <h3>Pending</h3>
     <p class="issue">To add once a reference implementation exists: ML-DSA-87 signatures for each context string,
       an ML-KEM-1024 encapsulation and HKDF output, a complete identity credential, a Revocation Authorization and
-      revocation, an anonymous credential, a presentation, and a membership and non-membership proof.</p>
+      revocation, an anonymous credential and a presentation.</p>
   </section>
 </section>
 </body>

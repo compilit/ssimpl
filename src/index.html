@@ -294,15 +294,15 @@
        │             │   (holder/delegate)  └───────────────▲──────────────┘
        │ (3) presentation                                   │
        │     + trust bundle                                 │ (3c) current roots
-       │     (CSCA, domain decl., ASCs,                     │      from ≥ 2 Relay
-       │      stapled proofs)                               │      Peers; fresh
-       ▼                                                    │      proofs if needed
+       │     (CSCA, domain decl., ASCs)                     │      + entries from 
+       │                                                    │      ≥ 2 Relay Peers
+       ▼                                                    │
 ┌───────────────────────────────────────────┐               │
 │  VERIFIER (peer, possibly in country Y)   │───────────────┘
 │                                           │
 │  (3a) is X's CSCA in MY master list?      │◀── own country Y's ledger:
 │  (3b) credential → ASC → CSCA signatures  │    Y's CSCA (from Y's desk),
-│  (3c) roots current? proofs valid?        │    Y's master list (lists X)
+│  (3c) entries complete? roots match?      │    Y's master list (lists X)
 │  (3d) not revoked, not expired, key ok    │
 └───────────────────────────────────────────┘
     </pre>
@@ -319,7 +319,7 @@
     </li>
     <li><strong>Presentation:</strong> the holder presents credentials, with a trust bundle towards foreign verifiers.
       The verifier decides trust from its own master list (a), checks the signature chain (b), obtains current roots
-      from two Relay Peers of the holder's country and checks proofs (c), and checks revocation, expiry and key
+      by downloading the holder's subnetwork and trust entries from two Relay Peers of the holder's country (c), and checks revocation, expiry and key
       possession (d).
     </li>
     <li><strong>Revocation:</strong> the holder or a delegate submits the Revocation Authorization and <code>r</code>
@@ -342,7 +342,7 @@
 ssimpl-did         = "did:ssimpl:" ssimpl-specific-id
 ssimpl-specific-id = Multibase( country-bytes || subnetwork-bytes || suite-byte || key-hash )
 country-bytes      = 3ALPHA      ; ISO 3166-1 alpha-3 country code, ASCII uppercase
-subnetwork-bytes   = 2OCTET      ; unsigned big-endian subnetwork number
+subnetwork-bytes   = 4OCTET      ; unsigned big-endian subnetwork number
 suite-byte         = 1OCTET      ; suite identifier
 key-hash           = *OCTET      ; suite.hash(holder public key); length defined by the suite
     </pre>
@@ -359,13 +359,15 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
           <td class="group-country">2</td>
           <td class="group-subnetwork">3</td>
           <td class="group-subnetwork">4</td>
-          <td class="group-suite">5</td>
-          <td class="group-keyhash">6 … 5+L</td>
+          <td class="group-subnetwork">5</td>
+          <td class="group-subnetwork">6</td>
+          <td class="group-suite">7</td>
+          <td class="group-keyhash">8 … 7+L</td>
         </tr>
         <tr>
           <td class="label">Field</td>
           <td class="group-country" colspan="3">Country (3 bytes)</td>
-          <td class="group-subnetwork" colspan="2">Subnetwork (2 bytes)</td>
+          <td class="group-subnetwork" colspan="4">Subnetwork (4 bytes)</td>
           <td class="group-suite">Suite (1 byte)</td>
           <td class="group-keyhash">Key-hash (L bytes)</td>
         </tr>
@@ -375,6 +377,8 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
           <td class="group-country">L</td>
           <td class="group-country">D</td>
           <td class="group-subnetwork">0x00</td>
+          <td class="group-subnetwork">0x00</td>
+          <td class="group-subnetwork">0x00</td>
           <td class="group-subnetwork">0x02</td>
           <td class="group-suite">0x01</td>
           <td class="group-keyhash">32 bytes</td>
@@ -382,7 +386,7 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
       </table>
     </div>
     <p><code>L</code> is the key-hash length defined by the suite. Under the mandatory suite of [[SSIMPL-SUITES]], <code>L</code> is
-      32 and a DID payload is 38 bytes.</p>
+      32 and a DID payload is 40 bytes.</p>
   </section>
 
   <section id="did-decoding">
@@ -390,8 +394,8 @@ key-hash           = *OCTET      ; suite.hash(holder public key); length defined
     <ol>
       <li>Strip <code>did:ssimpl:</code> and Multibase-decode [[Multibase]] the remainder.</li>
       <li>Bytes 0–2 MUST be a valid ISO 3166-1 alpha-3 country code [[ISO3166]].</li>
-      <li>Bytes 3–4 are the [=subnetwork=] number.</li>
-      <li>Byte 5 is the suite. It MUST be registered and not broken; otherwise the DID is unsupported. Every holder
+      <li>Bytes 3–6 are the [=subnetwork=] number.</li>
+      <li>Byte 7 is the suite. It MUST be registered and not broken; otherwise the DID is unsupported. Every holder
         signature for the DID MUST use this suite, and a DID MUST NOT be created under a deprecated suite.
       </li>
       <li>The remaining bytes are the key-hash. Their number MUST equal the suite's key-hash length; otherwise the DID
@@ -500,7 +504,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
       <li>The suite is registered and supported.</li>
       <li>Every credential signature verifies under its ASC; the ASC verifies under a [=CSCA=] in the verifier's
         [=trust list=] and permits the credential type; <code>issuedAt</code> lies within the ASC's validity and
-        before any revocation of its Attestation Signer, checked locally or with a proof.
+        before any revocation of its Attestation Signer, checked against the issuing country's trust entries.
       </li>
       <li>The current time is before <code>exp</code> and, where present, <code>hardLimit</code>.</li>
       <li>For DID-bound credentials, <code>country</code> and <code>subnetwork</code> equal those in the DID, and the
@@ -511,7 +515,7 @@ secret  = suite.deriveSecret( seed, [purpose, index] )
       </li>
       <li>Every disclosed claim matches a listed digest.</li>
       <li>For DID-bound credentials, no revocation exists for any of their commitments in the DID's subnetwork,
-        checked locally or with a proof against a current subnetwork root (see <a href="#subnetwork-proofs"></a>).
+        checked against that subnetwork's complete revocation set (see <a href="#verification-data"></a>).
       </li>
     </ol>
   </section>
@@ -708,29 +712,38 @@ Revocation = { "authorization": RevocationAuthorization, "secret": r }
     <h3>Assignment</h3>
     <p>A subnetwork is a numbered part of a country ledger. The issuer assigns each new DID to the
       country's open subnetwork; once <code>SUBNETWORK_SIZE</code> DIDs (national policy) have been assigned, the next
-      number opens. Numbers start at 0, are sequential and MUST NOT be reused. A revocation belongs to the subnetwork
+      number opens. <code>SUBNETWORK_SIZE × (1 + MAX_DELEGATES)</code> MUST NOT exceed the suite's
+      <code>SUBNETWORK_CAPACITY</code>, so that even a subnetwork in which every commitment is revealed can be
+      downloaded and held by any peer. Numbers start at 0, are sequential and MUST NOT be reused. A revocation belongs to the subnetwork
       in its Revocation Authorization; a peer MUST reject a revocation stored under any other subnetwork.</p>
   </section>
 
-  <section id="subnetwork-proofs">
-    <h3>Proofs</h3>
-    <p>A peer MUST hold the revocations of its own subnetwork (a Wallet: its DID's) and the roots of all non-retired
-      subnetworks of its country. A Wallet MAY keep only the root of its own subnetwork if that subnetwork exceeds
-      what the device can hold; Relay Peers MUST hold their subnetworks in full. Revocation status elsewhere is checked with a membership or non-membership proof
-      against such a root, obtained from a peer of that subnetwork or attached by the holder to its presentation. The
-      verifier MUST check that the root is current.</p>
+  <section id="verification-data">
+    <h3>Verification Data</h3>
+    <p>Revocation status is always checked against complete, raw data, never against data derived by another party:</p>
+    <ul>
+      <li>A peer MUST hold the revocations of its own subnetwork (a Wallet: its DID's) and the trust entries of its own
+        country. Relay Peers MUST hold the subnetworks they serve in full.
+      </li>
+      <li>To check a DID in another subnetwork, or of another country, a peer MUST download that subnetwork's complete
+        revocation set, and for another country also that country's trust entries, from at least two Relay Peers. It
+        MUST validate every entry, compute the roots itself and compare them with the roots those Relay Peers report.
+      </li>
+      <li>Downloaded data MAY be cached and kept current with deltas, and MAY be discarded after a period of
+        inactivity.
+      </li>
+    </ul>
   </section>
 
   <section id="trust-bundles">
     <h3>Trust Bundles</h3>
-    <p>A trust bundle consists of the holder's CSCA entry, current domain declaration,
-      the ASCs of its credentials, and non-membership proofs for its commitments (against its subnetwork root) and
-      for AS revocations of its Attestation Signers (against the trust root). A presentation to a verifier whose
+    <p>A trust bundle consists of the holder's CSCA entry, current domain declaration and the ASCs of its
+      credentials: only signed entries, never derived data such as proofs. A presentation to a verifier whose
       country, as stated in the challenge, differs from the country of the presented credentials MUST carry a trust
       bundle; towards a verifier of the same country it MAY. A verifier MUST verify every element as
-      it would from a ledger, MUST accept the presented CSCA only if it is in its own [=trust list=], and MUST check
-      that the roots are current; for a foreign country, by obtaining them from at least two Relay Peers of the
-      presented domain.</p>
+      it would from a ledger, and MUST accept the presented CSCA only if it is in its own [=trust list=]. It then
+      obtains the verification data of <a href="#verification-data"></a> from Relay Peers of the presented
+      domain.</p>
   </section>
 </section>
 
@@ -745,7 +758,7 @@ Revocation = { "authorization": RevocationAuthorization, "secret": r }
     <li>propagate every new valid entry to at least <code>N = 3</code> other Relay Peers of the ring (all, if fewer),
       using <a href="#traversal-algorithm"></a>;
     </li>
-    <li>serve the API of <a href="#api"></a>, including proofs for the subnetworks it serves.</li>
+    <li>serve the API of <a href="#api"></a> for the subnetworks it serves.</li>
   </ul>
   <p>The operator of the country's declared domain assigns node indices strictly sequentially per ring. A Relay Peer
     bootstraps by requesting deltas, from epoch 0 or from the last epoch it saw.</p>
@@ -801,10 +814,8 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country
     <tr><td><code>GET /metadata</code></td><td>→ Metadata</td></tr>
     <tr><td><code>POST /revocations</code></td><td>Revocation → 202; 400 if invalid; 421 if another subnetwork</td></tr>
     <tr><td><code>GET /revocations/delta?since=</code></td><td>→ DeltaResponse</td></tr>
-    <tr><td><code>GET /revocations/proof/{commitment}</code></td><td>→ Proof</td></tr>
     <tr><td><code>POST /trust</code></td><td>TrustEntry → 202; 400 if invalid</td></tr>
     <tr><td><code>GET /trust/delta?since=</code></td><td>→ DeltaResponse</td></tr>
-    <tr><td><code>GET /trust/proof/{lookupKey}</code></td><td>→ Proof</td></tr>
     </tbody>
   </table>
   <dl>
@@ -820,10 +831,6 @@ _ssimpl._tcp.&lt;domain&gt;                 ; live Relay Peers of a country
     </dd>
     <dt>DeltaResponse</dt>
     <dd><code>currentEpoch</code>, <code>root</code>, <code>entries</code>.</dd>
-    <dt>Proof</dt>
-    <dd><code>commitment</code>, <code>member</code>, <code>leaves</code>, <code>paths</code>, <code>root</code>,
-      <code>entryCount</code>.
-    </dd>
   </dl>
   <p>A Relay Peer whose state lags behind a requester's MUST respond with <code>503 Service Unavailable</code> and
     start reconciliation.</p>
